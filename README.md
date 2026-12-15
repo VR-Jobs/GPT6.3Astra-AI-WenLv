@@ -1,9 +1,118 @@
 # GPT6.3Astra-AI文旅
 
-用 AI 制作文旅宣传片，记录从地方选题、分镜设计到画面生成、配乐剪辑和成片核验的过程。
+## 这里是云南 · YUNNAN
 
-## 云南篇《这里是云南》
+[![洱海岸线，三分钟版开场](yunnan/180s/stills/001.jpg)](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-180s-1080p.mp4)
 
-三分钟版共 148 个镜头，覆盖云南 16 个州市和 129 个县级行政区。每个县级行政区单独出镜，用当地的风景、物产或民俗串起全片。
+**[下载三分钟高清成片](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-180s-1080p.mp4)　·　[下载 20 秒短版](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-20s-1080p.mp4)　·　[浏览 18 页分镜册](yunnan/180s/atlas.pdf)　·　[全部发行附件](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/tag/yunnan-v1.0.0)**
 
-成片、分镜册、提示词和可编辑工程保存在 Google Drive，当前仓库仅包含项目说明。
+从洱海岸边的水杉到元阳梯田，从鲜花饼的酥皮到抚仙湖的水面，画面下方的弧线串起全片。三分钟版为云南 16 个州市各安排一个开篇镜头，随后让 129 个县级行政区各自出镜。短版用 39 个镜头展示这套构图和剪辑方法。
+
+| [元阳 · 哈尼梯田](yunnan/180s/chapters/05.md) | [大理 · 白族扎染](yunnan/180s/chapters/13.md) | [德钦 · 梅里雪山](yunnan/180s/chapters/16.md) |
+|:---:|:---:|:---:|
+| ![元阳梯田](yunnan/180s/stills/061.jpg) | ![大理扎染](yunnan/180s/stills/120.jpg) | ![梅里雪山](yunnan/180s/stills/146.jpg) |
+
+## 观看与下载
+
+三份视频均为 1920 × 1080、30 帧/秒的 H.264 MP4，带中英文画面标题和 48 kHz 立体声配乐，无旁白。下载前请登录有仓库访问权限的 GitHub 账号。
+
+| 成片 | 时长 | 镜头 | 用途 |
+|---|---:|---:|---|
+| [三分钟高码率版 · 158.4 MiB](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-180s-1080p.mp4) | 03:00 | 148 | 放映、审片和截帧 |
+| [三分钟精简文件版 · 97.2 MiB](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-180s-1080p-compact.mp4) | 03:00 | 148 | 保留全部画面、音轨和章节，便于传输 |
+| [20 秒短版 · 34.9 MiB](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-20s-1080p.mp4) | 00:20.23 | 39 | 快速看完构图、节奏和首尾衔接 |
+
+**整套下载**　[三分钟独立工程 ZIP](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-180s-source.zip) · [短版独立工程 ZIP](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-20s-source.zip) · [中文全称外挂字幕](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-180s-full-names.srt) · [附件校验值](yunnan/SHA256SUMS.txt)
+
+原始工程包可以单独解压使用。仓库主分支保留了两套解包后的源码和素材，成片 MP4 与原始 ZIP 作为发行附件保存。单独克隆仓库不会下载这三份 MP4。
+
+## 按州市找到家乡
+
+点击下表的州市名称，可查看每个镜头的成片截图、出入点、原图、生成提示词和后期动作。按县名查找时，打开[逐地时间码表](yunnan/180s/work/index.csv)，搜索行政区全称。片头从 00:00 开始，尾声从 02:55 开始。
+
+| 州市分镜 | 起点 | 县级镜头数 | 片中风物选摘 |
+|---|---:|---:|---|
+| [昆明市](yunnan/180s/chapters/01.md) | 00:03 | 14 | 鲜花饼、红嘴鸥、红土地 |
+| [昭通市](yunnan/180s/chapters/02.md) | 00:21 | 11 | 乌蒙云海、苹果、金沙江 |
+| [曲靖市](yunnan/180s/chapters/03.md) | 00:35 | 9 | 蒸饵丝、南城门、黑颈鹤 |
+| [文山壮族苗族自治州](yunnan/180s/chapters/04.md) | 00:47 | 8 | 喀斯特峰林、三七、普者黑 |
+| [红河哈尼族彝族自治州](yunnan/180s/chapters/05.md) | 00:57 | 13 | 红河湾、滇越铁路、哈尼梯田 |
+| [玉溪市](yunnan/180s/chapters/06.md) | 01:13 | 9 | 抚仙湖岸、抚仙湖底、芒果 |
+| [西双版纳傣族自治州](yunnan/180s/chapters/07.md) | 01:25 | 3 | 亚洲象、星光夜市、热带雨林 |
+| [普洱市](yunnan/180s/chapters/08.md) | 01:31 | 10 | 茶山、熟茶、景迈山 |
+| [临沧市](yunnan/180s/chapters/09.md) | 01:43 | 8 | 茶叶、滇红、大雪山 |
+| [德宏傣族景颇族自治州](yunnan/180s/chapters/10.md) | 01:53 | 5 | 孔雀、勐焕大金塔、犀鸟 |
+| [保山市](yunnan/180s/chapters/11.md) | 02:01 | 5 | 高黎贡山、热海、稻田 |
+| [楚雄彝族自治州](yunnan/180s/chapters/12.md) | 02:09 | 10 | 火把节、彝绣、恐龙化石 |
+| [大理白族自治州](yunnan/180s/chapters/13.md) | 02:21 | 12 | 崇圣寺三塔、白族扎染、无量山冬樱 |
+| [丽江市](yunnan/180s/chapters/14.md) | 02:35 | 5 | 灯火、大研古城、玉龙雪山 |
+| [怒江傈僳族自治州](yunnan/180s/chapters/15.md) | 02:43 | 4 | 大峡谷、峡谷吊桥、丙中洛 |
+| [迪庆藏族自治州](yunnan/180s/chapters/16.md) | 02:49 | 3 | 青稞、滇金丝猴、梅里雪山 |
+
+县级镜头覆盖 17 个市辖区、18 个县级市、65 个县和 29 个自治县。每个县级镜头占 1 秒或 1.5 秒。精确时间码使用“时、分、秒、帧”，例如第 63 镜澄江的入点 `00:01:14:15` 对应第 74.5 秒。逐帧剪辑时，出点归下一镜。
+
+## 分镜、提示词和素材
+
+| 资料 | 三分钟版 | 20 秒短版 |
+|---|---|---|
+| 分镜 | [148 镜总览](yunnan/180s/work/frames.jpg) · [分镜册 PDF](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-180s-atlas.pdf) | [39 镜图解](yunnan/20s/shots.md) · [总览图](yunnan/20s/project/frames.jpg) |
+| 制作教程 | [从分配时长到逐镜运动](yunnan/180s/work/guide.txt) · [下载 TXT](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-180s-prompts.txt) | [29 页图文教程](yunnan/20s/making-of.pdf) · [可编辑 DOCX](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-20s-making-of.docx) · [中文逐镜提示词](yunnan/20s/guide.txt) |
+| 图像生成原词 | [基础 16 组](yunnan/180s/work/prompts.txt) · [新增 41 组](yunnan/180s/work/new-prompts.txt) | [基础 16 组](yunnan/20s/project/prompts.txt) |
+| PNG 原图 | [57 张原图](yunnan/180s/work/plates) | [16 张原图](yunnan/20s/project/plates) |
+| 时间线与字幕 | [剪辑表](yunnan/180s/work/shots.tsv) · [全称 SRT](yunnan/180s/work/full-names.srt) · [章节表](yunnan/180s/work/chapters.txt) | [剪辑表与中英标题](yunnan/20s/project/shots.tsv) |
+| 音乐 | [配乐 WAV](yunnan/180s/work/Yunnan.wav) · [编曲](yunnan/180s/work/score.py) · [单音采样](yunnan/180s/work/orchestra) | [配乐 WAV](yunnan/20s/project/Yunnan.wav) · [编曲](yunnan/20s/project/score.py) · [单音采样](yunnan/20s/project/orchestra) |
+| 验证记录 | [高码率](yunnan/180s/work/QA.json) · [精简版](yunnan/180s/work/QA-view.json) | [短版](yunnan/20s/project/QA.json) |
+
+### 示例 · 找到并修改一个镜头
+
+以[红河州第 50 镜「个旧 · 锡器」](yunnan/180s/chapters/05.md)为例。
+
+1. 在[时间线第 50 行](yunnan/180s/work/shots.tsv#L50)找到起始帧 `1800` 和画面编号 `V412`，即全片第 60 秒。
+2. 打开 [V41.png](yunnan/180s/work/plates/V41.png)。末位 `2` 表示下格，`0` 和 `1` 分别表示上格和中格。更换锡壶画面时保留宁洱和鹤庆两格，避免影响其他镜头。
+3. 在[新增提示词](yunnan/180s/work/new-prompts.txt)中搜索 `V41.png`。这一组的通用构图指令决定留白和弧线，`BOTTOM third` 描述锡壶。需要精确还原已交付画面时，直接沿用原 PNG。
+4. 调整题字时，修改 `shots.tsv` 第四、五列。运镜和光效由 [film.cpp](yunnan/180s/work/film.cpp) 控制。先输出分镜总览检查题字和主体位置，再导出整片。
+
+## 在 macOS 重新渲染
+
+工程使用 C++、Python 与 FFmpeg。准备好 Xcode 命令行工具、pkg-config、Cairo、FreeType、支持 libx264 的 FFmpeg、FFprobe 和 Python 3。系统字体使用宋体与 DIN Condensed Bold，路径见各版 `film.cpp`。仓库未附系统字体。
+
+以下命令从仓库根目录运行。建议在工作副本中操作，脚本会重新生成同名时间码、检查报告或视频文件。
+
+~~~bash
+# 三分钟版，先预览分镜，再输出高码率 MP4
+bash yunnan/180s/work/build.sh board
+bash yunnan/180s/work/build.sh
+
+# 三分钟版，两遍编码输出较小的 MP4
+bash yunnan/180s/work/compact.sh
+
+# 20 秒短版
+bash yunnan/20s/project/build.sh
+~~~
+
+高码率版和精简版分别写入 `yunnan/180s/Yunnan180.mp4`、`yunnan/180s/Yunnan-view.mp4`。短版写入 `yunnan/20s/Yunnan.mp4`。若下载的是独立 ZIP，解压后从 `work` 或 `project` 目录执行 `bash build.sh`。
+
+<details>
+<summary>重做配乐、核对成片和更新分镜册</summary>
+
+已有 WAV 可以直接用于渲染。改编配乐时需要 NumPy 和 SciPy，生成分镜册另需 ReportLab。在仓库根目录执行以下命令，先生成配乐，再生成使用该配乐的影片。
+
+~~~bash
+python3 yunnan/180s/work/score.py
+bash yunnan/180s/work/build.sh
+python3 yunnan/180s/work/check.py
+(cd yunnan/180s && python3 atlas.py)
+~~~
+
+三分钟版的检查脚本会从 MP4 重新解码画面，并核对时长、章节、切点和行政区名单。精简版导出后用 `python3 yunnan/180s/work/check_view.py` 单独检查。短版改编配乐时运行 `python3 yunnan/20s/project/score.py` 后再渲染。
+
+[三分钟工程说明](yunnan/180s/work/README.md) · [短版工程说明](yunnan/20s/project/README.md)
+
+</details>
+
+## 素材来源与使用说明
+
+- 本片使用内置 ImageGen 生成的概念画面和程序动画。建筑、地貌、物产与民俗细节经过艺术化处理，正式对外宣传前建议由当地人员复核。
+- [参考推文](https://x.com/Yj0029/status/2132316768463184161)用于研究弧形构图、切换方式和声音节奏。工程未收录该视频或原声。
+- 两套工程共用同一组 50 个管弦乐单音采样，来自 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e)。[采样文件对照表](yunnan/180s/work/orchestra/map.json)保留原始路径。CC0 许可适用于这组采样。
+- [区划核对表](yunnan/180s/work/divisions.json)记录片中地名和隶属关系。地方特色选题资料见[工程说明的来源部分](yunnan/180s/work/README.md#来源)。
