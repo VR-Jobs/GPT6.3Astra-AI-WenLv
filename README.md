@@ -2,6 +2,10 @@
 
 ## 这里是云南 · YUNNAN
 
+**[进入影片展厅](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/)**　·　[187 镜与提示词](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#shots)　·　[制作流程](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#making)　·　[下载完整工程](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#downloads)
+
+点击「播放全片」观看三分钟版。播放时点「查看当前分镜」，即可阅读运镜说明、复制提示词或打开无字原图。在分镜区切换到 20 秒版，即可观看短片并查看对应的 39 镜。
+
 [![洱海岸线，三分钟版开场](yunnan/180s/stills/001.jpg)](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-180s-1080p.mp4)
 
 **[下载三分钟高清成片](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-180s-1080p.mp4)　·　[下载 20 秒短版](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-20s-1080p.mp4)　·　[浏览 18 页分镜册](yunnan/180s/atlas.pdf)　·　[全部发行附件](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/tag/yunnan-v1.0.0)**
@@ -26,7 +30,7 @@
 
 **整套下载**　[三分钟独立工程 ZIP](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-180s-source.zip) · [短版独立工程 ZIP](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-20s-source.zip) · [中文全称外挂字幕](https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/download/yunnan-v1.0.0/Yunnan-180s-full-names.srt) · [附件校验值](yunnan/SHA256SUMS.txt)
 
-原始工程包可以单独解压使用。仓库主分支保留了两套解包后的源码和素材，成片 MP4 与原始 ZIP 作为发行附件保存。单独克隆仓库不会下载这三份 MP4。
+原始工程包可以单独解压使用。仓库主分支保留了两套解包后的源码和素材，成片 MP4 与原始 ZIP 作为发行附件保存。克隆仓库会带上展厅的两份 1080p 播放版，发行版原片和 ZIP 仍须单独下载。
 
 ## 按州市找到家乡
 
@@ -118,3 +122,8 @@ python3 yunnan/180s/work/check.py
 - [参考推文](https://x.com/Yj0029/status/2132316768463184161)用于研究弧形构图、切换方式和声音节奏。工程未收录该视频或原声。
 - 两套工程共用同一组 50 个管弦乐单音采样，来自 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e)。[采样文件对照表](yunnan/180s/work/orchestra/map.json)保留原始路径。CC0 许可适用于这组采样。
 - [区划核对表](yunnan/180s/work/divisions.json)记录片中地名和隶属关系。地方特色选题资料见[工程说明的来源部分](yunnan/180s/work/README.md#来源)。
+
+
+## 维护 GitHub Pages
+
+展厅使用 `main` 分支下的 [docs](docs) 目录，包含本地字体、剧照和支持快进的网页视频。修改分镜、底图提示词或教程后，在仓库根目录执行 `python3 tools/build_site_data.py`，检查生成的 `docs/film.js` 和两组剧照，再提交更新。更新影片时请保持 30 fps 和原时间线，以便按镜号定位。片名字体为 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 的六字子集，附 [SIL 开放字体许可](docs/OFL.txt)。
