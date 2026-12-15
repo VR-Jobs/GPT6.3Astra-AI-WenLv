@@ -9,9 +9,11 @@
 <meta property="og:image" content="https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/media/D.webp">
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff" href="brush.woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="film.js"></script>
-<script defer src="app.js"></script>
+<script defer src="languages.js"></script>
+<script defer src="locale.js"></script>
+<script defer src="app.js?v=4"></script>
 </head>
 <body>
 <header id="home">
@@ -19,7 +21,7 @@
   <div class="wrap top">
     <a class="brand" href="#home"><img src="mark.svg" alt="">Astra <span>文旅</span></a>
     <nav><a href="#home" aria-current="page">影片</a><a href="#shots">分镜与提示词</a><a href="#making">制作流程</a><a href="#downloads">资源下载</a></nav>
-    <a class="github" href="https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv" target="_blank" rel="noopener" aria-label="在 GitHub 查看项目"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.76-1.34-1.76-1.1-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17a4.63 4.63 0 0 1 1.24 3.22c0 4.62-2.81 5.63-5.48 5.93.43.37.82 1.1.82 2.22v3.31c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span><i data-icon="external"></i></a>
+    <div class="utilities"><div class="langs"></div><a class="github" href="https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv" target="_blank" rel="noopener" aria-label="在 GitHub 查看项目"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.76-1.34-1.76-1.1-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17a4.63 4.63 0 0 1 1.24 3.22c0 4.62-2.81 5.63-5.48 5.93.43.37.82 1.1.82 2.22v3.31c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span><i data-icon="external"></i></a></div>
   </div>
   <div class="wrap intro">
     <div class="eyeline">Yunnan</div>
@@ -45,20 +47,20 @@
         <label><i data-icon="search"></i><input type="search" id="search" placeholder="搜索地名、风物或镜号" aria-label="搜索地名、风物或镜号"></label>
       </div>
     </div>
-    <div class="info"><span id="count" role="status"></span><button id="playVersion"></button></div>
+    <div class="info"><span id="count" role="status"></span><div class="langs"></div><button id="playVersion"></button></div>
     <div id="grid"></div>
     <div id="pages"></div>
     <noscript>请启用 JavaScript 查看分镜和播放器，或<a href="https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv">从仓库下载影片和工程</a>。</noscript>
   </section>
   <section id="making">
-    <h2>制作流程</h2>
+    <div class="sectionhead"><h2>制作流程</h2><div class="langs"></div></div>
     <div class="making">
       <aside><img src="180/061.jpg" loading="lazy" alt="元阳哈尼梯田的弧形田埂"><h3>从一条弧线开始</h3><p>把元阳的田埂、昆明的鲜花饼和普洱的茶山放在同一高度。切换画面时，眼睛仍能沿着那条弧线走。</p></aside>
       <div><div class="switch"><button data-guide="180" aria-pressed="true">三分钟版 · 6 步</button><button data-guide="20" aria-pressed="false">20 秒版 · 11 步</button></div><div id="steps"></div></div>
     </div>
   </section>
   <section id="downloads">
-    <h2>资源下载</h2>
+    <div class="sectionhead"><h2>资源下载</h2><div class="langs"></div></div>
     <p>两套工程各自包含无字底图、配乐、时间线和渲染源码。使用 macOS 命令行重建，MP4 成片可单独下载。</p>
     <div id="packages"></div>
     <a class="more" href="https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/tag/yunnan-v1.0.0">全部 15 份文件与校验值 <i data-icon="external"></i></a>
@@ -66,15 +68,15 @@
 </main>
 <footer class="wrap"><p>GPT6.3Astra-AI文旅 · 画面由 ImageGen 生成，结合程序动画制作。地貌与民俗细节经过艺术化处理。<br>片名字体 Ma Shan Zheng · <a href="OFL.txt">字体许可</a>　<a href="https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv#素材来源与使用说明">素材来源</a></p><a href="#home" class="circle" aria-label="返回顶部"><i data-icon="up"></i></a></footer>
 <dialog id="shot" aria-labelledby="name"><div class="bar">
-  <span id="position"></span><button class="circle" id="back" aria-label="上一镜"><i data-icon="left"></i></button><button class="circle" id="forward" aria-label="下一镜"><i data-icon="right"></i></button>
+  <span id="position"></span><div class="langs"></div><button class="circle" id="back" aria-label="上一镜"><i data-icon="left"></i></button><button class="circle" id="forward" aria-label="下一镜"><i data-icon="right"></i></button>
   <button class="circle close" aria-label="关闭分镜"><i data-icon="close"></i></button></div>
   <div id="detail"></div>
 </dialog>
 <dialog id="cinema" aria-label="影片放映">
-  <div class="bar"><strong>这里是云南</strong><span id="edition"></span><button class="circle close" aria-label="关闭播放器"><i data-icon="close"></i></button></div>
+  <div class="bar"><strong>这里是云南</strong><span id="edition"></span><div class="langs"></div><button class="circle close" aria-label="关闭播放器"><i data-icon="close"></i></button></div>
   <video playsinline preload="none" controls aria-label="云南宣传片"></video>
   <div class="bar"><span id="now"></span><button id="inspect">查看当前分镜 <i data-icon="right"></i></button></div>
-  <p id="problem" hidden>无法播放视频，请<a href="#downloads">下载原片</a>。</p>
+  <p id="problem" hidden>无法播放视频，请<a href="#downloads">下载原片</a></p>
 </dialog>
 </body>
 </html>

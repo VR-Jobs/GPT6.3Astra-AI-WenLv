@@ -1,0 +1,72 @@
+# Set the running time first
+At 30 fps reserve 90 frames for the opening, 60 for “This Is” and 90 for “Yunnan”. Divide the other 5,160 frames among 16 prefecture-level chapters. Allow 45 frames per chapter opener, then 30 or 45 per county-level area. The 91 short shots and 38 longer shots use 4,440 frames together. Vary framing or light between similar subjects. In Yuxi, for example, descend from the aerial shoreline at Fuxian Lake to the lake bed in Chengjiang, then look up at the net in Jiangchuan.
+
+Editing brief reconstructed after production
+“Read shots.tsv row by row. Use column one as the in-point and the next row’s first value as the exclusive out-point. End at frame 5400. Give every county, city and district its own interval. Separate places with the same name at different administrative levels. Keep the crest near the horizontal centre at every cut. Use straight cuts throughout.”
+# Choose subjects that share a curve
+Find a local silhouette. For wide shots try hills, terraces, ridges or river bends. For medium shots use roofs, tree crowns or animals. For close-ups try bowl rims, fruit peel, silver or petals. Alternate wide and macro views. Establish the place first, then choose material, lighting direction and background colour. A ridge can line up almost exactly with a bowl rim.
+
+The list covers 16 prefecture-level areas and their 129 county-level divisions. Each has a theme and an artistic interpretation. Foods, animals and landscapes may appear in several places. Have local reviewers check architecture, terrain, traditional dress, flora and fauna before official use.
+# Generate clean plates
+The production used the built-in ImageGen tool. It reused selected images from A through P. P removes the fixed cyclists from A. The 41 new triptychs run from V01 to V41. Divide each into equal horizontal thirds. Index 0 is the top, 1 the middle and 2 the bottom. V041 selects the middle of V04.png. Frame each panel separately. Only one appears on screen at a time.
+
+To regenerate one panel, paste this prefix followed by its subject description. The shot viewer combines them for you. Open the full prompt below it to see the actual triptych request.
+
+“Create one cinematic, photorealistic, full-bleed 16:9 still for a Yunnan travel campaign. A single dominant subject rises from below as a broad convex arc, highest near x=50%, y=46%, reaching y=70% on both sides. Let texture and raking light carry the image. Reserve the upper 42% for clean negative space. No text, borders, logos, graphics or montage. Do not include captions.”
+
+If the subject is too tall, pull back or clear the sky. The Ning’er revision removed branches covering the title. Gejiu switched to a complete tin teapot. Heqing used an arch of silver filigree. Compare the selected images in the storyboard.
+# Separate type and motion
+Generate the plate without text. Align the vertical crop to each recorded crest so matching shapes do not jump. Ordinary shots use 82 px Songti for Chinese and 40 px DIN Condensed Bold for English. Chapter openers use 97 and 43 px, title shots 147 and 43 px. Measure each line separately and centre it. Offset both lines for the gull. Build cyclists, birds, steam, petals and glints separately. film.cpp and cycles.h calculate camera movement and local animation per frame. The output resolution describes the canvas. Source image sizes vary.
+
+For the outline reveal, compare horizontal and vertical colour differences. Draw building and object edges over navy. Fade in colour over frames 6 to 8. This applies to Qilin, Mangshi, Lufeng, Dali Prefecture and Lijiang. The colour change remains part of the same shot.
+# Score the cuts
+There is no narration. At 120 BPM, score.py assigns 15 frames per beat. Start with D, A and D an octave higher. Let flute, clarinet and strings answer each other. Give each chapter its own harmonic sequence. Thin the arrangement in early Pu’er to expose light percussion. Accentuate the beat at the Chuxiong Torch Festival. Rise through Diqing, strip back the accompaniment at “This Is” and return to the lake on the last three notes.
+
+Each frame spans 1,600 audio samples. Place brief percussion at cuts and synthesise sounds for water, steam, wood and sparks. The single-note samples come from VSCO 2 Community Edition. Script pitch, envelopes, panning and reverb. Export WAV and mix it into the film at −3.3 dB. The film uses none of the reference post’s audio.
+
+A brief for a composer adapting the scripted score
+“Write 180 seconds of instrumental music without speech. Open on woodwinds and propel the rhythm with short string strokes. Save horns for expansive views. Use a pentatonic palette with a D minor colour at 120 BPM. Give each region a recognisable call and response. Mark each shot with a short note and avoid a continuous snare loop. Leave space at 175 seconds, return to the theme at 177 and finish cleanly at 180.”
+# Export and verify
+Run python3 score.py, then bash build.sh. Run python3 check.py to decode the compressed film and check duration, chapters, county coverage, frame differences, audio levels and images. Run python3 cues.py to refresh the CSV, full-name subtitles and player chapters separately. See the project README for output files, dependencies and editing limits.
+# Write the film brief
+“Create a Chinese travel concept film titled This Is Yunnan. I will supply a Chongqing reference and Yunnan subjects. Watch the whole film and listen to the entire soundtrack. Measure the actual frame rate, resolution, frame count, cuts and captions. Give each Yunnan subject the visual role of its counterpart. Keep the sun, hills, bowl rims, peel, fabric and moon at the same height to form a continuous convex arc below. Create original images and a new orchestral score without narration. Exclude reference footage and sound from the export.
+
+Deliver 607 frames at 1920×1080, 30 fps, cut into 39 shots at the specified frames. First test the tea hill, noodles, outlined pagodas and lit pagodas. Check shape, type and sound before finishing the others. Supply an MP4, timing sheet, all prompts, clean images and editable animation and music projects. Decode the export and report actual frame count, cut discrepancies and audio and video durations.”
+# Map the reference cuts
+Decode frames in display order and number them from 0. Resize to 240×135 and average the absolute differences of all RGB values between adjacent frames. In this film a score above 15 flagged a possible cut. Inspect frames on either side to reject flashes and motion. Check similar images below the threshold for material changes in matching compositions.
+
+Log the first frame, exclusive end, duration, caption position, subject apex, colour, camera move, independent motion and note onset. Frame numbers take precedence over rounded seconds.
+# Find Yunnan equivalents
+Record the visual task of each original shot before picking a subject. The bridge needs a red arch continuing past both edges, so use the redwood shore of Erhai. The egret needs bright white feathers and dark space for type, so use a black-headed gull at Dianchi. The hot pot needs steam, copper and warmth, so use a Chuxiong mushroom pot.
+
+Write one sentence explaining the connection in each group of three. If frames are too similar, change colour or material. If shapes diverge, reframe.
+# Prepare a four-shot test
+Read the full English prompt for E.png. Generate a vertical triptych of equal-height 16:9 views in this order from top to bottom — tea hill, noodles, pagodas. Leave the upper centre of each panel empty and free of type. Use tea rows, a white porcelain rim and the middle spire as alignment points. Prevent any panel from bleeding into another. Check the three crops individually and regenerate only the failed panels.
+# Crop and align the crest
+Normalise each panel by its own width and height, with zero at top left. Measure the central crest’s y value and enter it in column three of the shot sheet. Ignore stray glints and passing birds or sparks. Choose the anchor by subject — the ridge, far rim of the teacup, central spire or outer edge of the dewdrop.
+
+Most crests should land about 45.9% down the final frame. Check both horizontal edges for seams and leave a gap below the caption. Adjust crop and position before changing local proportions.
+# Animate separate elements
+Start with an empty plate. Remove people, bicycles and their shadows while preserving tree shadows and road curvature. Sample points along the road centre and join them with a smooth curve. Align each cyclist to its tangent, alternate the legs with the crank and match the tree shadow direction.
+
+Give birds different paths over the lake. Delay the wingtips behind the shoulders and stagger flap rates. Limit changing reflections to the water. Vary speeds and directions for petals, sparks and snow. Add type last.
+# Set bilingual titles
+Typeset separately. Keep generated plates free of text. On a 1920×1080 canvas, use Songti size 73 for Chinese place names and DIN Condensed Bold size 37 for English. Centre them at (960,297) and (960,386). For the opening and closing Yunnan titles use Chinese size 147 and English size 39 with centre lines at 286 and 385. Move both lines to x=1460 for the gull.
+
+Use white on dark backgrounds and near-black on pale ones. Optically centre using the actual glyph bounds. Balance the spaces around the middle dot. Check long English titles and the brightest backgrounds.
+# Cut and loop
+Follow the sheet frame by frame without global dissolves, white flashes or wipes. Trace pale blue edges from the same pagoda photo for frames 124 through 131. Restore colour at 132. Show the drop at 477, cut to snow peaks at 483 and hold for 53 frames. Return to the shore with “Yunnan” at 536.
+
+Treat the closing 71 frames as the time immediately before the start. Use one timeline for reflections, birds, riders and camera. Join frames 605, 606, 0, 1 and 2 to check for a repeated freeze.
+# Compose a new score
+Write a chamber orchestral cue lasting 607/30 seconds, free of narration and lyrics. Let clear flute, clarinet and a touch of oboe voice D4, A4 and D5 at frames 0, 42 and 74 with room to breathe. Add bass near 68 and spiccato violin at 132. Gradually widen the sound with cello, horn and double bass.
+
+Increase note density with the uneven cuts. Avoid forcing a fixed BPM. Stop the run with a high note at 483, leave space and answer with four light notes at 505, 512, 519 and 526. Return to a broad chord at 536 and fade out. Avoid vocals, continuous heavy drums, a pop beat throughout or borrowed melodies.
+# Export and check independently
+Render frames 0 through 606 in order. Encode MP4 with H.264, BT.709, yuv420p and 30 fps, plus 48 kHz stereo AAC. Decode the output again. Check for 607 frames, black or duplicate frames, spelling, seams and jumps. Encoder keyframes do not count editorial cuts.
+
+Run the same difference test again. Compare with the reference and list missed or extra cuts by frame. Listen again for the pause at 483 and the landing at 536.
+# Adapt the brief to another destination
+“Set the destination to [city or region]. Prioritise the supplied [landmarks, plants, food, crafts and landscapes]. Preserve the wide frame, continuous lower arc, centred bilingual titles, progressively shorter shots and final pause. Describe each original shape, colour, scale and role before proposing a local replacement. Name structures and species only when verified.
+
+Test every image three ways. Is it recognisable at thumbnail size? Can the apex match both adjacent shots? Is there room for two lines above? Change the angle or subject if any answer is no.”

@@ -38,7 +38,7 @@ function change(delta){
     });
   }
   $$('#scenes img').forEach((n,i)=>n.classList.toggle('active',i===scene));
-  $('#place span').textContent=scenes[scene][1];
+  updateLandscape();
   $('#index').textContent=pad(scene+1);
   $('.track b').style.width=(scene+1)*25+'%';
 }
@@ -51,35 +51,44 @@ const size=12, search=$('#search'), region=$('#region');
 for (const v of new Set(film['180'].shots.map(s=>s.region))){
   if(!['片头','片尾','落版'].includes(v))region.add(new Option(v,v));
 }
+function updateRegions(){
+  for(const option of [...region.options].slice(1)){
+    option.textContent=tr(option.value,translations.regions[option.value]);
+  }
+}
+const normal=value=>value.toLowerCase().replace(/[’']/g,'').replace(/[-·]+/g,' ').replace(/\s+/g,' ').trim();
 function render(){
-  const q=search.value.trim().toLowerCase();
-  filtered=film[version].shots.filter(s=>(!region.value||s.region===region.value)&&
-    (s.id.includes(q)||[s.area,s.region,s.title,s.en,s.plate==='P'?'洱海 大理':''].join(' ').toLowerCase().includes(q)));
+  const q=normal(search.value);
+  filtered=film[version].shots.filter(s=>{
+    const x=extras.get(s);
+    const keywords=[s.id,s.area,s.region,s.title,s.en,x.area,translations.areas[s.region],s.plate==='P'?'洱海 大理 Erhai Dali':''];
+    return (!region.value||s.region===region.value)&&normal(keywords.join(' ')).includes(q);
+  });
   const total=filtered.length, start=(page-1)*size, end=Math.min(total,start+size);
-  $('#count').textContent=total ? `第 ${start+1}–${end} 镜 · 共 ${total} 镜` : '未找到匹配的镜头';
-  $('#playVersion').innerHTML=icon('play')+(version==='180'?'播放三分钟版':'播放 20 秒版');
+  $('#count').textContent=total ? tr(`第 ${start+1}–${end} 镜 · 共 ${total} 镜`,`${start+1}–${end} of ${total} ${total===1?'shot':'shots'}`) : tr('未找到匹配的镜头','No matching shots');
+  $('#playVersion').innerHTML=icon('play')+tr(version==='180'?'播放三分钟版':'播放 20 秒版','Play '+edition(version)+' film');
   $('#grid').innerHTML=filtered.slice(start,end).map(s=>`
-    <button class="card" data-id="${s.id}" aria-label="查看第 ${s.id} 镜 ${esc(s.title)} 的分镜与提示词">
+    <button class="card" data-id="${s.id}" aria-label="${esc(tr(`查看第 ${s.id} 镜 ${s.title} 的分镜与提示词`,`Shot ${s.id} · ${shotTitle(s)} · Details and prompts`))}">
       <span class="frame"><img loading="lazy" width="640" height="360" src="${version}/${s.id}.jpg" alt=""><em>${s.id}</em></span>
-      <span class="line"><strong>${esc(s.title)}</strong><small>${time(s.start)}</small></span>
+      <span class="line"><strong>${esc(shotTitle(s))}</strong><small>${time(s.start)}</small></span>
     </button>`).join('');
   $$('.card').forEach((b,i)=>b.onclick=()=>showShot(version,start+i,filtered));
   const last=Math.ceil(total/size), controls=$('#pages');
   controls.hidden=last===1;
   if(!total){
-    controls.innerHTML='<button class="reset">清除筛选，查看全部分镜</button>';
+    controls.innerHTML='<button class="reset">' + tr('清除筛选，查看全部分镜','Clear filters and show all shots') + '</button>';
     controls.firstChild.onclick=()=>switchVersion(version);
     return;
   }
-  let html=`<button aria-label="上一页" data-page="${page-1}" ${page===1?'disabled':''}>${icon('left')}</button>`;
+  let html=`<button aria-label="${tr('上一页','Previous page')}"  data-page="${page-1}" ${page===1?'disabled':''}>${icon('left')}</button>`;
   let prev=0;
   for(let i=1;i<=last;i++){
     if(i!==1&&i!==last&&Math.abs(page-i)>1)continue;
     if(i-prev>1)html+='<span>…</span>';
-    html+=`<button aria-label="第 ${i} 页" data-page="${i}" ${i===page?'aria-current="page"':''}>${i}</button>`;
+    html+=`<button aria-label="${tr('第 '+i+' 页','Page '+i)}"  data-page="${i}" ${i===page?'aria-current="page"':''}>${i}</button>`;
     prev=i;
   }
-  controls.innerHTML=html+`<button aria-label="下一页" data-page="${page+1}" ${page===last?'disabled':''}>${icon('right')}</button>`;
+  controls.innerHTML=html+`<button aria-label="${tr('下一页','Next page')}"  data-page="${page+1}" ${page===last?'disabled':''}>${icon('right')}</button>`;
   $$('[data-page]').forEach(b=>b.onclick=()=>{
     page=Number(b.dataset.page);render();
     $('.card').focus({preventScroll:true});
@@ -104,42 +113,47 @@ for(const modal of [shot,cinema]){
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();
   });
 }
-function copyButton(){return '<button class="clipboard">'+icon('copy')+'复制提示词</button>'}
+function copyButton(){return '<button class="clipboard">'+icon('copy') + tr('复制提示词','Copy prompt')+'</button>'}
 async function copy(e){
   const b=e.currentTarget, paragraph=b.previousElementSibling;
   try{
     await navigator.clipboard.writeText(paragraph.textContent);
-    b.textContent='已复制';
+    b.textContent=tr('已复制','Copied');
   }catch{
     const range=document.createRange();
     range.selectNodeContents(paragraph);
     const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
-    b.textContent='已选中，请手动复制';
+    b.textContent=tr('已选中，请手动复制','Selected. Copy manually.');
   }
-  setTimeout(()=>b.innerHTML=icon('copy')+'复制提示词',2400);
+  setTimeout(()=>b.innerHTML=icon('copy')+tr('复制提示词','Copy prompt'),2400);
 }
 function showShot(v,i,list=film[v].shots){
   activeVersion=v;activeList=list;activeIndex=i;
   const s=list[i], full=v==='180', folder=raw+(full?'180s/work/':'20s/project/')+'plates/';
   const ref=s.plate==='P';
-  const title=full?(ref?'底图 A 的生成提示词':s.cell==='单幅'?'图像生成原词':'单幅复做提示词'):(s.id==='007'||s.id==='039'?'画面复用指令':'中文单幅提示词 · 教学改写');
-  const original=key=>`<details><summary>${key}.png · ${key==='P'?'基于 A 的编辑指令':'完整生成原词'}</summary><p>${esc(film.plates[key])}</p>${copyButton()}</details>`;
-  $('#position').textContent=(full?'三分钟版':'20 秒版')+'　'+s.id+' / '+film[v].shots.length;
+  const x=extras.get(s);
+  const panel=tr(s.cell,{'单幅':'Single','上格':'Top','中格':'Middle','下格':'Bottom'}[s.cell]);
+  const locationText=[...new Set(english?[translations.areas[s.region],x.area]:[s.region,s.area])].filter(Boolean).join(' · ');
+  const title=full?(ref?tr('底图 A 的生成提示词 · 中译','Plate A · Original prompt'):
+    s.cell==='单幅'?tr('图像生成提示词 · 中译','Original image prompt'):tr('单幅复做提示词','Single-image recreation prompt')):
+    (s.id==='007'||s.id==='039'?tr('画面复用指令','Reuse instructions'):tr('单幅提示词 · 教学改写','Single-image teaching prompt'));
+  const original=key=>`<details><summary>${key}.png · ${key==='P'?tr('基于 A 的编辑指令 · 中译','Original edit using A'):tr('完整生成提示词 · 中译','Full original prompt')}</summary><p>${esc(tr(translations.plates[key],film.plates[key]))}</p>${copyButton()}</details>`;
+  $('#position').textContent=edition(v)+'　'+s.id+' / '+film[v].shots.length;
   $('#back').disabled=i===0;$('#forward').disabled=i===list.length-1;
   $('#detail').innerHTML=`<div id="still">
-    <img src="${v}/${s.id}.jpg" alt="${esc(s.title)}的成片截图">
-    <button class="primary" id="seek">${icon('play')}从此镜播放</button>
-    <p>${time(s.start,true)} – ${time(s.end,true)}　·　${s.end-s.start} 帧<br>时间码为分、秒、帧，每秒 30 帧。<br>
-    <a href="${folder+s.plate}.png" target="_blank" rel="noopener">${s.plate}.png · ${s.cell} ↗</a>　弧顶高度 ${s.y}
-    ${ref?`<br><a href="${folder}A.png" target="_blank" rel="noopener">编辑参考图 A.png ↗</a>`:''}</p>
+    <img src="${v}/${s.id}.jpg" alt="${esc(shotTitle(s))} ${tr('成片截图','film still')}">
+    <button class="primary" id="seek">${icon('play')}${tr('从此镜播放','Play from here')}</button>
+    <p>${time(s.start,true)} – ${time(s.end,true)}　·　${s.end-s.start} ${tr('帧','frames')}<br>${tr('时间码为分、秒、帧，每秒 30 帧。','Timecode in minutes, seconds and frames at 30 fps.')}<br>
+    <a href="${folder+s.plate}.png" target="_blank" rel="noopener">${s.plate}.png · ${panel} ↗</a>　${tr('弧顶高度','Crest at')} ${s.y}
+    ${ref?`<br><a href="${folder}A.png" target="_blank" rel="noopener">${tr('编辑参考图','Reference')} A.png ↗</a>`:''}</p>
   </div><div id="copyarea">
-    <h2 id="name">${esc(s.title)}</h2>
-    <p>${[...new Set([s.region,s.area])].filter(Boolean).join(' · ')} ${esc(s.en)}</p>
-    <h3>运镜与剪辑</h3><p>${esc(s.motion)}</p>
-    ${s.check?'<h3>画面检查</h3><p>'+esc(s.check)+'</p>':''}
+    <h2 id="name">${esc(shotTitle(s))}</h2>
+    <p>${esc(locationText)}${!english?' '+esc(s.en):''}</p>
+    <h3>${tr('运镜与剪辑','Camera and editing')}</h3><p>${esc(tr(s.motion,x.motion))}</p>
+    ${s.check?'<h3>'+tr('画面检查','Quality check')+'</h3><p>'+esc(tr(s.check,x.check))+'</p>':''}
     <h3>${title}</h3>
-    <div class="word"><p>${esc(s.prompt)}</p>${copyButton()}</div>
-    ${ref?'<p>先生成 A，再以 A 为参考图编辑出无人骑行道 P。</p>':''}
+    <div class="word"><p>${esc(full?tr(x.prompt,s.prompt):tr(s.prompt,x.prompt))}</p>${copyButton()}</div>
+    ${ref?'<p>'+tr('先生成 A，再以 A 为参考图编辑出无人骑行道 P。','Generate A first. Edit it into P to clear the cycle path.')+'</p>':''}
     ${ref&&!full?original('A'):''}
     ${!full||ref||s.cell!=='单幅'?original(s.plate):''}
   </div>`;
@@ -164,13 +178,13 @@ function current(){
 }
 function sync(){
   const s=current();
-  $('#now').textContent=s.id+'　'+s.title;
+  $('#now').textContent=s.id+'　'+shotTitle(s);
 }
 function play(v,start=0){
   playing=v;
   if(shot.open)shot.close();
   $('#problem').hidden=true;
-  $('#edition').textContent=v==='180'?'三分钟版':'20 秒版';
+  $('#edition').textContent=edition(v);
   $('#problem a').href=release+v+'s-1080p.mp4';
   cinema.showModal();
   if(player.dataset.v!==v){
@@ -191,20 +205,35 @@ $('#inspect').onclick=()=>{
   const i=Number(current().id)-1;
   cinema.close();showShot(playing,i);
 };
-function guide(v){
+let guideVersion='180';
+function guide(v,expanded=[true]){
+  guideVersion=v;
   $$('[data-guide]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.guide===v));
-  $('#steps').innerHTML=film[v].steps.map(([title,body],i)=>
-    `<details ${i===0?'open':''}><summary><span>${pad(i+1)}</span>${esc(title)}</summary><p>${esc(body)}</p></details>`).join('');
+  const steps=english?translations[v].steps:film[v].steps;
+  $('#steps').innerHTML=steps.map(([title,body],i)=>{
+    if(!english)body=body.replace(/“Create one cinematic.*?”/,'“'+translations.prefix+'”')
+      .replace('完整的实际三联生成提示词在附录','分镜详情下方可展开三联图提示词，切换到英文可查看原词');
+    return `<details ${expanded[i]?'open':''}><summary><span>${pad(i+1)}</span>${esc(title)}</summary><p>${esc(body)}</p></details>`;
+  }).join('');
 }
 $$('[data-guide]').forEach(b=>b.onclick=()=>guide(b.dataset.guide));
+function packages(){
 $('#packages').innerHTML=['180','20'].map(v=>{
   const full=v==='180',url=release+v+'s-';
   return `<article class="package" style="--photo:url(media/${full?'P':'C'}.webp)">
-    <h3>${full?'三分钟版 · 148 镜':'20 秒版 · 39 镜'}</h3>
-    <a class="primary" href="${url}source.zip">${icon('download')}下载完整工程 <small>${full?'238':'105'} MB</small></a>
-    <div class="links"><a href="${url}1080p.mp4">高清成片</a><a href="${url}prompts.txt">提示词 TXT</a>
-    <a href="${url}${full?'atlas':'making-of'}.pdf">${full?'分镜册':'教程'} PDF</a>
-    <a href="${repo}/blob/main/yunnan/${v}s/${full?'work':'project'}/README.md" target="_blank" rel="noopener">重建指南 ↗</a></div>
+    <h3>${edition(v)} · ${film[v].shots.length} ${tr('镜','shots')}</h3>
+    <a class="primary" href="${url}source.zip">${icon('download')}${tr('下载完整工程','Get full project')} <small>${full?'238':'105'} MB</small></a>
+    <div class="links">
+      <a href="${url}1080p.mp4">${tr('高清成片','HD film')}</a>
+      <a download href="guide-${v}-${tr('zh','en')}.txt">${tr('中文教程与提示词 TXT','English guide & prompts TXT')}</a>
+      <a href="${url}${full?'atlas':'making-of'}.pdf">${full?tr('中文分镜册','Storyboard (Chinese)'):tr('中文教程','Tutorial (Chinese)')} PDF</a>
+      <a href="${repo}/blob/main/yunnan/${v}s/${full?'work':'project'}/README.md" target="_blank" rel="noopener">${tr('重建指南','Build notes (Chinese)')} ↗</a>
+      <a href="${url}prompts.txt">${tr('原版提示词 TXT','Original workbook (Chinese)')}</a>
+    </div>
   </article>`;
 }).join('');
+}
+updateRegions();
+updateLandscape();
+packages();
 switchVersion('180');

@@ -1,0 +1,517 @@
+This Is Yunnan · 20s · 39 shots
+
+Timecode is minutes, seconds and frames at 30 fps. Out-points are exclusive. The original image requests are in English.
+
+Production guide
+
+01  Write the film brief
+
+“Create a Chinese travel concept film titled This Is Yunnan. I will supply a Chongqing reference and Yunnan subjects. Watch the whole film and listen to the entire soundtrack. Measure the actual frame rate, resolution, frame count, cuts and captions. Give each Yunnan subject the visual role of its counterpart. Keep the sun, hills, bowl rims, peel, fabric and moon at the same height to form a continuous convex arc below. Create original images and a new orchestral score without narration. Exclude reference footage and sound from the export.
+
+Deliver 607 frames at 1920×1080, 30 fps, cut into 39 shots at the specified frames. First test the tea hill, noodles, outlined pagodas and lit pagodas. Check shape, type and sound before finishing the others. Supply an MP4, timing sheet, all prompts, clean images and editable animation and music projects. Decode the export and report actual frame count, cut discrepancies and audio and video durations.”
+
+02  Map the reference cuts
+
+Decode frames in display order and number them from 0. Resize to 240×135 and average the absolute differences of all RGB values between adjacent frames. In this film a score above 15 flagged a possible cut. Inspect frames on either side to reject flashes and motion. Check similar images below the threshold for material changes in matching compositions.
+
+Log the first frame, exclusive end, duration, caption position, subject apex, colour, camera move, independent motion and note onset. Frame numbers take precedence over rounded seconds.
+
+03  Find Yunnan equivalents
+
+Record the visual task of each original shot before picking a subject. The bridge needs a red arch continuing past both edges, so use the redwood shore of Erhai. The egret needs bright white feathers and dark space for type, so use a black-headed gull at Dianchi. The hot pot needs steam, copper and warmth, so use a Chuxiong mushroom pot.
+
+Write one sentence explaining the connection in each group of three. If frames are too similar, change colour or material. If shapes diverge, reframe.
+
+04  Prepare a four-shot test
+
+Read the full English prompt for E.png. Generate a vertical triptych of equal-height 16:9 views in this order from top to bottom — tea hill, noodles, pagodas. Leave the upper centre of each panel empty and free of type. Use tea rows, a white porcelain rim and the middle spire as alignment points. Prevent any panel from bleeding into another. Check the three crops individually and regenerate only the failed panels.
+
+05  Crop and align the crest
+
+Normalise each panel by its own width and height, with zero at top left. Measure the central crest’s y value and enter it in column three of the shot sheet. Ignore stray glints and passing birds or sparks. Choose the anchor by subject — the ridge, far rim of the teacup, central spire or outer edge of the dewdrop.
+
+Most crests should land about 45.9% down the final frame. Check both horizontal edges for seams and leave a gap below the caption. Adjust crop and position before changing local proportions.
+
+06  Animate separate elements
+
+Start with an empty plate. Remove people, bicycles and their shadows while preserving tree shadows and road curvature. Sample points along the road centre and join them with a smooth curve. Align each cyclist to its tangent, alternate the legs with the crank and match the tree shadow direction.
+
+Give birds different paths over the lake. Delay the wingtips behind the shoulders and stagger flap rates. Limit changing reflections to the water. Vary speeds and directions for petals, sparks and snow. Add type last.
+
+07  Set bilingual titles
+
+Typeset separately. Keep generated plates free of text. On a 1920×1080 canvas, use Songti size 73 for Chinese place names and DIN Condensed Bold size 37 for English. Centre them at (960,297) and (960,386). For the opening and closing Yunnan titles use Chinese size 147 and English size 39 with centre lines at 286 and 385. Move both lines to x=1460 for the gull.
+
+Use white on dark backgrounds and near-black on pale ones. Optically centre using the actual glyph bounds. Balance the spaces around the middle dot. Check long English titles and the brightest backgrounds.
+
+08  Cut and loop
+
+Follow the sheet frame by frame without global dissolves, white flashes or wipes. Trace pale blue edges from the same pagoda photo for frames 124 through 131. Restore colour at 132. Show the drop at 477, cut to snow peaks at 483 and hold for 53 frames. Return to the shore with “Yunnan” at 536.
+
+Treat the closing 71 frames as the time immediately before the start. Use one timeline for reflections, birds, riders and camera. Join frames 605, 606, 0, 1 and 2 to check for a repeated freeze.
+
+09  Compose a new score
+
+Write a chamber orchestral cue lasting 607/30 seconds, free of narration and lyrics. Let clear flute, clarinet and a touch of oboe voice D4, A4 and D5 at frames 0, 42 and 74 with room to breathe. Add bass near 68 and spiccato violin at 132. Gradually widen the sound with cello, horn and double bass.
+
+Increase note density with the uneven cuts. Avoid forcing a fixed BPM. Stop the run with a high note at 483, leave space and answer with four light notes at 505, 512, 519 and 526. Return to a broad chord at 536 and fade out. Avoid vocals, continuous heavy drums, a pop beat throughout or borrowed melodies.
+
+10  Export and check independently
+
+Render frames 0 through 606 in order. Encode MP4 with H.264, BT.709, yuv420p and 30 fps, plus 48 kHz stereo AAC. Decode the output again. Check for 607 frames, black or duplicate frames, spelling, seams and jumps. Encoder keyframes do not count editorial cuts.
+
+Run the same difference test again. Compare with the reference and list missed or extra cuts by frame. Listen again for the pause at 483 and the landing at 536.
+
+11  Adapt the brief to another destination
+
+“Set the destination to [city or region]. Prioritise the supplied [landmarks, plants, food, crafts and landscapes]. Preserve the wide frame, continuous lower arc, centred bilingual titles, progressively shorter shots and final pause. Describe each original shape, colour, scale and role before proposing a local replacement. Name structures and species only when verified.
+
+Test every image three ways. Is it recognisable at thumbnail size? Can the apex match both adjacent shots? Is there room for two lines above? Change the angle or subject if any answer is no.”
+
+Shot guide
+
+001  Yunnan
+00:00:00 – 00:01:12 · P.png · single · crest 39.1%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. High aerial looking straight down at Erhai Lake, Dali. Tiny ripples on deep peacock blue water fill the upper half. A thin strip of gold reflects at far right. Below, the shore of a peninsula forms a symmetrical arch peaking at 50% across and 46% down, meeting both edges at 78%. Pack the shore with flame-orange and vermilion dawn redwoods. A deserted pale grey cycle path follows their inner edge. Low light from the right casts long shadows across dark green grass. Exclude sky, horizon, islands, boats, people, bicycles and birds. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Use the empty plate P. Place three cyclists along the measured path, fly white birds from right to left and limit gold glints to the right of the lake. Centre the title.
+Quality check
+The red arc should register before the tiny cyclists. If the road looks straight, regenerate the shoreline. Stretching the image will distort it.
+
+002  Dianchi Lake · Black-Headed Gull
+00:01:12 – 00:02:14 · B.png · single · crest 50.0%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Extreme profile close-up of a winter-plumage black-headed gull preening its back at Dianchi Lake. Head at left, eye at x=27%, y=41%, small charcoal patch behind it. The dark-tipped red bill dips down left into silver-white feathers. A white wing arcs across the lower half. Low gold rim light from the left picks out the down. Reserve the upper right 40% for blurred dark pine green. Only one bird. No horizon, branches or direct gaze. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Push in slowly. A translucent eyelid briefly sweeps over the eye and softens the reflection. Move both title lines to the right.
+Quality check
+Keep the eye deep black. On a replacement plate, measure its position before moving the blink mask to avoid a grey flash on the feathers.
+
+003  Lugu Lake · Sunrise
+00:02:14 – 00:03:14 · C.png · single · crest 37.8%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Telephoto double exposure of sunrise over Lugu Lake. A huge apricot-gold sun wider than the frame rises from below, peaking at x=50%, y=45% and meeting both edges at 76%. Outside the disc the sky is deep crimson. Inside it, orange-gold horizontal clouds hang over layers of misty mountains and a still lake. At lower right, a tiny wooden canoe with one standing paddler in silhouette. No second sun, bright patches above centre, birds, trees or foreground figures. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Zoom from 1.018× to 1.037×. Let the water shimmer at the bottom. Draw seven distant birds flying left. Keep the boat fixed on the plate.
+Quality check
+If this looks like an ordinary sunset, specify that the disc exceeds the frame width and contains both the hills and the lake.
+
+004  Pu’er · Tea Hills
+00:03:14 – 00:03:28 · E.png · top · crest 47.2%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Profile of a round tea hill in Pu’er. Dark green hedges curve horizontally down its contours. Gold light shines through fresh tips in front. Distant grey hills disappear into warm ivory morning mist. A tiny picker in a conical hat carries a basket at far right. No large frontal figures, straight converging rows or peaks near the title. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Drift the mist slightly in the upper half and add a few dust motes. Use dark lettering on the light background.
+Quality check
+Match the outer tea rows to the white bowl rim in the next shot. The picker gives scale. Keep the hill dominant.
+
+005  Mengzi · Crossing-the-Bridge Noodles
+00:03:28 – 00:04:04 · E.png · middle · crest 36.9%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Look across a white porcelain bowl of Mengzi crossing-the-bridge rice noodles at extremely close range. Show only the far curved rim, clear gold chicken broth, fine round white noodles, sliced meat, scallions and red pepper. Side light catches the soup and steam rises against deep brown. Exclude chopsticks, hands, table views, whole utensils and spaghetti. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Only 6 frames. Keep the original steam and add a faint wisp. The rim must land at the right height on frame one.
+Quality check
+White strands, white bowl and gold broth must read at thumbnail size. Extra garnish costs recognition time.
+
+006  Dali · Three Pagodas
+00:04:04 – 00:04:12 · E.png · bottom · crest 27.5%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Distant frontal view of the Three Pagodas at Chongsheng Temple, Dali. A tall tapering pale square tower stands between two shorter white ones on gently arched trees and roofs. Cangshan in silhouette, open deep blue twilight, warm lights already on the towers. Centre precisely. No fourth tower, oblique view, foreground obstacles, dimensions or lettering. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Generate E2 in colour first. Use horizontal and vertical colour differences to trace eaves, treetops and ridges in pale blue over navy.
+Quality check
+Keep the same colour source. Generating the line art separately can move storeys, spires and side towers.
+
+007  Dali · Dusk
+00:04:12 – 00:04:27 · E.png · bottom · crest 27.5%
+Single-shot recreation or reuse
+Reuse the preceding colour plate E2. Preserve the spires, perspective and horizon. Contrast deep cobalt sky with warm glowing eaves. Show only a few traditional roofs and trees below the white pagodas.
+Camera and editing
+Cut straight to colour at frame 132. Start at 1.025× to match the line art, push to 1.075× and brighten the warm lights gradually.
+Quality check
+Toggle frames 131 and 132. Steady spires make the change read as lights coming on.
+
+008  Luoping · Canola Blossoms
+00:04:27 – 00:05:15 · F.png · top · crest 38.9%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. A rounded hill carpeted in Luoping canola. Golden petals and stamens resolve in front, merging into yellow in the distance. Small karst peaks in mist at both edges, plain clear blue sky above. No central peak, road, wire, buildings or sun. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Push gently along the crest. Add a few yellow petals and dark lettering on the sky.
+Quality check
+Extend the field beyond both edges. Keep drifting petals away from the titles.
+
+009  Chuxiong · Mushroom Hot Pot
+00:05:15 – 00:06:01 · F.png · middle · crest 33.3%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Chuxiong wild mushroom soup in a copper hot pot. Look slightly down across the rim at very close range. The far copper edge arches over golden chanterelles, porcini and caps in amber broth. Side light picks out thin steam against warm brown-black. Avoid a full overhead pot, side dishes, protruding handles or obscuring vapour. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Raise steam from the pot. Keep the bright copper edge crisp.
+Quality check
+Carry forward the field’s gold, then match copper to citrus peel. Keep the caps distinct from the broth.
+
+010  Huaning · Citrus
+00:06:01 – 00:06:18 · F.png · bottom · crest 30.6%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Backlit macro of freshly cut Huaning citrus. The arched rind spans the frame, with a thin clear layer of white pith and beads of water on the outer skin. Tiny juice sacs glow inside translucent orange segments. Dark burgundy background. No fruit platter, lemon, cool set or large splashes. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Sweep highlights over droplets and flesh. Lock the silhouette.
+Quality check
+Visible white pith distinguishes this arc from the copper pot.
+
+011  Chenggong · Roses
+00:06:18 – 00:07:06 · G.png · top · crest 33.5%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. A dense round mound of roses from pale peach and pink to deep carmine. Curled petals show distinct droplets and translucent edges. Centre one blossom on the crest against deep green garden bokeh. No wrapping, vase, long stems, butterflies or shower of petals. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Keep the large blooms still. Rotate a few falling pink petals and pass a faint gleam over the highlights.
+Quality check
+Match the red flower at centre to the next red fruit at exactly that point.
+
+012  Baoshan · Coffee Cherries
+00:07:06 – 00:07:21 · G.png · middle · crest 30.4%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. A dome of freshly picked Baoshan Arabica cherries with bright ruby skin, dew and natural dimples. One complete cherry crowns the pile. A few coffee leaves on the sides, blurred reddish brown behind. No roasted beans, cup, long cherry stalks, strawberries or packaging. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Sweep a highlight over the skins. Fruit and leaves belong to the plate.
+Quality check
+Use red fruit. If the model gives roasted beans, specify fresh skin, foliage and dew.
+
+013  Lincang · Tea Leaf
+00:07:21 – 00:08:08 · G.png · bottom · crest 31.8%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Supermacro of the upper edge of a fresh green tea leaf. Light shines through thin yellow-green tissue. A vertical midrib branches on both sides, and sharp serrations carry tiny droplets against dark green mountain forest bokeh. No whole tree, clumps, oversized drops or smooth margins. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Skim light across the edge and dew.
+Quality check
+Point the midrib at the previous cherry. Align their positions across the cut without morphing the fruit.
+
+014  Tengchong · Hot Springs
+00:08:08 – 00:08:26 · H.png · top · crest 37.2%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Look slightly down into a Tengchong hot spring. Clear turquoise water washes over the domed edge of pale beige mineral deposits. Golden ripple patterns project onto light rock, steam rises in wisps, deep teal pool above. No tiles, people, railings, fountains or thick fog obscuring the curve. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Draw steam and moving underwater highlights separately. Add a few particles.
+Quality check
+Steam rises. Highlights stay submerged. Mixing the layers looks like mist stuck to glass.
+
+015  Jianshui · Purple Pottery
+00:08:26 – 00:09:06 · H.png · middle · crest 32.9%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. The wet copper-brown shoulder of Jianshui purple pottery on the wheel. The shoulder rises at centre, with fine horizontal lines following its curve. Only the potter’s fingertips touch the clay at right. Grazing light, dark warm brown behind. No full pot, glazed white porcelain, extra fingers, floating tools or inscriptions. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Move light across the wet surface. Keep the hand and vessel still.
+Quality check
+Use grooves and shine to convey texture in ten frames. The wheel rotation was never animated or filmed.
+
+016  Jianchuan · Woodcarving
+00:09:06 – 00:09:18 · H.png · bottom · crest 23.7%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Close detail of a semicircular walnut architectural carving from Jianchuan. A warm arc above peonies in varied relief and curling petals. Side light reveals grain and chisel grooves against solid black. No gilded metal, flat patterns, text or complete gatehouse. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Brush light over raised grain and petals only.
+Quality check
+Keep a continuous bright edge and reserve black for white titles.
+
+017  Lijiang · Old Town
+00:09:18 – 00:09:27 · I.png · top · crest 34.5%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. A distant blue-hour view of Dayan Old Town, Lijiang. Dense tiled roofs follow a low arc picked out by warm gold lights and red lanterns. The tiers of Wangu Pavilion turn up at the corners in the centre. Mountain shadows fade into deep blue dusk. No modern towers, bright signs, crowds of faces or fireworks. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Gradually brighten existing warm eave lights. Set the vertical sampling factor below the arc to 1.16.
+Quality check
+Carry amber from the wood onto the tiles. Those points of light anticipate gold thread.
+
+018  Chuxiong · Yi Embroidery
+00:09:27 – 00:10:10 · I.png · middle · crest 31.6%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Macro of Chuxiong Yi embroidery on black fabric arched from below. Gold edging follows the curve. Symmetrical floral and ram-horn scrolls in red, turquoise and yellow silk show individual thread directions. Dark wine background. No prints, plastic sequins, legible text or asymmetry. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Glide light along the silk without losing stitches.
+Quality check
+Emphasise thread weight and direction. If the thumbnail looks solid red, increase contrast between gold trim and black cloth.
+
+019  Pu’er · Ripe Tea
+00:10:10 – 00:10:24 · I.png · bottom · crest 32.1%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Look over the far curved rim of a white porcelain cup of ripe Pu’er tea. Rich clear red liquid, amber ripples and faint dark leaves. A wisp of steam rises against deep green bokeh. No teapot, full tea setting, hands, milk or thick white clouds. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Move steam and highlights separately. Lock the rim.
+Quality check
+Match the cup to the gold embroidery, then the warm tea to the torches. Keep the red liquid translucent.
+
+020  Yi Torch Festival
+00:10:24 – 00:11:04 · J.png · top · crest 44.8%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Torch Festival at night in a Yi community in Yunnan. A distant crowd lifts torches along a rounded ridge. Keep the figures low in silhouette. Orange and yellow flames trace the arc, scattering sparks into black sky. No close faces, stage lights, fireworks or thick smoke over the title. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Pulse the brightness and float embers upwards. Leave space for white type.
+Quality check
+Concentrate sparks just over the torches. The dark gap gives a clean cut to cool water.
+
+021  Jinsha River · Shore
+00:11:04 – 00:11:16 · J.png · middle · crest 37.0%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. High view of the Jinsha River bank. Smooth wet multicoloured pebbles form a semicircle below, glinting at a low angle. Deep teal river above, a fine white line of foam on the shore. No beach umbrellas, footprints, sand piles or large waves. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Vary light only on the water above. Keep the stones fixed.
+Quality check
+Trace the curve with foam, then cut from shoreline pebbles to submerged ones.
+
+022  Yuxi · Fuxian Lake
+00:11:16 – 00:11:26 · J.png · bottom · crest 44.8%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Under the clear water of Fuxian Lake, Yunnan. Small pale stones form a rounded mound. Refracted sunlight weaves gold and cyan patterns across them. Deep cobalt water above, surface ripples at the very top only. No coral, marine fish, divers, text or dense bubbles. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Move the light patterns across the bed and float a few particles slowly.
+Quality check
+Match stone edges first and colour second. Maintain crest height as the view goes underwater.
+
+023  Puzhehei · Lotus Leaf
+00:11:26 – 00:12:05 · K.png · top · crest 28.4%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. One lotus leaf at Puzhehei in close-up. Fine veins radiate from the centre of an emerald arch. A single crystal drop sits on the rim with smaller beads against dark peacock-green bokeh. No pond of flowers, animals, ranks of seed heads or central light source. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Fade a single star glint up and down on the drop.
+Quality check
+Locate its highlight first. Never reuse pixel coordinates from another plate.
+
+024  Xishuangbanna · Grilled Fish
+00:12:05 – 00:12:18 · K.png · middle · crest 28.0%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Extreme close-up of the arched back of Dai lemongrass grilled fish in Xishuangbanna. Scoring exposes white flesh through blistered golden skin. Scatter a few spices and lemongrass strands. Fine smoke against deep brown. Avoid a whole plated dish, full head, table clutter or flames masking detail. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Lift steam above the skin. The skin moves only with the gentle camera push.
+Quality check
+Show the white flesh between grill marks to make the food identifiable.
+
+025  Kunming · Jacaranda
+00:12:18 – 00:12:27 · K.png · bottom · crest 28.0%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Kunming in spring. Look slightly down over a jacaranda crown in full bloom. Blue-violet flowers form a broad dome, sunlit clusters in front against clear pale blue sky. No trunk, road signs, wires, people or solid purple backdrop. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Drift a few purple petals down beside the crown. Use dark type on the light sky.
+Quality check
+Crop to the crown so the food’s curve suddenly reads as a whole tree.
+
+026  Dehong · Peacock
+00:12:27 – 00:13:04 · L.png · top · crest 26.9%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Crop into the continuous curve of a Dehong peacock’s open tail fan. Blue-green and gold eyespots follow the arc, fine iridescent strands outlined by backlight against blurred dark jade green. Tail feathers only. No head, body, feet or second bird. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Sweep light over the filaments. Hold the fan’s edge steady.
+Quality check
+If the full bird appears, specify a crop at the outermost eyespots.
+
+027  Diqing · Highland Barley
+00:13:04 – 00:13:14 · L.png · middle · crest 31.5%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Extreme close-up of ripe highland barley in Diqing. Golden heads rise in a gentle mound. Long backlit awns form a soft gold fringe with grains and hairs clearly separated. Dark green forest out of focus behind. No isolated stalks, large sky, people or farm machinery. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Pass a subtle light over bright areas. Individual awns are not animated.
+Quality check
+Match feather filaments to awns so texture connects before teal turns gold.
+
+028  Dali · Tie-Dye
+00:13:14 – 00:13:23 · L.png · bottom · crest 28.4%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Dali Bai tie-dyed cotton draped over a rounded form. Deep indigo and white floral resist patterns are distinct. Side light catches fibres, dye bleed and minute folds against warm ochre. Avoid flat swatches, English letters, logos or plastic shine. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Light only the pale patterns. Brighten ochre behind the title separately.
+Quality check
+Ochre echoes the barley. Indigo sets up the red chilli.
+
+029  Qiubei · Red Chili
+00:13:23 – 00:14:02 · M.png · top · crest 39.6%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. One curved dried Qiubei chilli fills the lower half, its arched top leading to a stalk at right. Warm highlights on densely wrinkled scarlet skin, sparse floating sparks, near-black red behind. No plate of peppers, chopped chilli, flames or type. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Slide the reflection sideways and raise a few warm embers.
+Quality check
+If the stalk dominates, move it to the edge. Let the red arc register first.
+
+030  Kunming · Rose Pastry
+00:14:02 – 00:14:12 · M.png · middle · crest 33.9%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. A round Kunming flower pastry split in the middle. Golden brown egg-washed crust with deep pink rose petal filling glimpsed through the gap. Crisp flaky layers and crumbs on dark plum. No packaging, cartoon roses, piles of pastries, plates or hands. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Sweep light across the crust. Keep the split still.
+Quality check
+Expose only a sliver of filling at centre. A strong round edge lets the pastry cut to an enormous moon.
+
+031  Cangshan · Full Moon
+00:14:12 – 00:14:18 · M.png · bottom · crest 21.3%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. A huge warm yellow full moon rises behind dark Cangshan ridges under deep ultramarine sky. The detailed disc nearly spans the frame, crest centred. Keep the ridge low with one tiny traditional pagoda silhouette at lower left. No second moon, star trails, building clusters, flare or blown white disc. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Use a lower sampling factor of 1.16 and push gently into the moon for just 6 frames.
+Quality check
+Keep lunar texture and the low ridge. Remove distractions so it reads in 0.2 seconds.
+
+032  Yuanyang · Rice Terraces
+00:14:18 – 00:14:27 · N.png · top · crest 44.1%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. A morning over the flooded Hani terraces of Yuanyang. Golden mirror paddies curve in tiers around a rounded hill. Dark banks separate reflections angled in different directions. Distant hills fade into peach-gold mist. No straight farm grids, skyline or dominant central tree. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Push towards the existing crest. Let the painted reflections do most of the work.
+Quality check
+Nest small curves in the large one. The ginkgo veins repeat that rhythm.
+
+033  Tengchong · Ginkgo
+00:14:27 – 00:15:05 · N.png · middle · crest 21.1%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. A single golden ginkgo leaf in autumn in Tengchong, cropped to the upper fan edge. Fine radial veins in a backlit translucent blade with a shallow central notch. Soft sage-green bokeh. No tree, fallen leaves, stalk, buildings or pedestrians. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Add a few yellow flecks and a light sweep. Blend pale grey-green into the upper frame for dark type.
+Quality check
+Brighten only the background behind the letters to preserve gold veins.
+
+034  Dongchuan · Red Earth
+00:15:05 – 00:15:14 · N.png · bottom · crest 41.8%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. Profile of a round hill of Dongchuan red earth. Rust and crimson bands of ploughed soil alternate with small bright green crops along the slope. A tiny tree at the edge gives scale, misty mountain layers beneath pale peach sky. No aerial checkerboard, large central tree, roads or city. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Push gently and use dark titles in the sky.
+Quality check
+Carry radial veins into bands of red soil. The next jump to cold blue snow accelerates the rhythm.
+
+035  Lijiang · Snow Mountain
+00:15:14 – 00:15:21 · O.png · top · crest 31.6%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. A winter night in the Lijiang mountains. Heavily snow-laden evergreens form a rounded foreground hill. A sharper snowy peak rises behind in blue twilight. Faint warm light on pines and snow line, sparse fine flakes crossing dark blue sky diagonally. Exclude summit buildings, ski equipment, fireworks, flat white expanses or blizzards. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Raise the alignment guide to 43.4% so both ridges show. Draw diagonal snow in several sizes.
+Quality check
+The forest defines the curve. The sharper peak foreshadows the mountain sequence.
+
+036  Napa Lake · Horses
+00:15:21 – 00:15:27 · O.png · middle · crest 52.9%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. A chestnut adult horse grazes next to a standing foal in profile on the high meadow of Napa Lake, Shangri-La. Keep their outlines separate and low on a gently arched slope. Backlight rims them in gold under broad morning mist and soft trees. No third horse, overlapping limbs, riders, fences or oversized foreground head. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Zoom from 1.12× to 1.145×. Add a trace of dust and leave the horses in their original poses.
+Quality check
+Only 6 frames. Separate silhouettes matter more than a running animation.
+
+037  Jingmai · Morning Dew
+00:15:27 – 00:16:03 · O.png · bottom · crest 31.7%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Bring the subject up from below and extend it past both sides in a broad convex arc. Centre the crest at x=50%, about 46% from the top, descending to 70% at either edge. Leave the upper 45% clear. One morning dewdrop on a fresh horizontal tea leaf on Jingmai Mountain. Extreme macro reveals a huge clear hemisphere containing an upside-down reflection of forested mountains. One sharp star highlight on the rim, deep emerald bokeh. No equally large drops, reflected text or rainbow halos. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Pulse the glint once. On the high note at frame 483, cut to mountains filling the frame.
+Quality check
+Reveal the mountains inside the drop first, then at full scale. Use a hard cut without a liquid morph.
+
+038  This Is
+00:16:03 – 00:17:26 · D.png · single · crest 44.8%
+Single-shot recreation or reuse
+Create a single photorealistic 16:9 landscape film still. Alpenglow on the main peak of Meili Snow Mountain. A distant telephoto view centres the triangular summit 46% from the top. Gold-orange dawn on the peak and snow folds, cool blue and lavender shadows. Sky fading from indigo to violet to apricot pink. Puffy lavender clouds at the foot. Keep the sky clear. No visible sun, birds, buildings, people or type. Use realistic materials, subtle tonal variation and side lighting. Fill the frame. No lettering, border, logo or watermark.
+Camera and editing
+Ease from 1.082× to 1.024× over 53 frames. Drift cloud layers separately. Fly six distant birds left to right. Display only “THIS IS” and its Chinese equivalent.
+Quality check
+Hold back “Yunnan” so the viewer can take in the peak and open sky after the rapid cuts.
+
+039  Yunnan
+00:17:26 – 00:20:07 · P.png · single · crest 39.1%
+Single-shot recreation or reuse
+Reuse the empty shoreline P.png from shot 1. Preserve canopy, lake, reflections, horizon and light source exactly. Do not generate a similar shore.
+Camera and editing
+Use negative time for the final 71 frames. Cyclists, reflections, birds and camera continue moving. Frame 0 picks up the next increment.
+Quality check
+Play frames 606, 0 and 1 twice in sequence. People and birds should advance without jumping.
+
+Appendix · Original generation prompts. Use A as the reference for P.
+
+A.png
+Generate a SINGLE spectacular photorealistic full bleed widescreen 16:9 landscape aerial film still of the curved tree-lined shoreline of Lake Erhai at Dali in Yunnan. 4K. This will be animated later. NO letters, NO captions, NO frames. Very high overhead aerial shot gazing down on the lake. Bold, clean, precisely symmetrical graphic composition, warm cinematic late afternoon sun from the right, long shadows.
+The top half of frame is nothing but beautiful, very dark deep peacock teal blue rippling water with a slender vertical band of sparkling golden sunshine reflected at the extreme RIGHT edge. Absolutely no sky, mountains, horizon, islands or boats. A rounded promontory comes up INTO the frame from BELOW exactly like a huge arch or rainbow or the top of planet Earth: its perfectly arched rim peaks at horizontal center x=50% y=46% of frame height and slopes down smoothly to y=78% at the far left and far right edges. The outer curved rim is lined with a narrow very dense necklace of flaming orange and scarlet autumn dawn redwood trees, casting long shadows diagonally inland. A slender pale cycling path directly inside this red necklace follows this exact arc. A few MINUSCULE cyclists on the path to show scale. Deep emerald lawn and dramatic shadows inside the arc, scattered pines at far bottom corners. The red orange arc against dark turquoise must be the focal point. Top half open dark water. Crisp tiny details, rich saturated deep colors, photoreal Leica aerial photography, glowing rim light, contemplative luxury tourism campaign. Absolutely NO BIRDS, no text, no borders, no logos. Wide 16:9.
+
+B.png
+Single 16:9 widescreen photorealistic very close wildlife portrait, a beautiful winter plumage black-headed gull (红嘴鸥) at Dianchi Lake, Yunnan preening its back. Perfect softly detailed white head in profile facing lower left with round black glossy eye, dark charcoal small ear patch just behind eye, bright vermilion RED delicate beak with dark tip directed diagonally down left into its glistening white feathers. The eye is at x=27%, y=41%. Gently curved swanlike neck flows down to the right. The round arc of its white wing and pale silvery grey feathers fills the entire bottom half edge to edge. Frame crops torso. Behind is even very dark pine teal green bokeh in shadow, no horizon. Isolate one gull, left aligned; rightmost 40% must be completely open empty dark distant background at the top. Luminous golden edge lighting from left catches each fine down feather on top of its head against shadowy green. Ultra realistic, National Geographic, immaculate fine feather detail and highlight rolloff. No text anywhere, no graphics, no border, no other birds.
+
+C.png
+16:9 wide cinematic fine art photograph of sunrise at Lugu Lake in Yunnan, China. A surreal telephoto double exposure photographic illusion. One impossibly HUGE perfectly circular golden apricot rising SUN disk occupies the entire LOWER HALF of the frame. The apex of the sun's round arc at center is 45 percent down from the top of frame, and the arc meets the left and right edges at y=76 percent down. Sun diameter is GREATER THAN THE WIDTH of the picture. Above and outside its arc is pure saturated dark crimson RED SKY with minute atmospheric texture. The inside of the sun is a richly detailed luminous ORANGE sky with fine horizontal amber cloud wisps, and hazy layered silhouettes of mountain ranges descending to the quiet mirrored lake. A TINY dark silhouette of a single narrow traditional wooden canoe with one standing paddler, extremely small and positioned bottom right on tranquil water. Vast red space above, no bright areas above center, no second sun, no trees, no birds, no text, no borders. Minimalist bold graphic composition but with true photographic realism, luxurious natural gradients in vermilion, flame and gold.
+
+D.png
+Single widescreen 16:9 panoramic landscape fine art photograph. Dawn alpenglow over Meili Snow Mountain, the iconic sharp pyramidal peak of Kawagebo, Yunnan China. Golden orange light on the eroded snow striations and rocky ridges and cold blue and lavender shadows. The tip of the main steep peak is positioned at the EXACT horizontal center and ONLY 46 percent from top. Leave a generous 45 percent completely empty unbroken sky above the mountain. Brilliant sky gradient from deep indigo navy at top edge through dusky violet, mauve, soft apricot rose near horizon. Peaks rise out from the vast, deep, dramatic pillowy lavender and amber ocean of clouds floating at foot of the mountain with rich wisps of morning cloud obscuring parts of the foothills at the bottom of photograph. Emotional, grand, unusual, moving and saturated, glowing golden tip. Extremely crisp realistic high-altitude telephoto landscape photography. No visible sun, NO BIRDS. No lettering, no borders, no people or buildings. True edge to edge 16:9.
+
+E.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Profile of a single smooth domed lush green tea plantation hill of Pu’er in a sea of mist, tea hedges in beautiful curving horizontal rows following contours of the dome. Tiny tea picker on far right. Pale warm ivory foggy background of receding grey mountains.
+MIDDLE third: Food macro very close-up looking over the arching far lip of a white bowl of Yunnan crossing-the-bridge rice noodles, steaming clear golden chicken soup, smooth round white long rice noodles, sliced pink pork, spring onion and red chili, against dark deep brown background. No chopsticks.
+BOTTOM third: Symmetrical front-on distant landscape of the THREE PAGODAS of Chongsheng Temple in Dali at blue hour, tall creamy tan 16-level tapered square pagoda centered between two shorter identical flanking white pagodas. Three lit pagodas rise on a hill of temple roofs and trees, distant shadowy Cangshan foothills and deep cobalt blue empty twilight sky. Tops of towers well below mid sky.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+F.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: A single perfectly round hill completely covered in a dense ocean of yellow rapeseed flowers at Luoping with distant karst peaks at far edges sinking in mist. Azure light blue empty sky. Very detailed flowers close to camera in foreground.
+MIDDLE third: Extreme close-up looking into a copper pot of Yunnan wild mushroom hotpot. Curved far copper rim, a feast of various little golden chanterelles, porcini and mushrooms in simmering delicious amber broth, gentle steam against dark brown background.
+BOTTOM third: Extreme macro backlit cross-section of a juicy freshly sliced orange. The outer arc of rind is covered in sparkling droplets of water. Glowing translucent orange segments. Rich dark burgundy red empty background.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+G.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Large rounded hill formed entirely by luxurious pink and dark red and pale peach roses in bloom with jeweled water droplets on the petals, against dark deep green garden bokeh.
+MIDDLE third: A convex heap of glistening ripe, shiny, bright ruby RED Arabica coffee cherries. A few coffee leaves, a single cherry clearly articulated on top. Blurred dark red brown background.
+BOTTOM third: Extreme macro of the arched top edge of a single fresh luminous lime GREEN tea leaf, with its backlit branching veins and tiny dewdrops on the sharply detailed serrated edge, against darker green forest bokeh. Prominent central vertical vein.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+H.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Overhead close view of a dome of natural beige mineral deposits in the clear blue turquoise hot spring at Tengchong. Water washes over the arched edge, caustic golden sun ripples on pale rock at bottom, pool is deep teal above with faint steam drifting.
+MIDDLE third: The rounded shoulder of a Jianshui Yunnan unglazed terracotta pot on a potter’s wheel, deep copper brown wet clay, beautiful horizontal concentric fine lines, the very tips of a potter’s fingers touching its right edge. Dark warm brown empty background.
+BOTTOM third: Extreme close up of a semicircular carved dark golden walnut wood architectural relief from Jianchuan, beautiful ornate Chinese carved botanical peonies in high relief with curled wood petals, raked amber light emphasizing depth against solid black background.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+I.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Blue hour telephoto cityscape of Dayan old town Lijiang. A glowing many tiered red wooden Wangu pavilion with upturned eaves rising from the center of a sweeping broad arch of traditional Chinese tiled rooftops traced by golden lights and red lanterns. Above dark petrol blue evening with misty mountains.
+MIDDLE third: Extremely detailed macro of the rounded arc of a black fabric panel of hand crafted Yi minority embroidery from Chuxiong, intricate symmetrical floral ram horn swirl motifs red, turquoise and yellow, golden trim around curved edge. Distinct silk stitches and filaments. Dark wine red background.
+BOTTOM third: Macro looking across arched far rim of porcelain tea cup, rich translucent luminous amber red pu-erh tea inside with swirling golden ripples, a few dark tea leaves and a wisp of steam. Dark green bokeh beyond.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+J.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Many blazing orange and yellow torches held high above a large crowd of tiny dark backlit silhouettes at a Yunnan fire festival on a domed hillside at night, cinders drift up into empty deep black sky.
+MIDDLE third: High angle on the Jinsha River looking down at curved edge of a domed beach of wet smooth multicolored round pebbles, dark teal river water in upper half, a thin line of white foam breaking on stones.
+BOTTOM third: Beautiful underwater landscape of Fuxian Lake Yunnan. Pale rounded mound of tiny white stones in the foreground under crystal clear water covered in sparkling golden and cyan sunlight caustics, deep cobalt blue open water above with vague rippled surface at very top.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+K.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Close up of a single broad, emerald green lotus leaf, peaks in rounded arc in middle, radial veins, a large spherical dew pearl and smaller droplets. Dark peacock teal bokeh above.
+MIDDLE third: Extreme sumptuous macro of the rounded back of a delicious golden char grilled whole tilapia fish rubbed with spices and lemongrass in Yunnan Dai style. Crispy scored skin and caramelized grill marks, subtle smoke against dark brown backdrop.
+BOTTOM third: One huge dome of blooming lavender blue jacaranda tree with thousands of purple flowers filling lower frame, against pale pastel blue clear sky, Kunming spring. Seen a little from above; no tree trunks. Sharp sunlit clustered blossoms, fine detail.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+L.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Macro tightly cropped edge of a magnificent green peacock tail fan, a continuous curved dome of iridescent blue turquoise and gold eyespots and luminous fine strands arcing like a sunrise, against a plain dark jade green defocused backdrop. Show only feathers, no bird body.
+MIDDLE third: A gently domed hill of ripe golden highland barley with a backlit fringe of long silky grain with fine golden bristles against shadowy forest green. Incredible texture, extreme closeup.
+BOTTOM third: Extreme close-up of the curved shoulder of a single dome of indigo blue tie-dyed cotton cloth, showing delicate white resist-dyed Bai floral patterns and leaves, individual fibers sharply lit, against warm ochre tan background.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+M.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Macro of a large curved glistening scarlet dried wrinkled Qiubei red chili pepper with stem on right, a few sparks and glowing warm highlights, against deep almost black maroon.
+MIDDLE third: Very close macro of a golden round flaky layered Chinese flower pastry broken in half revealing a deep pink sweet rose petal filling inside; delicate golden flakes, beautifully polished egg washed domed arch of the pastry against dark plum background.
+BOTTOM third: An ENORMOUS highly detailed full yellow moon rising behind the dark silhouette of snow capped mountain ridges of Cangshan. Moon is so huge that its warmly glowing textured disk spans almost entire width, symmetrical arc. Tiny silhouette of a Chinese traditional pagoda on a mountain on lower left. Very dark ultramarine blue night above..
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+N.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: A curved hill entirely made of golden mirror flooded Yunnan Hani rice terraces at Yuanyang, curving layers of paddies follow contour of the hill, reflection of a luminous peach golden dawn sky; atmospheric mountains in fog in background.
+MIDDLE third: Bright golden yellow fan shaped ginkgo leaf with finely ribbed backlit translucent veins like a fan, extreme close up on upper edge in a broad round arc, soft sage green bokeh backdrop.
+BOTTOM third: One round undulating Dongchuan red earth hill, striated curved bands of tilled rust-red crimson soil and little bright green farm fields. A tiny tree on one side and distant foggy mountains, pearly light peach sky.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+O.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Rounded summit of a dense forest of evergreen trees covered in thick white snow on a Lijiang mountain, a higher sharp snowy ridge in distance, night powder drifting in rich dark blue twilight sky.
+MIDDLE third: A chestnut horse and little foal in profile on a softly curved green highland meadow at Napa Lake, Shangri-La, side lit in morning mist. Two figures are separate silhouettes, medium wide, small and LOW so most of frame above them is golden morning sky and foggy trees.
+BOTTOM third: An extreme supermacro of a single large domed transparent drop of water sitting on a horizontal fresh green tea leaf, the drop filled with an upside-down reflection of the forest landscape. One sharp starburst glint on the rim. Dark deep emerald green bokeh beyond.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+P.png
+Precisely the same photograph. Remove all cyclists and bicycles from the path, both the white and the red cyclist near center and left and the ghostly bicycles on the right, including their small cast shadows. Leave the curved cycle path fully deserted, uninterrupted empty concrete. Make NO other changes. Preserve exactly the framing, every tree, crown height, tree shadows, water texture and color, sun reflection and sharpness. No text. 16:9 full bleed.

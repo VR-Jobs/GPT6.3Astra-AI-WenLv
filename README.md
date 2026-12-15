@@ -2,7 +2,9 @@
 
 ## 这里是云南 · YUNNAN
 
-**[进入影片展厅](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/)**　·　[187 镜与提示词](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#shots)　·　[制作流程](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#making)　·　[下载完整工程](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#downloads)
+**[中文展厅](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/) · [English](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/?lang=en)**　·　[187 镜与提示词](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#shots)　·　[制作流程](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#making)　·　[下载完整工程](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#downloads)
+
+默认显示中文。点选「EN」可切换到英文，分享链接时会保留语言。下载区提供两版影片各自的中英文教程与提示词 TXT，原始工程和 PDF 保持发行时的内容。
 
 点击「播放全片」观看三分钟版。播放时点「查看当前分镜」，即可阅读运镜说明、复制提示词或打开无字原图。在分镜区切换到 20 秒版，即可观看短片并查看对应的 39 镜。
 
@@ -126,4 +128,4 @@ python3 yunnan/180s/work/check.py
 
 ## 维护 GitHub Pages
 
-展厅使用 `main` 分支下的 [docs](docs) 目录，包含本地字体、剧照和支持快进的网页视频。修改分镜、底图提示词或教程后，在仓库根目录执行 `python3 tools/build_site_data.py`，检查生成的 `docs/film.js` 和两组剧照，再提交更新。更新影片时请保持 30 fps 和原时间线，以便按镜号定位。片名字体为 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 的六字子集，附 [SIL 开放字体许可](docs/OFL.txt)。
+展厅使用 `main` 分支下的 [docs](docs) 目录，包含本地字体、剧照和支持快进的网页视频。修改分镜、底图提示词或教程后，在仓库根目录执行 `python3 tools/build_site_data.py`，再核对 [双语文稿](tools/lang)，运行 `python3 tools/build_languages.py` 和 `python3 tools/check_languages.py`，检查生成的剧照、脚本和四份 TXT，再提交更新。更新影片时请保持 30 fps 和原时间线，以便按镜号定位。片名字体为 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 的六字子集，附 [SIL 开放字体许可](docs/OFL.txt)。

@@ -1,0 +1,49 @@
+用本镜单独设定的运镜参数|Use the camera settings specific to this shot.
+沿洱海弧岸走一段|Follow the curved shore of Erhai.
+按底图小路拟合骑行轨迹，令曲柄驱动膝盖，另算落在草地上的影子|Fit the cycle path to the road in the plate, drive the knees with the crank and calculate shadows on the grass separately.
+13 只海鸥分开振翅，右侧金光跟着水面闪动|Stagger the wing strokes of 13 gulls and flicker gold reflections on the right of the lake.
+首镜从 0 秒起，尾镜动画时间从负 3 秒起|Start the opening animation at zero and the closing animation at −3 seconds.
+保持上半部简洁|Keep the upper half clear.
+轻轻拉远|Pull back gently.
+沿主体上缘生成稀疏的暖白色热气|Raise sparse wisps of warm white steam along the top edge.
+用两层噪声叠出卷曲上升的轨迹，控制透明度|Layer two noise fields to curl the steam upwards and control its opacity.
+镜头对准红嘴鸥的眼睛，约 0.35 秒时闪过透明瞬膜，保留角膜小高光|Frame the gull’s eye. At about 0.35 seconds, pass a translucent eyelid over it and preserve a small corneal highlight.
+文字排到画面右侧|Set the type on the right.
+将文字移至右侧，避开鸟眼|Keep it clear of the eye.
+往主体轻推|Push gently towards the subject.
+保留花冠外形，用轻风带动花面，另绘花瓣飘落，尽量避开标题|Keep the flower crown intact. Stir the surface lightly and draw falling petals away from the title.
+扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静|Sweep light from left to right. Use the plate’s luminance to add warm reflections to shiny areas while keeping the dark background still.
+在上方叠加两层上升水汽，在下方让水面焦散缓慢错动，保留水汽的透明度|Overlay two layers of rising translucent vapour above. Offset the caustics slowly against each other below.
+让摄影机从容掠过画面，保持大轮廓稳定，以横向轻移和构图接续传递动感|Glide sideways with the silhouette steady. Carry the movement across the cut with matching framing.
+上方增加一组横向掠过的飞鸟|Add a flock crossing the upper frame.
+给画面下部施加小幅、渐入的风动，人物和牲畜并未单独绑定动作|Ease a slight wind into the lower frame. People and livestock have no separate animation rigs.
+用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰|Drift mist slowly using two noise layers at different spatial frequencies. Start partway up the mountain and keep the outline clear.
+沿瀑布向下移动细条状的明暗纹理，保留石头和树叶的轮廓|Move narrow strips of light and shade down the falls. Preserve rock and foliage edges.
+叠加向上漂浮的橙红色火星|Float orange-red sparks upwards.
+明暗脉动增强火光和击打的节拍感|Pulse the light to accent the glow and rhythm of the strikes.
+把细碎波纹限制在水面一侧|Confine fine ripples to the water side.
+高光集中在画幅右缘，近岸的波纹逐渐减弱|Concentrate glints at the right edge and fade the ripples near shore.
+先以深蓝线稿显形，8 帧内回到彩色|Begin with an outline on dark blue and return to colour within eight frames.
+压住暗部，只让原有暖光随着运镜微微亮起|Hold down the shadows and gently brighten existing warm lights as the camera moves.
+保持建筑线条稳定|Keep architectural lines steady.
+用克制的摄影机运动把视线带向动物|Use restrained camera movement to guide the eye to the animals.
+保留自然姿态，避免将身体局部做弹性变形|Preserve their natural poses. Avoid stretching individual body parts.
+镜头靠近露珠时，高光沿水滴边缘一闪，细长星芒在镜头中段最亮|As the camera approaches, flash a glint along the drop’s edge. Peak the slender starburst midway through.
+给叶缘加轻微风动，暖高光横扫叶脉，在深色背景前突出纤维和水珠|Stir the leaf edge gently and sweep warm light over the veins, bringing out fibres and droplets against the dark background.
+在实心的绿色背景上另绘 24 只小蝶|Draw 24 small butterflies separately over the solid green background.
+以不同的相位拍翅，随不规则弧线向上飞起|Stagger their wing beats and send them up along irregular arcs.
+在画面下半部移动一层细密的横向高光，让明亮部分随时间闪烁|Move a fine layer of horizontal highlights through the lower half, letting bright areas flicker.
+用数层正弦波模拟水底交叠的焦散，亮纹随时间滑过浅水和石子|Layer sine waves to simulate overlapping underwater caustics sliding over shallows and pebbles.
+用移动高光扫过乐器的弧面，轻微的暖色光晕在中间拍达到峰值|Pass a glint over the curved instrument. Peak the faint warm halo on the middle beat.
+手部来自底图|The hand is part of the plate.
+火把本身的明暗也随时间起伏|Vary the brightness of the torches over time as well.
+留出银丝纹理，避免亮部失去细节|Retain silver filigree detail without clipping the highlights.
+保留日轮、山脊和小船的相对位置|Lock the relative positions of sun, ridge and canoe.
+在低空绘制掠过水面的飞鸟，给下缘的细波加反光|Draw low birds skimming the water and add reflections to the fine ripples below.
+叠加 182 颗大小不同的雪粒，风向偏左，给予近处雪粒更大的下落速度|Overlay 182 snow particles of varying sizes. Drift left and drop nearer flakes faster.
+在草场下缘加很轻的风动和浮尘|Add faint wind and airborne dust at the lower edge of the meadow.
+马匹保留底图姿态|Keep the horses in their original poses.
+拉远雪峰，低处晕开粉紫晨雾|Pull back from the snowy peak as pink-lavender mist spreads low in the frame.
+鸟群从左侧进入，在山体前向右飞|Bring birds in from the left and fly them right across the mountains.
+保留月面纹理，远处加入一小群飞鸟|Preserve the lunar surface and add a small distant flock.
+让山脊托住月面，给“这里是”留足两秒|Let the ridge support the moon. Hold “This Is” for a full two seconds.
