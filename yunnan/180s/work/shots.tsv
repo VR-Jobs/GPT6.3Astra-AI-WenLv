@@ -1,0 +1,148 @@
+0	P	0.391	云南	YUNNAN	hero	0	2	云南省	片头
+90	M1	0.339	昆明 · 鲜花饼	KUNMING · ROSE PASTRY	steam	0	1	昆明市	昆明市
+135	B	0.5	西山 · 红嘴鸥	XISHAN · BLACK-HEADED GULL	fog	0	0	西山区	昆明市
+180	K2	0.28	五华 · 蓝花楹	WUHUA · JACARANDA	flower	1	0	五华区	昆明市
+210	V010	0.17	盘龙 · 金殿山茶	PANLONG · CAMELLIAS	flower	0	0	盘龙区	昆明市
+240	G0	0.335	呈贡 · 斗南玫瑰	CHENGGONG · DOUNAN ROSES	flower	0	0	呈贡区	昆明市
+270	V021	0.29	富民 · 杨梅	FUMIN · CHINESE BAYBERRY	macro	0	0	富民县	昆明市
+300	V380	0.37	官渡 · 官渡粑粑	GUANDU · GUANDU FLATBREAD	steam	0	0	官渡区	昆明市
+330	V022	0.28	宜良 · 烤鸭	YILIANG · ROAST DUCK	steam	0	0	宜良县	昆明市
+360	V012	0.25	晋宁 · 古滇青铜	JINNING · DIAN BRONZE	macro	0	0	晋宁区	昆明市
+405	V020	0.27	安宁 · 温泉	ANNING · HOT SPRINGS	spring	0	0	安宁市	昆明市
+435	V031	0.32	石林 · 石峰	SHILIN · STONE FOREST	breeze	0	0	石林彝族自治县	昆明市
+480	V032	0.33	禄劝 · 轿子山杜鹃	LUQUAN · JIAOZI AZALEAS	flower	1	0	禄劝彝族苗族自治县	昆明市
+525	V030	0.45	嵩明 · 稻浪	SONGMING · RICE FIELDS	wind	1	0	嵩明县	昆明市
+555	V040	0.4	寻甸 · 北大营草场	XUNDIAN · BEIDAYING PASTURES	wind	1	0	寻甸回族彝族自治县	昆明市
+585	N2	0.418	东川 · 红土地	DONGCHUAN · RED EARTH	breeze	1	0	东川区	昆明市
+630	V071	0.37	昭通 · 乌蒙云海	ZHAOTONG · WUMENG MOUNTAINS	mist	1	1	昭通市	昭通市
+675	V072	0.14	昭阳 · 苹果	ZHAOYANG · APPLES	macro	0	0	昭阳区	昭通市
+705	V080	0.31	鲁甸 · 青花椒	LUDIAN · GREEN PEPPERCORNS	macro	0	0	鲁甸县	昭通市
+735	V081	0.3	巧家 · 小碗红糖	QIAOJIA · CANE SUGAR	macro	0	0	巧家县	昭通市
+765	V082	0.25	盐津 · 豆沙关	YANJIN · DOUSHA PASS	mist	0	0	盐津县	昭通市
+810	V090	0.23	大关 · 黄连河瀑布	DAGUAN · HUANGLIAN FALLS	drops	0	0	大关县	昭通市
+855	V091	0.27	永善 · 枇杷	YONGSHAN · LOQUATS	macro	0	0	永善县	昭通市
+885	V092	0.14	绥江 · 半边红李子	SUIJIANG · BANBIANHONG PLUMS	macro	0	0	绥江县	昭通市
+915	V100	0.29	镇雄 · 臭豆腐	ZHENXIONG · STINKY TOFU	steam	0	0	镇雄县	昭通市
+945	V102	0.3	威信 · 苗族牛皮鼓	WEIXIN · MIAO HIDE DRUM	sparks	0	0	威信县	昭通市
+975	V101	0.3	彝良 · 小草坝红叶	YILIANG · XIAOCAOBA IN AUTUMN	mist	1	0	彝良县	昭通市
+1005	J1	0.37	水富 · 金沙江	SHUIFU · JINSHA RIVER	wave	0	0	水富市	昭通市
+1050	V041	0.26	曲靖 · 蒸饵丝	QUJING · STEAMED RICE STRIPS	steam	0	1	曲靖市	曲靖市
+1095	V042	0.31	麒麟 · 南城门	QILIN · SOUTH GATE	light	0	0	麒麟区	曲靖市
+1140	V050	0.34	沾益 · 辣子鸡	ZHANYI · CHILLI CHICKEN	steam	0	0	沾益区	曲靖市
+1170	V052	0.27	宣威 · 火腿	XUANWEI · CURED HAM	macro	0	0	宣威市	曲靖市
+1200	V060	0.34	富源 · 魔芋	FUYUAN · KONJAC	macro	0	0	富源县	曲靖市
+1230	V051	0.42	马龙 · 草原牧马	MALONG · GRASSLAND HORSES	mist	1	0	马龙区	曲靖市
+1260	V061	0.29	师宗 · 菌子山杜鹃	SHIZONG · JUNZI MOUNTAIN	flower	1	0	师宗县	曲靖市
+1290	F0	0.389	罗平 · 油菜花	LUOPING · CANOLA BLOSSOMS	flower	1	0	罗平县	曲靖市
+1335	V062	0.31	陆良 · 彩色沙林	LULIANG · COLOURED SAND FOREST	breeze	0	0	陆良县	曲靖市
+1365	V382	0.43	会泽 · 黑颈鹤	HUIZE · BLACK-NECKED CRANES	wild	1	0	会泽县	曲靖市
+1410	V400	0.35	文山州 · 喀斯特峰林	WENSHAN · KARST PEAKS	mist	1	1	文山壮族苗族自治州	文山壮族苗族自治州
+1455	V132	0.19	文山市 · 三七	WENSHAN CITY · SANQI	macro	0	0	文山市	文山壮族苗族自治州
+1485	V140	0.36	砚山 · 辣椒	YANSHAN · CHILLIES	macro	0	0	砚山县	文山壮族苗族自治州
+1515	V150	0.2	马关 · 刺绣	MAGUAN · EMBROIDERY	macro	0	0	马关县	文山壮族苗族自治州
+1545	V152	0.27	富宁 · 八角	FUNING · STAR ANISE	macro	0	0	富宁县	文山壮族苗族自治州
+1575	V141	0.32	西畴 · 石山田园	XICHOU · KARST FARMLAND	mist	1	0	西畴县	文山壮族苗族自治州
+1605	V142	0.36	麻栗坡 · 老山云海	MALIPO · LAOSHAN MOUNTAIN	mist	1	0	麻栗坡县	文山壮族苗族自治州
+1635	V151	0.35	广南 · 坝美	GUANGNAN · BAMEI	light	0	0	广南县	文山壮族苗族自治州
+1680	K0	0.284	丘北 · 普者黑	QIUBEI · PUZHEHEI	dew	0	0	丘北县	文山壮族苗族自治州
+1710	V191	0.31	红河州 · 红河湾	HONGHE · RED RIVER BEND	wave	0	1	红河哈尼族彝族自治州	红河哈尼族彝族自治州
+1755	V161	0.26	开远 · 滇越铁路	KAIYUAN · YUNNAN-VIETNAM RAILWAY	macro	1	0	开远市	红河哈尼族彝族自治州
+1800	V412	0.335	个旧 · 锡器	GEJIU · TINWARE	macro	0	0	个旧市	红河哈尼族彝族自治州
+1830	H1	0.329	建水 · 紫陶	JIANSHUI · PURPLE POTTERY	macro	0	0	建水县	红河哈尼族彝族自治州
+1860	V170	0.36	石屏 · 烤豆腐	SHIPING · GRILLED TOFU	steam	0	0	石屏县	红河哈尼族彝族自治州
+1890	E1	0.369	蒙自 · 过桥米线	MENGZI · CROSSING-THE-BRIDGE NOODLES	steam	0	0	蒙自市	红河哈尼族彝族自治州
+1920	V162	0.17	弥勒 · 东风韵	MILE · DONGFENGYUN	breeze	0	0	弥勒市	红河哈尼族彝族自治州
+1950	V171	0.23	泸西 · 阿庐古洞	LUXI · ALU CAVES	macro	0	0	泸西县	红河哈尼族彝族自治州
+1980	V172	0.28	屏边 · 大围山	PINGBIAN · DAWEI MOUNTAIN	leaf	0	0	屏边苗族自治县	红河哈尼族彝族自治州
+2010	V181	0.39	金平 · 蝴蝶谷	JINPING · BUTTERFLY VALLEY	wings	0	0	金平苗族瑶族傣族自治县	红河哈尼族彝族自治州
+2055	V190	0.26	河口 · 香蕉	HEKOU · BANANAS	macro	0	0	河口瑶族自治县	红河哈尼族彝族自治州
+2085	V182	0.35	绿春 · 长街宴	LUCHUN · LONG STREET FEAST	macro	1	0	绿春县	红河哈尼族彝族自治州
+2115	V180	0.34	红河县 · 撒玛坝	HONGHE COUNTY · SAMABA TERRACES	water	0	0	红河县	红河哈尼族彝族自治州
+2145	N0	0.441	元阳 · 哈尼梯田	YUANYANG · HANI RICE TERRACES	water	1	0	元阳县	红河哈尼族彝族自治州
+2190	V110	0.35	玉溪 · 抚仙湖岸	YUXI · FUXIAN LAKESHORE	wave	0	1	玉溪市	玉溪市
+2235	J2	0.448	澄江 · 抚仙湖底	CHENGJIANG · UNDER FUXIAN LAKE	dive	0	0	澄江市	玉溪市
+2280	V112	0.32	江川 · 星云湖	JIANGCHUAN · XINGYUN LAKE	water	1	0	江川区	玉溪市
+2325	V111	0.16	红塔 · 红塔山	HONGTA · RED PAGODA HILL	light	0	0	红塔区	玉溪市
+2355	V120	0.13	通海 · 银饰锻制	TONGHAI · SILVERSMITHING	macro	0	0	通海县	玉溪市
+2385	V130	0.27	新平 · 花腰傣	XINPING · HUAYAO DAI	macro	0	0	新平彝族傣族自治县	玉溪市
+2430	V122	0.26	峨山 · 竹海	ESHAN · BAMBOO FOREST	wind	0	0	峨山彝族自治县	玉溪市
+2460	V121	0.1	易门 · 野生菌	YIMEN · WILD MUSHROOMS	macro	0	0	易门县	玉溪市
+2490	F2	0.306	华宁 · 柑橘	HUANING · CITRUS	macro	0	0	华宁县	玉溪市
+2520	V131	0.3	元江 · 芒果	YUANJIANG · MANGOES	macro	0	0	元江哈尼族彝族傣族自治县	玉溪市
+2550	V390	0.52	西双版纳 · 亚洲象	XISHUANGBANNA · ASIAN ELEPHANTS	mist	1	1	西双版纳傣族自治州	西双版纳傣族自治州
+2595	V192	0.2	景洪 · 星光夜市	JINGHONG · STARLIGHT NIGHT MARKET	light	0	0	景洪市	西双版纳傣族自治州
+2640	V200	0.33	勐海 · 茶饼	MENGHAI · TEA CAKE	macro	0	0	勐海县	西双版纳傣族自治州
+2685	V201	0.25	勐腊 · 热带雨林	MENGLA · RAINFOREST	mist	0	0	勐腊县	西双版纳傣族自治州
+2730	E0	0.472	普洱 · 茶山	PU'ER · TEA HILLS	wind	1	1	普洱市	普洱市
+2775	I2	0.321	思茅 · 熟茶	SIMAO · RIPE PU'ER	steam	0	0	思茅区	普洱市
+2805	V212	0.31	景谷 · 大白茶	JINGGU · WHITE TEA	macro	0	0	景谷傣族彝族自治县	普洱市
+2835	V220	0.32	镇沅 · 千家寨	ZHENYUAN · QIANJIAZHAI	mist	1	0	镇沅彝族哈尼族拉祜族自治县	普洱市
+2865	V391	0.29	景东 · 黑冠长臂猿	JINGDONG · BLACK CRESTED GIBBON	wild	0	0	景东彝族自治县	普洱市
+2895	V410	0.527	宁洱 · 茶马古道	NING'ER · TEA HORSE ROAD	mist	1	0	宁洱哈尼族彝族自治县	普洱市
+2940	V210	0.36	墨江 · 紫米	MOJIANG · PURPLE RICE	macro	0	0	墨江哈尼族自治县	普洱市
+2970	V221	0.26	江城 · 傣寨	JIANGCHENG · DAI VILLAGE	mist	0	0	江城哈尼族彝族自治县	普洱市
+3000	V222	0.23	孟连 · 咖啡	MENGLIAN · COFFEE	steam	0	0	孟连傣族拉祜族佤族自治县	普洱市
+3030	V230	0.31	西盟 · 勐梭龙潭	XIMENG · MENGSUO LONGTAN	wave	0	0	西盟佤族自治县	普洱市
+3060	O2	0.317	澜沧 · 景迈山	LANCANG · JINGMAI MOUNTAIN	dew	0	0	澜沧拉祜族自治县	普洱市
+3090	G2	0.318	临沧 · 茶叶	LINCANG · TEA LEAF	leaf	0	1	临沧市	临沧市
+3135	V232	0.21	凤庆 · 滇红	FENGQING · DIANHONG TEA	steam	0	0	凤庆县	临沧市
+3165	V231	0.23	临翔 · 碗窑土陶	LINXIANG · WANYAO POTTERY	macro	0	0	临翔区	临沧市
+3195	V240	0.34	云县 · 木瓜鸡	YUN COUNTY · PAPAYA CHICKEN	steam	0	0	云县	临沧市
+3225	V251	0.27	耿马 · 甘蔗	GENGMA · SUGARCANE	macro	0	0	耿马傣族佤族自治县	临沧市
+3255	V381	0.29	镇康 · 阿数瑟	ZHENKANG · A SHU SE	wood	0	0	镇康县	临沧市
+3285	V252	0.24	沧源 · 翁丁佤寨	CANGYUAN · WENGDING VILLAGE	mist	1	0	沧源佤族自治县	临沧市
+3330	V250	0.22	双江 · 勐库茶山	SHUANGJIANG · MENGKU TEA HILLS	mist	1	0	双江拉祜族佤族布朗族傣族自治县	临沧市
+3360	V241	0.34	永德 · 大雪山	YONGDE · DAXUE MOUNTAIN	mist	1	0	永德县	临沧市
+3390	L0	0.269	德宏 · 孔雀	DEHONG · PEACOCK	macro	0	1	德宏傣族景颇族自治州	德宏傣族景颇族自治州
+3435	V260	0.22	芒市 · 勐焕大金塔	MANGSHI · MENGHUAN GOLDEN PAGODA	light	0	0	芒市	德宏傣族景颇族自治州
+3480	V261	0.29	瑞丽 · 翡翠	RUILI · JADEITE	macro	0	0	瑞丽市	德宏傣族景颇族自治州
+3510	V262	0.3	梁河 · 葫芦丝	LIANGHE · HULUSI	wood	0	0	梁河县	德宏傣族景颇族自治州
+3540	V271	0.13	陇川 · 目瑙纵歌	LONGCHUAN · MUNAO ZONGGE	breeze	0	0	陇川县	德宏傣族景颇族自治州
+3585	V270	0.19	盈江 · 犀鸟	YINGJIANG · HORNBILL	wild	0	0	盈江县	德宏傣族景颇族自治州
+3630	V272	0.32	保山 · 高黎贡山	BAOSHAN · GAOLIGONG MOUNTAINS	mist	1	1	保山市	保山市
+3675	H0	0.372	腾冲 · 热海	TENGCHONG · HOT SPRINGS	spring	0	0	腾冲市	保山市
+3720	V281	0.27	龙陵 · 黄龙玉	LONGLING · HUANGLONG JADE	macro	0	0	龙陵县	保山市
+3750	G1	0.304	隆阳 · 小粒咖啡	LONGYANG · ARABICA CHERRIES	macro	0	0	隆阳区	保山市
+3795	V282	0.34	昌宁 · 茶园	CHANGNING · TEA GARDENS	wind	0	0	昌宁县	保山市
+3825	V280	0.33	施甸 · 稻田	SHIDIAN · RICE FIELDS	wind	1	0	施甸县	保山市
+3870	J0	0.448	楚雄州 · 火把节	CHUXIONG · TORCH FESTIVAL	sparks	0	1	楚雄彝族自治州	楚雄彝族自治州
+3915	I1	0.316	楚雄市 · 彝绣	CHUXIONG CITY · YI EMBROIDERY	macro	0	0	楚雄市	楚雄彝族自治州
+3945	V290	0.15	双柏 · 老虎笙	SHUANGBAI · TIGER DANCE	macro	0	0	双柏县	楚雄彝族自治州
+3975	V291	0.28	牟定 · 腐乳	MOUDING · FERMENTED TOFU	macro	0	0	牟定县	楚雄彝族自治州
+4005	F1	0.333	南华 · 菌子锅	NANHUA · MUSHROOM HOT POT	steam	0	0	南华县	楚雄彝族自治州
+4035	V310	0.36	武定 · 壮鸡	WUDING · WUDING CHICKEN	steam	0	0	武定县	楚雄彝族自治州
+4065	V300	0.35	大姚 · 石羊古镇	DAYAO · SHIYANG OLD TOWN	light	0	0	大姚县	楚雄彝族自治州
+4095	V292	0.22	姚安 · 荷花	YAO'AN · LOTUS FLOWERS	flower	0	0	姚安县	楚雄彝族自治州
+4125	V301	0.31	永仁 · 软籽石榴	YONGREN · POMEGRANATES	macro	0	0	永仁县	楚雄彝族自治州
+4155	V302	0.25	元谋 · 土林	YUANMOU · EARTH FOREST	breeze	0	0	元谋县	楚雄彝族自治州
+4185	V311	0.25	禄丰 · 恐龙化石	LUFENG · DINOSAUR FOSSILS	macro	0	0	禄丰市	楚雄彝族自治州
+4230	E2	0.275	大理州 · 崇圣寺三塔	DALI · THREE PAGODAS	light	0	1	大理白族自治州	大理白族自治州
+4275	L2	0.284	大理市 · 白族扎染	DALI CITY · BAI TIE-DYE	macro	1	0	大理市	大理白族自治州
+4305	V411	0.33	鹤庆 · 银器	HEQING · SILVERWARE	macro	0	0	鹤庆县	大理白族自治州
+4335	H2	0.237	剑川 · 木雕	JIANCHUAN · WOODCARVING	macro	0	0	剑川县	大理白族自治州
+4365	V320	0.32	祥云 · 云南驿	XIANGYUN · YUNNANYI	breeze	1	0	祥云县	大理白族自治州
+4395	V321	0.25	宾川 · 葡萄	BINCHUAN · GRAPES	macro	0	0	宾川县	大理白族自治州
+4425	V312	0.3	漾濞 · 核桃	YANGBI · WALNUTS	macro	0	0	漾濞彝族自治县	大理白族自治州
+4455	V322	0.25	弥渡 · 酸腌菜	MIDU · PICKLED GREENS	macro	0	0	弥渡县	大理白族自治州
+4485	V332	0.39	永平 · 黄焖鸡	YONGPING · BRAISED CHICKEN	steam	0	0	永平县	大理白族自治州
+4515	V331	0.23	巍山 · 拱辰楼	WEISHAN · GONGCHEN TOWER	light	0	0	巍山彝族回族自治县	大理白族自治州
+4545	V340	0.35	云龙 · 诺邓古村	YUNLONG · NUODENG VILLAGE	mist	1	0	云龙县	大理白族自治州
+4575	V341	0.35	洱源 · 海菜花	ERYUAN · OTTELIA BLOSSOMS	water	0	0	洱源县	大理白族自治州
+4605	V330	0.4	南涧 · 无量山冬樱	NANJIAN · WINTER CHERRIES	flower	1	0	南涧彝族自治县	大理白族自治州
+4650	V392	0.4	丽江 · 灯火	LIJIANG · LANTERNS	light	0	1	丽江市	丽江市
+4695	I0	0.345	古城区 · 大研古城	GUCHENG · DAYAN OLD TOWN	light	0	0	古城区	丽江市
+4740	V352	0.3	华坪 · 芒果	HUAPING · MANGOES	macro	0	0	华坪县	丽江市
+4770	V351	0.34	永胜 · 程海	YONGSHENG · CHENGHAI LAKE	wave	0	0	永胜县	丽江市
+4800	C	0.378	宁蒗 · 泸沽湖	NINGLANG · LUGU LAKE	sun	0	0	宁蒗彝族自治县	丽江市
+4845	O0	0.316	玉龙 · 玉龙雪山	YULONG · JADE DRAGON SNOW MOUNTAIN	snow	0	0	玉龙纳西族自治县	丽江市
+4890	V360	0.32	怒江 · 大峡谷	NUJIANG · GRAND CANYON	mist	1	1	怒江傈僳族自治州	怒江傈僳族自治州
+4935	V361	0.44	泸水 · 峡谷吊桥	LUSHUI · SUSPENSION BRIDGE	mist	0	0	泸水市	怒江傈僳族自治州
+4965	V402	0.41	福贡 · 草果	FUGONG · TSAOKO	macro	0	0	福贡县	怒江傈僳族自治州
+4995	V371	0.32	兰坪 · 高山花甸	LANPING · ALPINE MEADOWS	flower	1	0	兰坪白族普米族自治县	怒江傈僳族自治州
+5025	V370	0.32	贡山 · 丙中洛	GONGSHAN · BINGZHONGLUO	mist	1	0	贡山独龙族怒族自治县	怒江傈僳族自治州
+5070	L1	0.315	迪庆 · 青稞	DIQING · HIGHLAND BARLEY	wind	0	1	迪庆藏族自治州	迪庆藏族自治州
+5115	V401	0.39	维西 · 滇金丝猴	WEIXI · YUNNAN SNUB-NOSED MONKEY	wild	0	0	维西傈僳族自治县	迪庆藏族自治州
+5160	O1	0.529	香格里拉 · 纳帕海	SHANGRI-LA · NAPA LAKE	wind	1	0	香格里拉市	迪庆藏族自治州
+5205	D	0.448	德钦 · 梅里雪山	DEQIN · MEILI SNOW MOUNTAIN	mist	0	0	德钦县	迪庆藏族自治州
+5250	M2	0.213	这里是	THIS IS	moon	0	2	云南省	落版
+5310	P	0.391	云南	YUNNAN	hero	0	2	云南省	片尾

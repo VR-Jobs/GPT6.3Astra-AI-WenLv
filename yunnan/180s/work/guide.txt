@@ -1,0 +1,1323 @@
+这里是云南  /  三分钟版  /  逐镜提示词与制作笔记
+────────────────────────────────────────
+片长 180 秒　｜　1920 × 1080　｜　30 fps　｜　148 镜　｜　48 kHz 立体声
+16 个州市开篇镜头　＋　129 个县级镜头　＋　3 个片名镜头
+
+如何找到一处地方
+搜索“景谷傣族彝族自治县”这类行政区全称，或搜索镜号、画面编号。时间码采用分、秒、帧。每秒 30 帧，入点计入，出点留给下一镜。每个镜头下方的英文描述摘自实际生成提示词。文末附完整英文原文，保留了三联图中最终未选用的相邻格。
+需要直接还原这次的画面时，优先使用配套工程里的原始 PNG。重跑同一条提示词仍可能得到不同的山形、动作和景物细节。
+
+一　先把剪辑长度定下来
+先在 30 fps 时间线上留下 90 帧片头、60 帧“这里是”和 90 帧“云南”。其余 5160 帧分给 16 个完整的州市章节。每章开篇 45 帧，随后安排所辖县级行政区，每地 30 或 45 帧。91 个短镜头与 38 个长镜头合计 4440 帧。取景题材相近时，拉开景别或改变明暗，例如玉溪从抚仙湖岸的俯视镜头下潜到澄江水底，再抬头看江川的渔网。
+适合交给剪辑助手的指令（制作后整理）
+“逐行读取 shots.tsv。以第一列为起点，以下一行第一列为终点，最后一镜结束于第 5400 帧。保留每个县市区的独立时段。把州和同名县、市分别安排。每次跳切都让主体拱顶落在画面中线附近。各镜之间直接切换，不加通用转场。”
+
+二　选择什么进入同一条弧线
+找一个能代表本地的轮廓。大场景用丘陵、梯田、山脊和河湾，中景用屋顶、树冠和动物，小景用碗沿、果皮、银器和花瓣。交替使用远景和微距。先确定来自哪里，再给主体选材质、光向和底色。切换时山脊和碗沿可以几乎对齐。
+行政区名单按 16 个地级行政区及其 129 个县级行政区核对。每地选一项创作主题，画面是艺术化概念图。食物、动物、山水等可以跨地区出现。正式文旅发布前，建议由当地人员核看建筑形制、地貌、民族服饰及动植物形态。
+
+三　生成底图
+这次使用内置 ImageGen。沿用 A 至 P 的部分原画，其中 P 是从 A 清除静态骑手的编辑版本。新增 V01 至 V41 共 41 张三联原图。每张按高度等分，0 是上，1 是中，2 是下。V041 即 V04.png 的中格。各格独立取景，交付画面中不会出现三联排版。
+只重做单幅时，复制下方通用前缀，再接对应镜头的【画面描述】。这条单幅前缀用于复做，完整的实际三联生成提示词在附录。
+“Create one cinematic, photorealistic, full-bleed 16:9 still for a Yunnan travel campaign. A single dominant subject rises from below as a broad convex arc, highest near x=50%, y=46%, reaching y=70% on both sides. Let texture and raking light carry the image. Reserve the upper 42% for clean negative space. No text, borders, logos, graphics or montage. Do not include captions.”
+遇到主体太高，先让模型把镜头拉远，或留出更干净的天空。宁洱重做时去掉了压住标题的前景树枝，个旧改为完整锡壶，鹤庆改为银丝镂空的弧线。在分镜册里可以看到最后选用的结果。
+
+四　分离文字和运动
+底图不要直接生成文字。按各镜记录的原始弧顶位置校准上下空间，防止同一形状在切换时跳动。普通镜头以 82 像素宋体显示中文，40 像素 DIN Condensed Bold 显示英文。州市开篇使用 97 / 43 像素，片名使用 147 / 43 像素。中文和英文各自测量字宽再居中，红嘴鸥镜头单独避让。把骑手、鸟群、烟汽、落花和高光分开制作。摄影机运动和局部动画由 film.cpp 与 cycles.h 在每一帧计算。画面分辨率指成片画布，单幅素材的原始尺寸各异。
+选择线稿时，比较横、纵相邻像素的颜色差，取出建筑和物件的轮廓，先画在深蓝底上。第 6 至 8 帧渐显彩色原图。五个指定镜头是麒麟、芒市、禄丰、大理州和丽江。镜内的色彩突变不另计一镜。
+
+五　重新编曲并对齐画面
+本片没有旁白。score.py 以每分钟 120 拍为基础，每拍 15 帧。以 D、A、高八度 D 组成开头的动机，让长笛、单簧管和弦乐交替回应。每个州市使用独立和声序列。普洱前半章减轻配器，让清亮的敲击音显露出来。楚雄火把节开始加强节拍，迪庆段上行，到“这里是”时抽掉密集伴奏。最后三个音回到湖面。
+每帧对应 1600 个音频采样点。切点处加入短促的敲击音，并给水面、蒸汽、木器和火星分别配合成声音。单音来自 VSCO 2 Community Edition。用脚本排音高、包络、声像和混响，导出 WAV 后按 -3.3 dB 电平写入电影。片中没有使用推文的原声。
+复做音乐时可给编曲者的文字指令（本片实际由脚本合成）
+“180 秒无旁白器乐，木管开场，短弓弦乐推动速度，圆号只在空间打开时出现。以五声音阶为主，D 小调色彩，速度 120 BPM。按章节表为每个地区写可辨认的问答句。每个镜头入点给短音，不用一条持续三分钟的军鼓循环。到 175 秒留白，177 秒回到主题，180 秒收净。”
+
+六　导出与复查
+运行 python3 score.py 后执行 bash build.sh。用 python3 check.py 从压缩后的成片重新解码，核对时长、章节、县级行政区名单、相邻帧差、音量和画面。用 python3 cues.py 单独更新 CSV、全称字幕和播放器章节。输出文件、运行依赖和编辑限制见工程中的 README.md。
+
+七　逐镜清单
+
+001　00:00:00 — 00:03:00　3 秒　云南省　/　片头
+【屏幕文字】云南　｜　YUNNAN
+【底图】P.png　单幅　｜　原图弧顶参数 39.1%　｜　浅色标题
+【画面描述】Generate a SINGLE spectacular photorealistic full bleed widescreen 16:9 landscape aerial film still of the curved tree-lined shoreline of Lake Erhai at Dali in Yunnan. 4K. This will be animated later. NO letters, NO captions, NO frames. Very high overhead aerial shot gazing down on the lake. Bold, clean, precisely symmetrical graphic composition, warm cinematic late afternoon sun from the right, long shadows. 
+The top half of frame is nothing but beautiful, very dark deep peacock teal blue rippling water with a slender vertical band of sparkling golden sunshine reflected at the extreme RIGHT edge. Absolutely no sky, mountains, horizon, islands or boats. A rounded promontory comes up INTO the frame from BELOW exactly like a huge arch or rainbow or the top of planet Earth: its perfectly arched rim peaks at horizontal center x=50% y=46% of frame height and slopes down smoothly to y=78% at the far left and far right edges. The outer curved rim is lined with a narrow very dense necklace of flaming orange and scarlet autumn dawn redwood trees, casting long shadows diagonally inland. A slender pale cycling path directly inside this red necklace follows this exact arc. A few MINUSCULE cyclists on the path to show scale. Deep emerald lawn and dramatic shadows inside the arc, scattered pines at far bottom corners. The red orange arc against dark turquoise must be the focal point. Top half open dark water. Crisp tiny details, rich saturated deep colors, photoreal Leica aerial photography, glowing rim light, contemplative luxury tourism campaign. Absolutely NO BIRDS, no text, no borders, no logos. Wide 16:9.
+【在 A 的基础上编辑】Precisely the same photograph. Remove all cyclists and bicycles from the path, both the white and the red cyclist near center and left and the ghostly bicycles on the right, including their small cast shadows. Leave the curved cycle path fully deserted, uninterrupted empty concrete. Make NO other changes. Preserve exactly the framing, every tree, crown height, tree shadows, water texture and color, sun reflection and sharpness. No text. 16:9 full bleed.
+【运动和衔接】用本镜单独设定的运镜参数。沿洱海弧岸走一段。按底图小路拟合骑行轨迹，令曲柄驱动膝盖，另算落在草地上的影子。13 只海鸥分开振翅，右侧金光跟着水面闪动。首镜从 0 秒起，尾镜动画时间从负 3 秒起。保持上半部简洁。在第 90 帧切到“昆明 · 鲜花饼”。
+
+
+━━━━━━━━━━━━　昆明市　━━━━━━━━━━━━
+
+002　00:03:00 — 00:04:15　1.5 秒　昆明市　/　州市开篇
+【屏幕文字】昆明 · 鲜花饼　｜　KUNMING · ROSE PASTRY
+【底图】M.png　中格　｜　原图弧顶参数 33.9%　｜　浅色标题
+【画面描述】Very close macro of a golden round flaky layered Chinese flower pastry broken in half revealing a deep pink sweet rose petal filling inside; delicate golden flakes, beautifully polished egg washed domed arch of the pastry against dark plum background.
+【运动和衔接】轻轻拉远。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 135 帧切到“西山 · 红嘴鸥”。
+
+003　00:04:15 — 00:06:00　1.5 秒　西山区　/　昆明市
+【屏幕文字】西山 · 红嘴鸥　｜　XISHAN · BLACK-HEADED GULL
+【底图】B.png　单幅　｜　原图弧顶参数 50.0%　｜　浅色标题
+【画面描述】Single 16:9 widescreen photorealistic very close wildlife portrait, a beautiful winter plumage black-headed gull (红嘴鸥) at Dianchi Lake, Yunnan preening its back. Perfect softly detailed white head in profile facing lower left with round black glossy eye, dark charcoal small ear patch just behind eye, bright vermilion RED delicate beak with dark tip directed diagonally down left into its glistening white feathers. The eye is at x=27%, y=41%. Gently curved swanlike neck flows down to the right. The round arc of its white wing and pale silvery grey feathers fills the entire bottom half edge to edge. Frame crops torso. Behind is even very dark pine teal green bokeh in shadow, no horizon. Isolate one gull, left aligned; rightmost 40% must be completely open empty dark distant background at the top. Luminous golden edge lighting from left catches each fine down feather on top of its head against shadowy green. Ultra realistic, National Geographic, immaculate fine feather detail and highlight rolloff. No text anywhere, no graphics, no border, no other birds.
+【运动和衔接】用本镜单独设定的运镜参数。镜头对准红嘴鸥的眼睛，约 0.35 秒时闪过透明瞬膜，保留角膜小高光。文字排到画面右侧。将文字移至右侧，避开鸟眼。在第 180 帧切到“五华 · 蓝花楹”。
+
+004　00:06:00 — 00:07:00　1 秒　五华区　/　昆明市
+【屏幕文字】五华 · 蓝花楹　｜　WUHUA · JACARANDA
+【底图】K.png　下格　｜　原图弧顶参数 28.0%　｜　深色标题
+【画面描述】One huge dome of blooming lavender blue jacaranda tree with thousands of purple flowers filling lower frame, against pale pastel blue clear sky, Kunming spring. Seen a little from above; no tree trunks. Sharp sunlit clustered blossoms, fine detail.
+【运动和衔接】往主体轻推。保留花冠外形，用轻风带动花面，另绘花瓣飘落，尽量避开标题。保持上半部简洁。在第 210 帧切到“盘龙 · 金殿山茶”。
+
+005　00:07:00 — 00:08:00　1 秒　盘龙区　/　昆明市
+【屏幕文字】盘龙 · 金殿山茶　｜　PANLONG · CAMELLIAS
+【底图】V01.png　上格　｜　原图弧顶参数 17.0%　｜　浅色标题
+【画面描述】Kunming's brilliant scarlet red Chinese camellia, tight close shot of a mound of soft petals glistening with dew, a few golden stamens, deep moss green blurred background.
+【运动和衔接】往主体轻推。保留花冠外形，用轻风带动花面，另绘花瓣飘落，尽量避开标题。保持上半部简洁。在第 240 帧切到“呈贡 · 斗南玫瑰”。
+
+006　00:08:00 — 00:09:00　1 秒　呈贡区　/　昆明市
+【屏幕文字】呈贡 · 斗南玫瑰　｜　CHENGGONG · DOUNAN ROSES
+【底图】G.png　上格　｜　原图弧顶参数 33.5%　｜　浅色标题
+【画面描述】Large rounded hill formed entirely by luxurious pink and dark red and pale peach roses in bloom with jeweled water droplets on the petals, against dark deep green garden bokeh.
+【运动和衔接】轻轻拉远。保留花冠外形，用轻风带动花面，另绘花瓣飘落，尽量避开标题。保持上半部简洁。在第 270 帧切到“富民 · 杨梅”。
+
+007　00:09:00 — 00:10:00　1 秒　富民县　/　昆明市
+【屏幕文字】富民 · 杨梅　｜　FUMIN · CHINESE BAYBERRY
+【底图】V02.png　中格　｜　原图弧顶参数 29.0%　｜　浅色标题
+【画面描述】Ripe Chinese red bayberries from Fumin, a mound of richly textured knobbly dark red berries, small green leaf, tiny water drops, burgundy background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 300 帧切到“官渡 · 官渡粑粑”。
+
+008　00:10:00 — 00:11:00　1 秒　官渡区　/　昆明市
+【屏幕文字】官渡 · 官渡粑粑　｜　GUANDU · GUANDU FLATBREAD
+【底图】V38.png　上格　｜　原图弧顶参数 37.0%　｜　浅色标题
+【画面描述】Guandu Baba: an extreme close across edge of traditional Kunming domed round golden wheat flatbread dusted with flour and scattered toasted sesame, fluffy and split along one edge revealing a thin layer of dark toasted ground sesame and walnut filling, wisps of steam, deep coffee colored black backdrop.
+【运动和衔接】往主体轻推。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 330 帧切到“宜良 · 烤鸭”。
+
+009　00:11:00 — 00:12:00　1 秒　宜良县　/　昆明市
+【屏幕文字】宜良 · 烤鸭　｜　YILIANG · ROAST DUCK
+【底图】V02.png　下格　｜　原图弧顶参数 28.0%　｜　浅色标题
+【画面描述】One golden crisp roast duck, very tight food macro across the arched glossy coppery skin of the duck, a few slices revealing tender flesh to the right, warm black lacquer background.
+【运动和衔接】往主体轻推。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 360 帧切到“晋宁 · 古滇青铜”。
+
+010　00:12:00 — 00:13:15　1.5 秒　晋宁区　/　昆明市
+【屏幕文字】晋宁 · 古滇青铜　｜　JINNING · DIAN BRONZE
+【底图】V01.png　下格　｜　原图弧顶参数 25.0%　｜　浅色标题
+【画面描述】A prefectural treasure of ancient Dian in Jinning, macro profile detail of a row of tiny ox figurines cast in oxidized dark green patinated bronze standing along the circular convex rim of a 2000 year old bronze cowrie container, dark russet black museum background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 405 帧切到“安宁 · 温泉”。
+
+011　00:13:15 — 00:14:15　1 秒　安宁市　/　昆明市
+【屏幕文字】安宁 · 温泉　｜　ANNING · HOT SPRINGS
+【底图】V02.png　上格　｜　原图弧顶参数 27.0%　｜　浅色标题
+【画面描述】Extreme macro of clean transparent Anning hot spring water bubbling over a huge smooth black round stone, fine steam, sunlight, petrol turquoise background.
+【运动和衔接】轻轻拉远。在上方叠加两层上升水汽，在下方让水面焦散缓慢错动，保留水汽的透明度。保持上半部简洁。在第 435 帧切到“石林 · 石峰”。
+
+012　00:14:15 — 00:16:00　1.5 秒　石林彝族自治县　/　昆明市
+【屏幕文字】石林 · 石峰　｜　SHILIN · STONE FOREST
+【底图】V03.png　中格　｜　原图弧顶参数 32.0%　｜　浅色标题
+【画面描述】Stone Forest limestone karst landscape in Shilin, sharp grey fluted limestone pinnacles like a whole forest of swords atop the arched hill, deep emerald bushes at the base, wide view, clear azure sky with very distant clouds low down.
+【运动和衔接】往主体轻推。让摄影机从容掠过画面，保持大轮廓稳定，以横向轻移和构图接续传递动感。上方增加一组横向掠过的飞鸟。保持上半部简洁。在第 480 帧切到“禄劝 · 轿子山杜鹃”。
+
+013　00:16:00 — 00:17:15　1.5 秒　禄劝彝族苗族自治县　/　昆明市
+【屏幕文字】禄劝 · 轿子山杜鹃　｜　LUQUAN · JIAOZI AZALEAS
+【底图】V03.png　下格　｜　原图弧顶参数 33.0%　｜　深色标题
+【画面描述】Wild pink alpine rhododendrons blooming profusely across the rounded mountain ridge of Jiaozi Mountain, backlit by a luminous pale golden sky with distant misty mountain layers.
+【运动和衔接】往主体轻推。保留花冠外形，用轻风带动花面，另绘花瓣飘落，尽量避开标题。保持上半部简洁。在第 525 帧切到“嵩明 · 稻浪”。
+
+014　00:17:15 — 00:18:15　1 秒　嵩明县　/　昆明市
+【屏幕文字】嵩明 · 稻浪　｜　SONGMING · RICE FIELDS
+【底图】V03.png　上格　｜　原图弧顶参数 45.0%　｜　深色标题
+【画面描述】A low domed horizon of endless rice paddies in Songming. Delicate panicles laden with golden rice kernels in sharp focus on the rounded hilltop. Turquoise sky and wispy high clouds.
+【运动和衔接】轻轻拉远。给画面下部施加小幅、渐入的风动，人物和牲畜并未单独绑定动作。保持上半部简洁。在第 555 帧切到“寻甸 · 北大营草场”。
+
+015　00:18:15 — 00:19:15　1 秒　寻甸回族彝族自治县　/　昆明市
+【屏幕文字】寻甸 · 北大营草场　｜　XUNDIAN · BEIDAYING PASTURES
+【底图】V04.png　上格　｜　原图弧顶参数 40.0%　｜　深色标题
+【画面描述】The broad undulating green highland grass pastures of Beidaying in Xundian. A small herd of tiny grazing black and white cows silhouetted on the hill, blue sky.
+【运动和衔接】轻轻拉远。给画面下部施加小幅、渐入的风动，人物和牲畜并未单独绑定动作。保持上半部简洁。在第 585 帧切到“东川 · 红土地”。
+
+016　00:19:15 — 00:21:00　1.5 秒　东川区　/　昆明市
+【屏幕文字】东川 · 红土地　｜　DONGCHUAN · RED EARTH
+【底图】N.png　下格　｜　原图弧顶参数 41.8%　｜　深色标题
+【画面描述】One round undulating Dongchuan red earth hill, striated curved bands of tilled rust-red crimson soil and little bright green farm fields. A tiny tree on one side and distant foggy mountains, pearly light peach sky.
+【运动和衔接】往主体轻推。让摄影机从容掠过画面，保持大轮廓稳定，以横向轻移和构图接续传递动感。保持上半部简洁。在第 630 帧切到“昭通 · 乌蒙云海”。
+
+
+━━━━━━━━━━━━　昭通市　━━━━━━━━━━━━
+
+017　00:21:00 — 00:22:15　1.5 秒　昭通市　/　州市开篇
+【屏幕文字】昭通 · 乌蒙云海　｜　ZHAOTONG · WUMENG MOUNTAINS
+【底图】V07.png　中格　｜　原图弧顶参数 37.0%　｜　深色标题
+【画面描述】Aerial black and white sea of clouds breaking like waves over the ridge of the Wumeng mountains in Zhaotong, charcoal forest silhouette, dreamy pre-dawn pink sky.
+【运动和衔接】往主体轻推。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。上方增加一组横向掠过的飞鸟。保持上半部简洁。在第 675 帧切到“昭阳 · 苹果”。
+
+018　00:22:15 — 00:23:15　1 秒　昭阳区　/　昭通市
+【屏幕文字】昭阳 · 苹果　｜　ZHAOYANG · APPLES
+【底图】V07.png　下格　｜　原图弧顶参数 14.0%　｜　浅色标题
+【画面描述】Huge Zhaotong red apple extreme macro. The skin has tiny golden dots and dew, stalk and single leaf tilted right, warm red-black background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 705 帧切到“鲁甸 · 青花椒”。
+
+019　00:23:15 — 00:24:15　1 秒　鲁甸县　/　昭通市
+【屏幕文字】鲁甸 · 青花椒　｜　LUDIAN · GREEN PEPPERCORNS
+【底图】V08.png　上格　｜　原图弧顶参数 31.0%　｜　浅色标题
+【画面描述】Close on Ludian's green Sichuan pepper, rich clusters of tiny round bright green peppercorns on red stems with glossy leaves, dark emerald background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 735 帧切到“巧家 · 小碗红糖”。
+
+020　00:24:15 — 00:25:15　1 秒　巧家县　/　昭通市
+【屏幕文字】巧家 · 小碗红糖　｜　QIAOJIA · CANE SUGAR
+【底图】V08.png　中格　｜　原图弧顶参数 30.0%　｜　浅色标题
+【画面描述】Qiaojia Chinese handmade brown sugar, pile of rough round discs of dark caramel cane sugar with sparkly broken edges, sunlit hints of sugar cane off to one side, warm brown-black backdrop.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 765 帧切到“盐津 · 豆沙关”。
+
+021　00:25:15 — 00:27:00　1.5 秒　盐津县　/　昭通市
+【屏幕文字】盐津 · 豆沙关　｜　YANJIN · DOUSHA PASS
+【底图】V08.png　下格　｜　原图弧顶参数 25.0%　｜　浅色标题
+【画面描述】Yanjin's historic mountain town of Doushaguan. A row of old gray roof tiles of traditional Chinese houses curving around the mountainside, little lanterns alight against a misty dark teal valley.
+【运动和衔接】往主体轻推。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 810 帧切到“大关 · 黄连河瀑布”。
+
+022　00:27:00 — 00:28:15　1.5 秒　大关县　/　昭通市
+【屏幕文字】大关 · 黄连河瀑布　｜　DAGUAN · HUANGLIAN FALLS
+【底图】V09.png　上格　｜　原图弧顶参数 23.0%　｜　浅色标题
+【画面描述】Daguans Huanglian River: frothy white waterfalls spilling over a broad rounded mossy cliff in thick wet forest, deep green lush bokeh background.
+【运动和衔接】轻轻拉远。沿瀑布向下移动细条状的明暗纹理，保留石头和树叶的轮廓。保持上半部简洁。在第 855 帧切到“永善 · 枇杷”。
+
+023　00:28:15 — 00:29:15　1 秒　永善县　/　昭通市
+【屏幕文字】永善 · 枇杷　｜　YONGSHAN · LOQUATS
+【底图】V09.png　中格　｜　原图弧顶参数 27.0%　｜　浅色标题
+【画面描述】Yongshan's fresh pale golden loquats with dark five-pointed tips and a few long leathery leaves, extreme macro, dark green bokeh.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 885 帧切到“绥江 · 半边红李子”。
+
+024　00:29:15 — 00:30:15　1 秒　绥江县　/　昭通市
+【屏幕文字】绥江 · 半边红李子　｜　SUIJIANG · BANBIANHONG PLUMS
+【底图】V09.png　下格　｜　原图弧顶参数 14.0%　｜　浅色标题
+【画面描述】Suijiang's ripe half-red half-lime green Chinese plums with smooth powder bloom, one yellow juicy cut plum and stone on the right, dusky red backdrop.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 915 帧切到“镇雄 · 臭豆腐”。
+
+025　00:30:15 — 00:31:15　1 秒　镇雄县　/　昭通市
+【屏幕文字】镇雄 · 臭豆腐　｜　ZHENXIONG · STINKY TOFU
+【底图】V10.png　上格　｜　原图弧顶参数 29.0%　｜　浅色标题
+【画面描述】Zhenxiong tender white square stinky tofu grilled golden with chopped scallions, red flakes of chilli and smoke, on a domed iron griddle, dark backdrop.
+【运动和衔接】往主体轻推。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 945 帧切到“威信 · 苗族牛皮鼓”。
+
+026　00:31:15 — 00:32:15　1 秒　威信县　/　昭通市
+【屏幕文字】威信 · 苗族牛皮鼓　｜　WEIXIN · MIAO HIDE DRUM
+【底图】V10.png　下格　｜　原图弧顶参数 30.0%　｜　浅色标题
+【画面描述】Weixin Miao festival drum. Rich golden light on a traditional large red wooden drum curved tightly stretched oxhide, round brass studs, one drumstick at right caught just at impact, black studio backdrop.
+【运动和衔接】轻轻拉远。叠加向上漂浮的橙红色火星。明暗脉动增强火光和击打的节拍感。保持上半部简洁。在第 975 帧切到“彝良 · 小草坝红叶”。
+
+027　00:32:15 — 00:33:15　1 秒　彝良县　/　昭通市
+【屏幕文字】彝良 · 小草坝红叶　｜　YILIANG · XIAOCAOBA IN AUTUMN
+【底图】V10.png　中格　｜　原图弧顶参数 30.0%　｜　深色标题
+【画面描述】Yiliang xiaocaoba forest autumn, intensely orange and bright scarlet maple trees on curve of a mossy hill, distant mountains of misty cream fog.
+【运动和衔接】轻轻拉远。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 1005 帧切到“水富 · 金沙江”。
+
+028　00:33:15 — 00:35:00　1.5 秒　水富市　/　昭通市
+【屏幕文字】水富 · 金沙江　｜　SHUIFU · JINSHA RIVER
+【底图】J.png　中格　｜　原图弧顶参数 37.0%　｜　浅色标题
+【画面描述】High angle on the Jinsha River looking down at curved edge of a domed beach of wet smooth multicolored round pebbles, dark teal river water in upper half, a thin line of white foam breaking on stones.
+【运动和衔接】往主体轻推。把细碎波纹限制在水面一侧。高光集中在画幅右缘，近岸的波纹逐渐减弱。保持上半部简洁。在第 1050 帧切到“曲靖 · 蒸饵丝”。
+
+
+━━━━━━━━━━━━　曲靖市　━━━━━━━━━━━━
+
+029　00:35:00 — 00:36:15　1.5 秒　曲靖市　/　州市开篇
+【屏幕文字】曲靖 · 蒸饵丝　｜　QUJING · STEAMED RICE STRIPS
+【底图】V04.png　中格　｜　原图弧顶参数 26.0%　｜　浅色标题
+【画面描述】Closeup Qujing's traditional Yunnan steamed shredded white rice vermicelli noodles in a bamboo steamer with minced pork, finely chopped scallions, yellow pickles and red chili oil, steam on a deep brown background.
+【运动和衔接】往主体轻推。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 1095 帧切到“麒麟 · 南城门”。
+
+030　00:36:15 — 00:38:00　1.5 秒　麒麟区　/　曲靖市
+【屏幕文字】麒麟 · 南城门　｜　QILIN · SOUTH GATE
+【底图】V04.png　下格　｜　原图弧顶参数 31.0%　｜　浅色标题
+【画面描述】Cinematic Yunnan ancient city. A traditional Chinese wooden city gate with double tiled flying eaves lit amber at blue hour among trees on the crest of the curved ridge, navy blue clean sky.
+【运动和衔接】轻轻拉远。先以深蓝线稿显形，8 帧内回到彩色。压住暗部，只让原有暖光随着运镜微微亮起。保持建筑线条稳定。保持上半部简洁。在第 1140 帧切到“沾益 · 辣子鸡”。
+
+031　00:38:00 — 00:39:00　1 秒　沾益区　/　曲靖市
+【屏幕文字】沾益 · 辣子鸡　｜　ZHANYI · CHILLI CHICKEN
+【底图】V05.png　上格　｜　原图弧顶参数 34.0%　｜　浅色标题
+【画面描述】Zhanyi chili chicken, close over round bowl of wok-fried chicken morsels generously coated in bright scarlet sliced chillies, chili oil and toasted garlic, black backdrop.
+【运动和衔接】轻轻拉远。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 1170 帧切到“宣威 · 火腿”。
+
+032　00:39:00 — 00:40:00　1 秒　宣威市　/　曲靖市
+【屏幕文字】宣威 · 火腿　｜　XUANWEI · CURED HAM
+【底图】V05.png　下格　｜　原图弧顶参数 27.0%　｜　浅色标题
+【画面描述】Xuanwei ham, extreme close up over the broad curved edge of a whole dry-aged leg of ham sliced clean through. Marbled crimson ham meat under the arch of white fat and bronze rind, a single curled shaving at the right. Dark chestnut background.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 1200 帧切到“富源 · 魔芋”。
+
+033　00:40:00 — 00:41:00　1 秒　富源县　/　曲靖市
+【屏幕文字】富源 · 魔芋　｜　FUYUAN · KONJAC
+【底图】V06.png　上格　｜　原图弧顶参数 34.0%　｜　浅色标题
+【画面描述】Fuyuan, fresh Yunnan konjac jelly cut into glossy smoky-grey translucent crinkle-cut ribbons in a shallow ceramic bowl with garlic, chili oil and fresh chives, dark jade background.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 1230 帧切到“马龙 · 草原牧马”。
+
+034　00:41:00 — 00:42:00　1 秒　马龙区　/　曲靖市
+【屏幕文字】马龙 · 草原牧马　｜　MALONG · GRASSLAND HORSES
+【底图】V05.png　中格　｜　原图弧顶参数 42.0%　｜　深色标题
+【画面描述】Broad rolling grassland of Malong, distant line of riders galloping small brown horses along the grassy horizon, against a golden sunrise sky. Long-lens.
+【运动和衔接】轻轻拉远。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 1260 帧切到“师宗 · 菌子山杜鹃”。
+
+035　00:42:00 — 00:43:00　1 秒　师宗县　/　曲靖市
+【屏幕文字】师宗 · 菌子山杜鹃　｜　SHIZONG · JUNZI MOUNTAIN
+【底图】V06.png　中格　｜　原图弧顶参数 29.0%　｜　深色标题
+【画面描述】Shizong's alpine grassland Junzi Mountain. Fiery red wild azaleas along a high meadow ridge, luminous blue misty mountain layers far behind.
+【运动和衔接】轻轻拉远。保留花冠外形，用轻风带动花面，另绘花瓣飘落，尽量避开标题。保持上半部简洁。在第 1290 帧切到“罗平 · 油菜花”。
+
+036　00:43:00 — 00:44:15　1.5 秒　罗平县　/　曲靖市
+【屏幕文字】罗平 · 油菜花　｜　LUOPING · CANOLA BLOSSOMS
+【底图】F.png　上格　｜　原图弧顶参数 38.9%　｜　深色标题
+【画面描述】A single perfectly round hill completely covered in a dense ocean of yellow rapeseed flowers at Luoping with distant karst peaks at far edges sinking in mist. Azure light blue empty sky. Very detailed flowers close to camera in foreground.
+【运动和衔接】往主体轻推。保留花冠外形，用轻风带动花面，另绘花瓣飘落，尽量避开标题。保持上半部简洁。在第 1335 帧切到“陆良 · 彩色沙林”。
+
+037　00:44:15 — 00:45:15　1 秒　陆良县　/　曲靖市
+【屏幕文字】陆良 · 彩色沙林　｜　LULIANG · COLOURED SAND FOREST
+【底图】V06.png　下格　｜　原图弧顶参数 31.0%　｜　浅色标题
+【画面描述】Luliang colored sand forest, dramatic eroded pinnacles of earthy red, ochre and gold sandy rock in curved bands against dark blue sky.
+【运动和衔接】往主体轻推。让摄影机从容掠过画面，保持大轮廓稳定，以横向轻移和构图接续传递动感。保持上半部简洁。在第 1365 帧切到“会泽 · 黑颈鹤”。
+
+038　00:45:15 — 00:47:00　1.5 秒　会泽县　/　曲靖市
+【屏幕文字】会泽 · 黑颈鹤　｜　HUIZE · BLACK-NECKED CRANES
+【底图】V38.png　下格　｜　原图弧顶参数 43.0%　｜　深色标题
+【画面描述】Huize, two elegant adult black-necked cranes in profile, grey-white bodies, black necks and black wing feathers, small red cap. Birds are SMALL. One has its wings open. Wide shot with long lens on a rounded island of tawny reeds, distant mist in golden apricot soft light. Both cranes entirely in LOWER HALF of frame, empty sky above.
+【运动和衔接】轻轻拉远。用克制的摄影机运动把视线带向动物。保留自然姿态，避免将身体局部做弹性变形。保持上半部简洁。在第 1410 帧切到“文山州 · 喀斯特峰林”。
+
+
+━━━━━━━━━━━━　文山壮族苗族自治州　━━━━━━━━━━━━
+
+039　00:47:00 — 00:48:15　1.5 秒　文山壮族苗族自治州　/　州市开篇
+【屏幕文字】文山州 · 喀斯特峰林　｜　WENSHAN · KARST PEAKS
+【底图】V40.png　上格　｜　原图弧顶参数 35.0%　｜　深色标题
+【画面描述】Wenshan prefecture's Puzhehei landscape. Majestic wide aerial above an arch of luminous rice fields, with dozens of distinctive round karst cone hills and their reflections in the silver waterways of a calm lake, at sunrise with exquisite warm peach and pale lavender mist, tiny wooden canoe. Lower half only, wide sky filling top half.
+【运动和衔接】轻轻拉远。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。上方增加一组横向掠过的飞鸟。保持上半部简洁。在第 1455 帧切到“文山市 · 三七”。
+
+040　00:48:15 — 00:49:15　1 秒　文山市　/　文山壮族苗族自治州
+【屏幕文字】文山市 · 三七　｜　WENSHAN CITY · SANQI
+【底图】V13.png　下格　｜　原图弧顶参数 19.0%　｜　浅色标题
+【画面描述】Wenshan Panax notoginseng plants: macro close on a single rounded spherical cluster of tiny densely packed red glossy berries on a stem cradled by lush palmate green leaves emerging from below, jade bokeh.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 1485 帧切到“砚山 · 辣椒”。
+
+041　00:49:15 — 00:50:15　1 秒　砚山县　/　文山壮族苗族自治州
+【屏幕文字】砚山 · 辣椒　｜　YANSHAN · CHILLIES
+【底图】V14.png　上格　｜　原图弧顶参数 36.0%　｜　浅色标题
+【画面描述】Yanshan peppers. Huge mound of many brilliant shiny scarlet narrow red chilli peppers with long green stems pointing right against a midnight red background.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 1515 帧切到“马关 · 刺绣”。
+
+042　00:50:15 — 00:51:15　1 秒　马关县　/　文山壮族苗族自治州
+【屏幕文字】马关 · 刺绣　｜　MAGUAN · EMBROIDERY
+【底图】V15.png　上格　｜　原图弧顶参数 20.0%　｜　浅色标题
+【画面描述】Maguan Miao batik and needlework. Extreme macro bright orange and turquoise ornamental butterfly worked in fine silk stitches on indigo textile stretched over an arched shoulder. Black-blue night background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 1545 帧切到“富宁 · 八角”。
+
+043　00:51:15 — 00:52:15　1 秒　富宁县　/　文山壮族苗族自治州
+【屏幕文字】富宁 · 八角　｜　FUNING · STAR ANISE
+【底图】V15.png　下格　｜　原图弧顶参数 27.0%　｜　浅色标题
+【画面描述】A pile of beautiful brown dried Chinese star anise spices from Funing, extreme macro of a heap of perfect mahogany eight-pointed stars, honey glow against warm coffee background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 1575 帧切到“西畴 · 石山田园”。
+
+044　00:52:15 — 00:53:15　1 秒　西畴县　/　文山壮族苗族自治州
+【屏幕文字】西畴 · 石山田园　｜　XICHOU · KARST FARMLAND
+【底图】V14.png　中格　｜　原图弧顶参数 32.0%　｜　深色标题
+【画面描述】Xichou, lush spectacular undulating green karst hills rising above golden farm fields studded with grey limestone rocks, distant fading layers of cone hills in pale cream sunrise mist.
+【运动和衔接】往主体轻推。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 1605 帧切到“麻栗坡 · 老山云海”。
+
+045　00:53:15 — 00:54:15　1 秒　麻栗坡县　/　文山壮族苗族自治州
+【屏幕文字】麻栗坡 · 老山云海　｜　MALIPO · LAOSHAN MOUNTAIN
+【底图】V14.png　下格　｜　原图弧顶参数 36.0%　｜　深色标题
+【画面描述】Laoshan mountain in Malipo. Sea of soft white clouds pouring over a dark jade rainforest ridge, long rays of golden sunlight from right. Luminous sky, forest detail.
+【运动和衔接】往主体轻推。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 1635 帧切到“广南 · 坝美”。
+
+046　00:54:15 — 00:56:00　1.5 秒　广南县　/　文山壮族苗族自治州
+【屏幕文字】广南 · 坝美　｜　GUANGNAN · BAMEI
+【底图】V15.png　中格　｜　原图弧顶参数 35.0%　｜　浅色标题
+【画面描述】Guangnan Bamei waterway visible from INSIDE a natural limestone cavern, cool emerald water and one tiny Chinese bamboo punt gliding towards daylight and the greenery beyond, rounded opening to the world outside occupies lower half only, upper half solid near black.
+【运动和衔接】轻轻拉远。压住暗部，只让原有暖光随着运镜微微亮起。保持建筑线条稳定。保持上半部简洁。在第 1680 帧切到“丘北 · 普者黑”。
+
+047　00:56:00 — 00:57:00　1 秒　丘北县　/　文山壮族苗族自治州
+【屏幕文字】丘北 · 普者黑　｜　QIUBEI · PUZHEHEI
+【底图】K.png　上格　｜　原图弧顶参数 28.4%　｜　浅色标题
+【画面描述】Close up of a single broad, emerald green lotus leaf, peaks in rounded arc in middle, radial veins, a large spherical dew pearl and smaller droplets. Dark peacock teal bokeh above.
+【运动和衔接】轻轻拉远。镜头靠近露珠时，高光沿水滴边缘一闪，细长星芒在镜头中段最亮。保持上半部简洁。在第 1710 帧切到“红河州 · 红河湾”。
+
+
+━━━━━━━━━━━━　红河哈尼族彝族自治州　━━━━━━━━━━━━
+
+048　00:57:00 — 00:58:15　1.5 秒　红河哈尼族彝族自治州　/　州市开篇
+【屏幕文字】红河州 · 红河湾　｜　HONGHE · RED RIVER BEND
+【底图】V19.png　中格　｜　原图弧顶参数 31.0%　｜　浅色标题
+【画面描述】Red river of Honghe Prefecture, dramatic aerial high overhead of sweeping graceful horseshoe bend of a striking red brown sediment river around a lush arched mountainous green peninsula, burnt orange river surface occupies entire upper half.
+【运动和衔接】往主体轻推。把细碎波纹限制在水面一侧。高光集中在画幅右缘，近岸的波纹逐渐减弱。保持上半部简洁。在第 1755 帧切到“开远 · 滇越铁路”。
+
+049　00:58:15 — 01:00:00　1.5 秒　开远市　/　红河哈尼族彝族自治州
+【屏幕文字】开远 · 滇越铁路　｜　KAIYUAN · YUNNAN-VIETNAM RAILWAY
+【底图】V16.png　中格　｜　原图弧顶参数 26.0%　｜　深色标题
+【画面描述】Kaiyuan Yunnan Vietnam narrow gauge railway. Antique black steam locomotive with a few carriage cars moving left to right across an arched stone railway viaduct over lush green valley, beautiful white puff of steam, clear pale blue sky. Wide view tiny train.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 1800 帧切到“个旧 · 锡器”。
+
+050　01:00:00 — 01:01:00　1 秒　个旧市　/　红河哈尼族彝族自治州
+【屏幕文字】个旧 · 锡器　｜　GEJIU · TINWARE
+【底图】V41.png　下格　｜　原图弧顶参数 33.5%　｜　浅色标题
+【画面描述】Gejiu's tin craft. Beautiful pure pewter miniature Chinese tea pot with slender curved spout and loop handle, hand carved body with subtle plum branches, tiny finial on gently arched lid. Softly glinting, dramatically side lit. Straight on product shot. Entire teapot visible at the bottom middle against a plain dark teal background, very substantial empty upper half above the object.
+【运动和衔接】用本镜单独设定的运镜参数。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 1830 帧切到“建水 · 紫陶”。
+
+051　01:01:00 — 01:02:00　1 秒　建水县　/　红河哈尼族彝族自治州
+【屏幕文字】建水 · 紫陶　｜　JIANSHUI · PURPLE POTTERY
+【底图】H.png　中格　｜　原图弧顶参数 32.9%　｜　浅色标题
+【画面描述】The rounded shoulder of a Jianshui Yunnan unglazed terracotta pot on a potter’s wheel, deep copper brown wet clay, beautiful horizontal concentric fine lines, the very tips of a potter’s fingers touching its right edge. Dark warm brown empty background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 1860 帧切到“石屏 · 烤豆腐”。
+
+052　01:02:00 — 01:03:00　1 秒　石屏县　/　红河哈尼族彝族自治州
+【屏幕文字】石屏 · 烤豆腐　｜　SHIPING · GRILLED TOFU
+【底图】V17.png　上格　｜　原图弧顶参数 36.0%　｜　浅色标题
+【画面描述】Shiping tofu. Close-up over a rounded charcoal grill heaped with little puffed golden squares of bronzed tofu with hot white wisps curling off, black background with red coals below.
+【运动和衔接】往主体轻推。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 1890 帧切到“蒙自 · 过桥米线”。
+
+053　01:03:00 — 01:04:00　1 秒　蒙自市　/　红河哈尼族彝族自治州
+【屏幕文字】蒙自 · 过桥米线　｜　MENGZI · CROSSING-THE-BRIDGE NOODLES
+【底图】E.png　中格　｜　原图弧顶参数 36.9%　｜　浅色标题
+【画面描述】Food macro very close-up looking over the arching far lip of a white bowl of Yunnan crossing-the-bridge rice noodles, steaming clear golden chicken soup, smooth round white long rice noodles, sliced pink pork, spring onion and red chili, against dark deep brown background. No chopsticks.
+【运动和衔接】往主体轻推。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 1920 帧切到“弥勒 · 东风韵”。
+
+054　01:04:00 — 01:05:00　1 秒　弥勒市　/　红河哈尼族彝族自治州
+【屏幕文字】弥勒 · 东风韵　｜　MILE · DONGFENGYUN
+【底图】V16.png　下格　｜　原图弧顶参数 17.0%　｜　浅色标题
+【画面描述】Mile Dongfengyun art village, group of fantastical enormous red-brick bottle-shaped buildings with curving conical roofs and round openings like Yunnan wine jars gathered into a mound among lush green landscaping, bright late light, dark cobalt sky.
+【运动和衔接】轻轻拉远。让摄影机从容掠过画面，保持大轮廓稳定，以横向轻移和构图接续传递动感。保持上半部简洁。在第 1950 帧切到“泸西 · 阿庐古洞”。
+
+055　01:05:00 — 01:06:00　1 秒　泸西县　/　红河哈尼族彝族自治州
+【屏幕文字】泸西 · 阿庐古洞　｜　LUXI · ALU CAVES
+【底图】V17.png　中格　｜　原图弧顶参数 23.0%　｜　浅色标题
+【画面描述】Luxi Alu cave, a great cluster of crystalline limestone stalagmites in a subterranean cavern illuminated by cyan and gold spot lighting, pitch black above.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 1980 帧切到“屏边 · 大围山”。
+
+056　01:06:00 — 01:07:00　1 秒　屏边苗族自治县　/　红河哈尼族彝族自治州
+【屏幕文字】屏边 · 大围山　｜　PINGBIAN · DAWEI MOUNTAIN
+【底图】V17.png　下格　｜　原图弧顶参数 28.0%　｜　浅色标题
+【画面描述】Pingbian Daweishan, close across the crown of a giant tropical tree fern, a graceful radial arch of vivid green fronds unfurling, misty deep green rainforest bokeh.
+【运动和衔接】往主体轻推。给叶缘加轻微风动，暖高光横扫叶脉，在深色背景前突出纤维和水珠。保持上半部简洁。在第 2010 帧切到“金平 · 蝴蝶谷”。
+
+057　01:07:00 — 01:08:15　1.5 秒　金平苗族瑶族傣族自治县　/　红河哈尼族彝族自治州
+【屏幕文字】金平 · 蝴蝶谷　｜　JINPING · BUTTERFLY VALLEY
+【底图】V18.png　中格　｜　原图弧顶参数 39.0%　｜　浅色标题
+【画面描述】Jinping Butterfly Valley. A cloud of numerous delicate pale ivory white butterflies gathering on the broad arched ridge of a mossy stream bank, shafts of light filtering through deep green rainforest bokeh behind them.
+【运动和衔接】往主体轻推。在实心的绿色背景上另绘 24 只小蝶。以不同的相位拍翅，随不规则弧线向上飞起。保持上半部简洁。在第 2055 帧切到“河口 · 香蕉”。
+
+058　01:08:15 — 01:09:15　1 秒　河口瑶族自治县　/　红河哈尼族彝族自治州
+【屏幕文字】河口 · 香蕉　｜　HEKOU · BANANAS
+【底图】V19.png　上格　｜　原图弧顶参数 26.0%　｜　浅色标题
+【画面描述】Hekou tropical bananas, extreme close across the arch of a huge bunch of curved bright yellow bananas ripening, green leaves along edges, rich dark moss background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 2085 帧切到“绿春 · 长街宴”。
+
+059　01:09:15 — 01:10:15　1 秒　绿春县　/　红河哈尼族彝族自治州
+【屏幕文字】绿春 · 长街宴　｜　LUCHUN · LONG STREET FEAST
+【底图】V18.png　下格　｜　原图弧顶参数 35.0%　｜　深色标题
+【画面描述】Lvchun Hani long street banquet. Seen low and straight down one very long table curving over a hilltop laden with small ceramic bowls of many colorful dishes, all receding towards a small distant group of villagers wearing dark indigo, under a blank warm sunset sky.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 2115 帧切到“红河县 · 撒玛坝”。
+
+060　01:10:15 — 01:11:15　1 秒　红河县　/　红河哈尼族彝族自治州
+【屏幕文字】红河县 · 撒玛坝　｜　HONGHE COUNTY · SAMABA TERRACES
+【底图】V18.png　上格　｜　原图弧顶参数 34.0%　｜　浅色标题
+【画面描述】Honghe County: the great terraced rice paddies of Samaba at sunset. Broad curved flights of hundreds of small water filled terraces picking up cool blue sky reflections on a golden hill with a tiny cluster of palm trees at the edge. Dark indigo mountain background.
+【运动和衔接】往主体轻推。在画面下半部移动一层细密的横向高光，让明亮部分随时间闪烁。保持上半部简洁。在第 2145 帧切到“元阳 · 哈尼梯田”。
+
+061　01:11:15 — 01:13:00　1.5 秒　元阳县　/　红河哈尼族彝族自治州
+【屏幕文字】元阳 · 哈尼梯田　｜　YUANYANG · HANI RICE TERRACES
+【底图】N.png　上格　｜　原图弧顶参数 44.1%　｜　深色标题
+【画面描述】A curved hill entirely made of golden mirror flooded Yunnan Hani rice terraces at Yuanyang, curving layers of paddies follow contour of the hill, reflection of a luminous peach golden dawn sky; atmospheric mountains in fog in background.
+【运动和衔接】往主体轻推。在画面下半部移动一层细密的横向高光，让明亮部分随时间闪烁。保持上半部简洁。在第 2190 帧切到“玉溪 · 抚仙湖岸”。
+
+
+━━━━━━━━━━━━　玉溪市　━━━━━━━━━━━━
+
+062　01:13:00 — 01:14:15　1.5 秒　玉溪市　/　州市开篇
+【屏幕文字】玉溪 · 抚仙湖岸　｜　YUXI · FUXIAN LAKESHORE
+【底图】V11.png　上格　｜　原图弧顶参数 35.0%　｜　浅色标题
+【画面描述】Epic drone image of Fuxian Lake in Yuxi, China. The turquoise-blue limpid water of the enormous lake in top two thirds with one solitary tiny white sailboat at right. Wavelets breaking along the arcing narrow pale sand shoreline of a forested peninsula in bottom third.
+【运动和衔接】轻轻拉远。把细碎波纹限制在水面一侧。高光集中在画幅右缘，近岸的波纹逐渐减弱。上方增加一组横向掠过的飞鸟。保持上半部简洁。在第 2235 帧切到“澄江 · 抚仙湖底”。
+
+063　01:14:15 — 01:16:00　1.5 秒　澄江市　/　玉溪市
+【屏幕文字】澄江 · 抚仙湖底　｜　CHENGJIANG · UNDER FUXIAN LAKE
+【底图】J.png　下格　｜　原图弧顶参数 44.8%　｜　浅色标题
+【画面描述】Beautiful underwater landscape of Fuxian Lake Yunnan. Pale rounded mound of tiny white stones in the foreground under crystal clear water covered in sparkling golden and cyan sunlight caustics, deep cobalt blue open water above with vague rippled surface at very top.
+【运动和衔接】轻轻拉远。用数层正弦波模拟水底交叠的焦散，亮纹随时间滑过浅水和石子。保持上半部简洁。在第 2280 帧切到“江川 · 星云湖”。
+
+064　01:16:00 — 01:17:15　1.5 秒　江川区　/　玉溪市
+【屏幕文字】江川 · 星云湖　｜　JIANGCHUAN · XINGYUN LAKE
+【底图】V11.png　下格　｜　原图弧顶参数 32.0%　｜　深色标题
+【画面描述】Xingyun lake traditional fishing. A single small wooden fishing boat on a still silver lake in the lower half, fisherman casting an elegant large translucent circular fishing net that unfurls in a convex arc across the lower half in golden backlight. Orange misty empty air.
+【运动和衔接】往主体轻推。在画面下半部移动一层细密的横向高光，让明亮部分随时间闪烁。保持上半部简洁。在第 2325 帧切到“红塔 · 红塔山”。
+
+065　01:17:15 — 01:18:15　1 秒　红塔区　/　玉溪市
+【屏幕文字】红塔 · 红塔山　｜　HONGTA · RED PAGODA HILL
+【底图】V11.png　中格　｜　原图弧顶参数 16.0%　｜　浅色标题
+【画面描述】Yuxi Red Pagoda Hill, a single slim eight-sided vermilion RED nine level traditional classical Chinese brick pagoda on a hilltop covered in pine trees, lit by sun, deep cloudless blue sky, wide view.
+【运动和衔接】往主体轻推。压住暗部，只让原有暖光随着运镜微微亮起。保持建筑线条稳定。保持上半部简洁。在第 2355 帧切到“通海 · 银饰锻制”。
+
+066　01:18:15 — 01:19:15　1 秒　通海县　/　玉溪市
+【屏幕文字】通海 · 银饰锻制　｜　TONGHAI · SILVERSMITHING
+【底图】V12.png　上格　｜　原图弧顶参数 13.0%　｜　浅色标题
+【画面描述】Tonghai silverwork: extreme close-up of a shining large domed silver lid chased with exquisite peony ornament, a fine chisel working at right. Dramatic reflecting highlights in black background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 2385 帧切到“新平 · 花腰傣”。
+
+067　01:19:15 — 01:21:00　1.5 秒　新平彝族傣族自治县　/　玉溪市
+【屏幕文字】新平 · 花腰傣　｜　XINPING · HUAYAO DAI
+【底图】V13.png　上格　｜　原图弧顶参数 27.0%　｜　浅色标题
+【画面描述】Xinping Huayao Dai textiles, macro of rich exquisitely embroidered curved women's belt on black cotton, repeated graphic fuchsia orange and vermilion diamond stitch geometries, rows of silver bead tassels catch glints. Dark wine red background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 2430 帧切到“峨山 · 竹海”。
+
+068　01:21:00 — 01:22:00　1 秒　峨山彝族自治县　/　玉溪市
+【屏幕文字】峨山 · 竹海　｜　ESHAN · BAMBOO FOREST
+【底图】V12.png　下格　｜　原图弧顶参数 26.0%　｜　浅色标题
+【画面描述】Eshan bamboo forest. Aerial looking over intensely emerald bamboo forest hill, individual leaves and yellow green bamboo tops lit sharply by a shaft of sunlight, distant teal forest hills with rolling mist.
+【运动和衔接】往主体轻推。给画面下部施加小幅、渐入的风动，人物和牲畜并未单独绑定动作。保持上半部简洁。在第 2460 帧切到“易门 · 野生菌”。
+
+069　01:22:00 — 01:23:00　1 秒　易门县　/　玉溪市
+【屏幕文字】易门 · 野生菌　｜　YIMEN · WILD MUSHROOMS
+【底图】V12.png　中格　｜　原图弧顶参数 10.0%　｜　浅色标题
+【画面描述】Yimen wild mushrooms: tight shot of wild porcini mushrooms brown smooth fat round caps growing in moss with grass, shallow forest bokeh deep green, morning light.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 2490 帧切到“华宁 · 柑橘”。
+
+070　01:23:00 — 01:24:00　1 秒　华宁县　/　玉溪市
+【屏幕文字】华宁 · 柑橘　｜　HUANING · CITRUS
+【底图】F.png　下格　｜　原图弧顶参数 30.6%　｜　浅色标题
+【画面描述】Extreme macro backlit cross-section of a juicy freshly sliced orange. The outer arc of rind is covered in sparkling droplets of water. Glowing translucent orange segments. Rich dark burgundy red empty background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 2520 帧切到“元江 · 芒果”。
+
+071　01:24:00 — 01:25:00　1 秒　元江哈尼族彝族傣族自治县　/　玉溪市
+【屏幕文字】元江 · 芒果　｜　YUANJIANG · MANGOES
+【底图】V13.png　中格　｜　原图弧顶参数 30.0%　｜　浅色标题
+【画面描述】Yuanjiang mango, two sun-ripened mango halves peeled into golden juicy checkerboard cubes, one red skinned yellow mango between, tightly cropped, forest-green background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 2550 帧切到“西双版纳 · 亚洲象”。
+
+
+━━━━━━━━━━━━　西双版纳傣族自治州　━━━━━━━━━━━━
+
+072　01:25:00 — 01:26:15　1.5 秒　西双版纳傣族自治州　/　州市开篇
+【屏幕文字】西双版纳 · 亚洲象　｜　XISHUANGBANNA · ASIAN ELEPHANTS
+【底图】V39.png　上格　｜　原图弧顶参数 52.0%　｜　深色标题
+【画面描述】Xishuangbanna, wild Asian elephant family, two mothers and a little calf between them, walking in single file, silhouetted against luminous lime yellow mist on a distant rounded jungle hill covered in grass at sunrise. All small and perfectly profiled, ample open fog above. Cinematic wildlife, wideshot.
+【运动和衔接】往主体轻推。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 2595 帧切到“景洪 · 星光夜市”。
+
+073　01:26:15 — 01:28:00　1.5 秒　景洪市　/　西双版纳傣族自治州
+【屏幕文字】景洪 · 星光夜市　｜　JINGHONG · STARLIGHT NIGHT MARKET
+【底图】V19.png　下格　｜　原图弧顶参数 20.0%　｜　浅色标题
+【画面描述】Jinghong, Xishuangbanna. On a hill in a rich blue tropical dusk, the distant ornate illuminated golden spired temple at the center of Gaozhuang night market, surrounded by hundreds of colorful lit market stalls and palm trees. Broad symmetry.
+【运动和衔接】往主体轻推。压住暗部，只让原有暖光随着运镜微微亮起。保持建筑线条稳定。保持上半部简洁。在第 2640 帧切到“勐海 · 茶饼”。
+
+074　01:28:00 — 01:29:15　1.5 秒　勐海县　/　西双版纳傣族自治州
+【屏幕文字】勐海 · 茶饼　｜　MENGHAI · TEA CAKE
+【底图】V20.png　上格　｜　原图弧顶参数 33.0%　｜　浅色标题
+【画面描述】Ancient tea of Menghai. A brown compressed Chinese Pu'er tea cake turned on edge, front view, texture of tightly pressed long dark and amber dried leaves following the circular edge, blank rich burgundy background. No label.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 2685 帧切到“勐腊 · 热带雨林”。
+
+075　01:29:15 — 01:31:00　1.5 秒　勐腊县　/　西双版纳傣族自治州
+【屏幕文字】勐腊 · 热带雨林　｜　MENGLA · RAINFOREST
+【底图】V20.png　中格　｜　原图弧顶参数 25.0%　｜　浅色标题
+【画面描述】Emergent dipterocarp trees in Mengla tropical rainforest. A vast rainforest canopy of towering green tree crowns rising out of atmospheric mist, early morning golden shafts of light from right, deep jade mist above. Aerial nature film.
+【运动和衔接】轻轻拉远。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 2730 帧切到“普洱 · 茶山”。
+
+
+━━━━━━━━━━━━　普洱市　━━━━━━━━━━━━
+
+076　01:31:00 — 01:32:15　1.5 秒　普洱市　/　州市开篇
+【屏幕文字】普洱 · 茶山　｜　PU'ER · TEA HILLS
+【底图】E.png　上格　｜　原图弧顶参数 47.2%　｜　深色标题
+【画面描述】Profile of a single smooth domed lush green tea plantation hill of Pu’er in a sea of mist, tea hedges in beautiful curving horizontal rows following contours of the dome. Tiny tea picker on far right. Pale warm ivory foggy background of receding grey mountains.
+【运动和衔接】往主体轻推。给画面下部施加小幅、渐入的风动，人物和牲畜并未单独绑定动作。保持上半部简洁。在第 2775 帧切到“思茅 · 熟茶”。
+
+077　01:32:15 — 01:33:15　1 秒　思茅区　/　普洱市
+【屏幕文字】思茅 · 熟茶　｜　SIMAO · RIPE PU'ER
+【底图】I.png　下格　｜　原图弧顶参数 32.1%　｜　浅色标题
+【画面描述】Macro looking across arched far rim of porcelain tea cup, rich translucent luminous amber red pu-erh tea inside with swirling golden ripples, a few dark tea leaves and a wisp of steam. Dark green bokeh beyond.
+【运动和衔接】往主体轻推。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 2805 帧切到“景谷 · 大白茶”。
+
+078　01:33:15 — 01:34:15　1 秒　景谷傣族彝族自治县　/　普洱市
+【屏幕文字】景谷 · 大白茶　｜　JINGGU · WHITE TEA
+【底图】V21.png　下格　｜　原图弧顶参数 31.0%　｜　浅色标题
+【画面描述】Jinggu moonlight white tea. One mound of long curled dried leaves with silvery fuzzy white tea buds and ebony undersides, on a dark emerald tea table, black background. Ultra close, delicate rim light.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 2835 帧切到“镇沅 · 千家寨”。
+
+079　01:34:15 — 01:35:15　1 秒　镇沅彝族哈尼族拉祜族自治县　/　普洱市
+【屏幕文字】镇沅 · 千家寨　｜　ZHENYUAN · QIANJIAZHAI
+【底图】V22.png　上格　｜　原图弧顶参数 32.0%　｜　深色标题
+【画面描述】Zhenyuan, dense ancient forest of Qianjiazhai. A monumental old spreading wild tea tree photographed in profile as its bright canopy makes a dome over the hill, distant warm honey mist mountain sunset and luminous sky.
+【运动和衔接】轻轻拉远。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 2865 帧切到“景东 · 黑冠长臂猿”。
+
+080　01:35:15 — 01:36:15　1 秒　景东彝族自治县　/　普洱市
+【屏幕文字】景东 · 黑冠长臂猿　｜　JINGDONG · BLACK CRESTED GIBBON
+【底图】V39.png　中格　｜　原图弧顶参数 29.0%　｜　浅色标题
+【画面描述】Jingdong Wuliang Mountains. Wild adult male black crested gibbon of China (Nomascus concolor), entirely jet black fur with a small sharp peaked crown, sitting on an arched lichen covered branch gazing towards right, two very long black arms rest down on branch. Ape with NO tail, no muzzle, black face. Dark green bokeh forest behind, warm backlight. Wide, subject small and low.
+【运动和衔接】往主体轻推。用克制的摄影机运动把视线带向动物。保留自然姿态，避免将身体局部做弹性变形。保持上半部简洁。在第 2895 帧切到“宁洱 · 茶马古道”。
+
+081　01:36:15 — 01:38:00　1.5 秒　宁洱哈尼族彝族自治县　/　普洱市
+【屏幕文字】宁洱 · 茶马古道　｜　NING'ER · TEA HORSE ROAD
+【底图】V41.png　上格　｜　原图弧顶参数 52.7%　｜　深色标题
+【画面描述】Ning'er, the Tea Horse Road. Three tiny pack horses loaded with tea bales, led by one distant Chinese caravan leader wearing bamboo hat, seen in profile on the very rounded crest of a forest ridge. Rich golden sunset fog backlight, a few distant mountain layers, blank light peach sky. The TOP HALF is cloudless completely empty sky. No foreground branches anywhere. Landscape view from far away.
+【运动和衔接】用本镜单独设定的运镜参数。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 2940 帧切到“墨江 · 紫米”。
+
+082　01:38:00 — 01:39:00　1 秒　墨江哈尼族自治县　/　普洱市
+【屏幕文字】墨江 · 紫米　｜　MOJIANG · PURPLE RICE
+【底图】V21.png　上格　｜　原图弧顶参数 36.0%　｜　浅色标题
+【画面描述】Mojiang purple sticky rice. Cinematic macro of a mound of many tiny dark amethyst elongated heirloom rice grains in an open woven bamboo basket, rich wine-black background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 2970 帧切到“江城 · 傣寨”。
+
+083　01:39:00 — 01:40:00　1 秒　江城哈尼族彝族自治县　/　普洱市
+【屏幕文字】江城 · 傣寨　｜　JIANGCHENG · DAI VILLAGE
+【底图】V22.png　中格　｜　原图弧顶参数 26.0%　｜　浅色标题
+【画面描述】Jiangcheng. Border village of the Dai people. Rustic timber stilt houses with sweeping tiled gables climbing a jungle hill, banana trees, amber light from windows. Misty teal forest behind.
+【运动和衔接】轻轻拉远。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 3000 帧切到“孟连 · 咖啡”。
+
+084　01:40:00 — 01:41:00　1 秒　孟连傣族拉祜族佤族自治县　/　普洱市
+【屏幕文字】孟连 · 咖啡　｜　MENGLIAN · COFFEE
+【底图】V22.png　下格　｜　原图弧顶参数 23.0%　｜　浅色标题
+【画面描述】Menglian, pour-over coffee. An extremely close macroscopic landscape of amber brown coffee bloom in a circular ceramic filter, fine bubbles and a single stream of hot water pours in at the extreme right, steam, black background.
+【运动和衔接】往主体轻推。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 3030 帧切到“西盟 · 勐梭龙潭”。
+
+085　01:41:00 — 01:42:00　1 秒　西盟佤族自治县　/　普洱市
+【屏幕文字】西盟 · 勐梭龙潭　｜　XIMENG · MENGSUO LONGTAN
+【底图】V23.png　上格　｜　原图弧顶参数 31.0%　｜　浅色标题
+【画面描述】Ximeng's Mengsuo Longtan. Aerial view of a circular forested peninsula with flaming red flame trees reaching into the dark emerald water, a few rings reflecting clouds in the lake overhead. No horizon.
+【运动和衔接】往主体轻推。把细碎波纹限制在水面一侧。高光集中在画幅右缘，近岸的波纹逐渐减弱。保持上半部简洁。在第 3060 帧切到“澜沧 · 景迈山”。
+
+086　01:42:00 — 01:43:00　1 秒　澜沧拉祜族自治县　/　普洱市
+【屏幕文字】澜沧 · 景迈山　｜　LANCANG · JINGMAI MOUNTAIN
+【底图】O.png　下格　｜　原图弧顶参数 31.7%　｜　浅色标题
+【画面描述】An extreme supermacro of a single large domed transparent drop of water sitting on a horizontal fresh green tea leaf, the drop filled with an upside-down reflection of the forest landscape. One sharp starburst glint on the rim. Dark deep emerald green bokeh beyond.
+【运动和衔接】轻轻拉远。镜头靠近露珠时，高光沿水滴边缘一闪，细长星芒在镜头中段最亮。保持上半部简洁。在第 3090 帧切到“临沧 · 茶叶”。
+
+
+━━━━━━━━━━━━　临沧市　━━━━━━━━━━━━
+
+087　01:43:00 — 01:44:15　1.5 秒　临沧市　/　州市开篇
+【屏幕文字】临沧 · 茶叶　｜　LINCANG · TEA LEAF
+【底图】G.png　下格　｜　原图弧顶参数 31.8%　｜　浅色标题
+【画面描述】Extreme macro of the arched top edge of a single fresh luminous lime GREEN tea leaf, with its backlit branching veins and tiny dewdrops on the sharply detailed serrated edge, against darker green forest bokeh. Prominent central vertical vein.
+【运动和衔接】轻轻拉远。给叶缘加轻微风动，暖高光横扫叶脉，在深色背景前突出纤维和水珠。保持上半部简洁。在第 3135 帧切到“凤庆 · 滇红”。
+
+088　01:44:15 — 01:45:15　1 秒　凤庆县　/　临沧市
+【屏幕文字】凤庆 · 滇红　｜　FENGQING · DIANHONG TEA
+【底图】V23.png　下格　｜　原图弧顶参数 21.0%　｜　浅色标题
+【画面描述】Fengqing, Dianhong Chinese black tea, liquid amber glowing inside a thin white porcelain teacup close to the curved rim, a single ribbon of red tea entering from far right, black background.
+【运动和衔接】往主体轻推。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 3165 帧切到“临翔 · 碗窑土陶”。
+
+089　01:45:15 — 01:46:15　1 秒　临翔区　/　临沧市
+【屏幕文字】临翔 · 碗窑土陶　｜　LINXIANG · WANYAO POTTERY
+【底图】V23.png　中格　｜　原图弧顶参数 23.0%　｜　浅色标题
+【画面描述】Linxiang, Lincang. Wanyao village pottery, close over smooth wide rounded belly of dark grey unglazed black pottery engraved with a simple horizontal band of rustic geometrical patterns, clay dust glowing in warm light on dark sienna background.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 3195 帧切到“云县 · 木瓜鸡”。
+
+090　01:46:15 — 01:47:15　1 秒　云县　/　临沧市
+【屏幕文字】云县 · 木瓜鸡　｜　YUN COUNTY · PAPAYA CHICKEN
+【底图】V24.png　上格　｜　原图弧顶参数 34.0%　｜　浅色标题
+【画面描述】Yun County's papaya chicken, Chinese food, individual golden chicken pieces, slices of sour green papaya, scallion and ginger afloat in golden steaming broth, dark background.
+【运动和衔接】轻轻拉远。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 3225 帧切到“耿马 · 甘蔗”。
+
+091　01:47:15 — 01:48:15　1 秒　耿马傣族佤族自治县　/　临沧市
+【屏幕文字】耿马 · 甘蔗　｜　GENGMA · SUGARCANE
+【底图】V25.png　中格　｜　原图弧顶参数 27.0%　｜　浅色标题
+【画面描述】Gengma. A tight landscape of fresh sugarcane stalks piled into a great arch with cut pale gold round juicy ends pointing toward the camera, rich purple red stalks with bamboo segments. Blurred green background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 3255 帧切到“镇康 · 阿数瑟”。
+
+092　01:48:15 — 01:49:15　1 秒　镇康县　/　临沧市
+【屏幕文字】镇康 · 阿数瑟　｜　ZHENKANG · A SHU SE
+【底图】V38.png　中格　｜　原图弧顶参数 29.0%　｜　浅色标题
+【画面描述】Zhenkang folk instrument. Cinematic extreme close-up of a traditional Chinese THREE-string small sanxian banjo (三弦), taut dark snakeskin soundboard rounded rectangle with a curved polished rosewood lip, EXACTLY THREE parallel fine brass strings in sharp focus running diagonally across a short pale wood bridge, cropped picking hand at far right. Upper half deep velvet black.
+【运动和衔接】往主体轻推。用移动高光扫过乐器的弧面，轻微的暖色光晕在中间拍达到峰值。手部来自底图。保持上半部简洁。在第 3285 帧切到“沧源 · 翁丁佤寨”。
+
+093　01:49:15 — 01:51:00　1.5 秒　沧源佤族自治县　/　临沧市
+【屏幕文字】沧源 · 翁丁佤寨　｜　CANGYUAN · WENGDING VILLAGE
+【底图】V25.png　下格　｜　原图弧顶参数 24.0%　｜　深色标题
+【画面描述】Cangyuan, Wa people’s Wengding village, a hill covered in beautiful round topped straw thatched huts with steep roofs, in dense rainforest, rising smoke, hazy warm mountain light.
+【运动和衔接】往主体轻推。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 3330 帧切到“双江 · 勐库茶山”。
+
+094　01:51:00 — 01:52:00　1 秒　双江拉祜族佤族布朗族傣族自治县　/　临沧市
+【屏幕文字】双江 · 勐库茶山　｜　SHUANGJIANG · MENGKU TEA HILLS
+【底图】V25.png　上格　｜　原图弧顶参数 22.0%　｜　深色标题
+【画面描述】Shuangjiang ancient tea hill. Wide view of a Chinese village, roofs on green terraced tea slopes with a few tall trees above, in pale morning mist, light rays.
+【运动和衔接】轻轻拉远。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 3360 帧切到“永德 · 大雪山”。
+
+095　01:52:00 — 01:53:00　1 秒　永德县　/　临沧市
+【屏幕文字】永德 · 大雪山　｜　YONGDE · DAXUE MOUNTAIN
+【底图】V24.png　中格　｜　原图弧顶参数 34.0%　｜　深色标题
+【画面描述】Yongde, forest of green broad leaved trees on the shoulder of Daxue Mountain, wisps of mist in its ravines. Layers of blue mountains receding to a glowing coral sunset, golden side light.
+【运动和衔接】轻轻拉远。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 3390 帧切到“德宏 · 孔雀”。
+
+
+━━━━━━━━━━━━　德宏傣族景颇族自治州　━━━━━━━━━━━━
+
+096　01:53:00 — 01:54:15　1.5 秒　德宏傣族景颇族自治州　/　州市开篇
+【屏幕文字】德宏 · 孔雀　｜　DEHONG · PEACOCK
+【底图】L.png　上格　｜　原图弧顶参数 26.9%　｜　浅色标题
+【画面描述】Macro tightly cropped edge of a magnificent green peacock tail fan, a continuous curved dome of iridescent blue turquoise and gold eyespots and luminous fine strands arcing like a sunrise, against a plain dark jade green defocused backdrop. Show only feathers, no bird body.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 3435 帧切到“芒市 · 勐焕大金塔”。
+
+097　01:54:15 — 01:56:00　1.5 秒　芒市　/　德宏傣族景颇族自治州
+【屏幕文字】芒市 · 勐焕大金塔　｜　MANGSHI · MENGHUAN GOLDEN PAGODA
+【底图】V26.png　上格　｜　原图弧顶参数 22.0%　｜　浅色标题
+【画面描述】Mangshi. Iconic Menghuan golden pagoda, distant wide view of the enormous gold stupa with a pointed spire and many tiny pinnacles rising from forested hill, deep rich blue dusk light. Lots of open sky above.
+【运动和衔接】往主体轻推。先以深蓝线稿显形，8 帧内回到彩色。压住暗部，只让原有暖光随着运镜微微亮起。保持建筑线条稳定。保持上半部简洁。在第 3480 帧切到“瑞丽 · 翡翠”。
+
+098　01:56:00 — 01:57:00　1 秒　瑞丽市　/　德宏傣族景颇族自治州
+【屏幕文字】瑞丽 · 翡翠　｜　RUILI · JADEITE
+【底图】V26.png　中格　｜　原图弧顶参数 29.0%　｜　浅色标题
+【画面描述】Ruili emerald jade. Macro over one translucent deep emerald green jade cabochon, polished domed surface with natural wisps inside, dramatic reflected light. Almost black velvet background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 3510 帧切到“梁河 · 葫芦丝”。
+
+099　01:57:00 — 01:58:00　1 秒　梁河县　/　德宏傣族景颇族自治州
+【屏幕文字】梁河 · 葫芦丝　｜　LIANGHE · HULUSI
+【底图】V26.png　下格　｜　原图弧顶参数 30.0%　｜　浅色标题
+【画面描述】Lianghe's hulusi, macro craftsmanship shot: curved shoulder of glossy honey yellow gourd wind instrument with three straight dark bamboo drone pipes coming out and running diagonally off right edge, red tassel and silk knot, dark red background.
+【运动和衔接】轻轻拉远。用移动高光扫过乐器的弧面，轻微的暖色光晕在中间拍达到峰值。手部来自底图。保持上半部简洁。在第 3540 帧切到“陇川 · 目瑙纵歌”。
+
+100　01:58:00 — 01:59:15　1.5 秒　陇川县　/　德宏傣族景颇族自治州
+【屏幕文字】陇川 · 目瑙纵歌　｜　LONGCHUAN · MUNAO ZONGGE
+【底图】V27.png　中格　｜　原图弧顶参数 13.0%　｜　浅色标题
+【画面描述】Longchuan Jingpo Munao Zongge, people in vivid traditional Jingpo black and red silver decorated clothes following a line in a wide curve dancing around a row of tall beautifully painted colorful geometric ceremonial flat wooden poles on the hill, distant, blue sky.
+【运动和衔接】往主体轻推。让摄影机从容掠过画面，保持大轮廓稳定，以横向轻移和构图接续传递动感。保持上半部简洁。在第 3585 帧切到“盈江 · 犀鸟”。
+
+101　01:59:15 — 02:01:00　1.5 秒　盈江县　/　德宏傣族景颇族自治州
+【屏幕文字】盈江 · 犀鸟　｜　YINGJIANG · HORNBILL
+【底图】V27.png　上格　｜　原图弧顶参数 19.0%　｜　浅色标题
+【画面描述】Yingjiang bird life. A great hornbill, immense yellow beak and yellow casque, black body, striking black and cream band on neck, sitting in profile on an arched tree branch in the rainforest, smooth green bokeh. Head stays below mid-height.
+【运动和衔接】往主体轻推。用克制的摄影机运动把视线带向动物。保留自然姿态，避免将身体局部做弹性变形。保持上半部简洁。在第 3630 帧切到“保山 · 高黎贡山”。
+
+
+━━━━━━━━━━━━　保山市　━━━━━━━━━━━━
+
+102　02:01:00 — 02:02:15　1.5 秒　保山市　/　州市开篇
+【屏幕文字】保山 · 高黎贡山　｜　BAOSHAN · GAOLIGONG MOUNTAINS
+【底图】V27.png　下格　｜　原图弧顶参数 32.0%　｜　深色标题
+【画面描述】Baoshan Gaoligong mountains. Dramatic high green forest ridgeline above a flowing sea of white clouds at peach pink sunrise, sun rays, distant birds.
+【运动和衔接】轻轻拉远。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 3675 帧切到“腾冲 · 热海”。
+
+103　02:02:15 — 02:04:00　1.5 秒　腾冲市　/　保山市
+【屏幕文字】腾冲 · 热海　｜　TENGCHONG · HOT SPRINGS
+【底图】H.png　上格　｜　原图弧顶参数 37.2%　｜　浅色标题
+【画面描述】Overhead close view of a dome of natural beige mineral deposits in the clear blue turquoise hot spring at Tengchong. Water washes over the arched edge, caustic golden sun ripples on pale rock at bottom, pool is deep teal above with faint steam drifting.
+【运动和衔接】轻轻拉远。在上方叠加两层上升水汽，在下方让水面焦散缓慢错动，保留水汽的透明度。保持上半部简洁。在第 3720 帧切到“龙陵 · 黄龙玉”。
+
+104　02:04:00 — 02:05:00　1 秒　龙陵县　/　保山市
+【屏幕文字】龙陵 · 黄龙玉　｜　LONGLING · HUANGLONG JADE
+【底图】V28.png　中格　｜　原图弧顶参数 27.0%　｜　浅色标题
+【画面描述】Longling Huanglong Jade. One large honey golden translucent polished yellow chalcedony boulder with natural dark red branching landscape inclusions. Tight close up, light glows from INSIDE the stone, deep wine-black background.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 3750 帧切到“隆阳 · 小粒咖啡”。
+
+105　02:05:00 — 02:06:15　1.5 秒　隆阳区　/　保山市
+【屏幕文字】隆阳 · 小粒咖啡　｜　LONGYANG · ARABICA CHERRIES
+【底图】G.png　中格　｜　原图弧顶参数 30.4%　｜　浅色标题
+【画面描述】A convex heap of glistening ripe, shiny, bright ruby RED Arabica coffee cherries. A few coffee leaves, a single cherry clearly articulated on top. Blurred dark red brown background.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 3795 帧切到“昌宁 · 茶园”。
+
+106　02:06:15 — 02:07:15　1 秒　昌宁县　/　保山市
+【屏幕文字】昌宁 · 茶园　｜　CHANGNING · TEA GARDENS
+【底图】V28.png　下格　｜　原图弧顶参数 34.0%　｜　浅色标题
+【画面描述】Changning, the green mountain tea fields of an ancient Yunnan tea garden, bright green curved terraced rows following the rolling hill with two tea pickers in straw hats carrying bamboo baskets, slate blue sky.
+【运动和衔接】轻轻拉远。给画面下部施加小幅、渐入的风动，人物和牲畜并未单独绑定动作。保持上半部简洁。在第 3825 帧切到“施甸 · 稻田”。
+
+107　02:07:15 — 02:09:00　1.5 秒　施甸县　/　保山市
+【屏幕文字】施甸 · 稻田　｜　SHIDIAN · RICE FIELDS
+【底图】V28.png　上格　｜　原图弧顶参数 33.0%　｜　深色标题
+【画面描述】Shidian rice fields before harvest. Aerial sweeping arc of gold rice paddies, arched field paths and tiny farmers in conical hats. Soft pale yellow sky with mountain silhouettes, glowing light.
+【运动和衔接】轻轻拉远。给画面下部施加小幅、渐入的风动，人物和牲畜并未单独绑定动作。保持上半部简洁。在第 3870 帧切到“楚雄州 · 火把节”。
+
+
+━━━━━━━━━━━━　楚雄彝族自治州　━━━━━━━━━━━━
+
+108　02:09:00 — 02:10:15　1.5 秒　楚雄彝族自治州　/　州市开篇
+【屏幕文字】楚雄州 · 火把节　｜　CHUXIONG · TORCH FESTIVAL
+【底图】J.png　上格　｜　原图弧顶参数 44.8%　｜　浅色标题
+【画面描述】Many blazing orange and yellow torches held high above a large crowd of tiny dark backlit silhouettes at a Yunnan fire festival on a domed hillside at night, cinders drift up into empty deep black sky.
+【运动和衔接】往主体轻推。叠加向上漂浮的橙红色火星。明暗脉动增强火光和击打的节拍感。火把本身的明暗也随时间起伏。保持上半部简洁。在第 3915 帧切到“楚雄市 · 彝绣”。
+
+109　02:10:15 — 02:11:15　1 秒　楚雄市　/　楚雄彝族自治州
+【屏幕文字】楚雄市 · 彝绣　｜　CHUXIONG CITY · YI EMBROIDERY
+【底图】I.png　中格　｜　原图弧顶参数 31.6%　｜　浅色标题
+【画面描述】Extremely detailed macro of the rounded arc of a black fabric panel of hand crafted Yi minority embroidery from Chuxiong, intricate symmetrical floral ram horn swirl motifs red, turquoise and yellow, golden trim around curved edge. Distinct silk stitches and filaments. Dark wine red background.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 3945 帧切到“双柏 · 老虎笙”。
+
+110　02:11:15 — 02:12:15　1 秒　双柏县　/　楚雄彝族自治州
+【屏幕文字】双柏 · 老虎笙　｜　SHUANGBAI · TIGER DANCE
+【底图】V29.png　上格　｜　原图弧顶参数 15.0%　｜　浅色标题
+【画面描述】Shuangbai Yi Tiger festival, traditional handmade folk tiger mask painted in dark ochre, red and black with curling graphic stripes, ceremonial cloth and hair whiskers. Single mask close up face arched up from below, richly lit against smoky black backdrop.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 3975 帧切到“牟定 · 腐乳”。
+
+111　02:12:15 — 02:13:15　1 秒　牟定县　/　楚雄彝族自治州
+【屏幕文字】牟定 · 腐乳　｜　MOUDING · FERMENTED TOFU
+【底图】V29.png　中格　｜　原图弧顶参数 28.0%　｜　浅色标题
+【画面描述】Mouding fermented tofu. Macro of Chinese traditional diced cubes of creamy orange fermented tofu generously coated in coarse red chili and spices, in a bite-size black ceramic bowl. Almost black wine red backdrop.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 4005 帧切到“南华 · 菌子锅”。
+
+112　02:13:15 — 02:14:15　1 秒　南华县　/　楚雄彝族自治州
+【屏幕文字】南华 · 菌子锅　｜　NANHUA · MUSHROOM HOT POT
+【底图】F.png　中格　｜　原图弧顶参数 33.3%　｜　浅色标题
+【画面描述】Extreme close-up looking into a copper pot of Yunnan wild mushroom hotpot. Curved far copper rim, a feast of various little golden chanterelles, porcini and mushrooms in simmering delicious amber broth, gentle steam against dark brown background.
+【运动和衔接】往主体轻推。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 4035 帧切到“武定 · 壮鸡”。
+
+113　02:14:15 — 02:15:15　1 秒　武定县　/　楚雄彝族自治州
+【屏幕文字】武定 · 壮鸡　｜　WUDING · WUDING CHICKEN
+【底图】V31.png　上格　｜　原图弧顶参数 36.0%　｜　浅色标题
+【画面描述】Wuding. Extremely close across a traditional platter of poached free range chicken with glossy yellow skin chopped into even slices and garnished with green spring onions on a white porcelain platter. Steam against dark black background.
+【运动和衔接】往主体轻推。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 4065 帧切到“大姚 · 石羊古镇”。
+
+114　02:15:15 — 02:16:15　1 秒　大姚县　/　楚雄彝族自治州
+【屏幕文字】大姚 · 石羊古镇　｜　DAYAO · SHIYANG OLD TOWN
+【底图】V30.png　上格　｜　原图弧顶参数 35.0%　｜　浅色标题
+【画面描述】Dayao. Ancient Chinese town of Shiyang. A sea of old traditional grey tiled roofs rising in a curve, earthy ochre houses, old courtyard gates and a small red wooden eaved shrine, amber evening lights in the blue hour, distant cobalt hills.
+【运动和衔接】轻轻拉远。压住暗部，只让原有暖光随着运镜微微亮起。保持建筑线条稳定。保持上半部简洁。在第 4095 帧切到“姚安 · 荷花”。
+
+115　02:16:15 — 02:17:15　1 秒　姚安县　/　楚雄彝族自治州
+【屏幕文字】姚安 · 荷花　｜　YAO'AN · LOTUS FLOWERS
+【底图】V29.png　下格　｜　原图弧顶参数 22.0%　｜　浅色标题
+【画面描述】Yao'an. Field of delicate pink lotus flowers and glowing green pads in sunshine, one pink lotus blossom sharp at the center of the arch of leaves, soft dark jade bokeh.
+【运动和衔接】轻轻拉远。保留花冠外形，用轻风带动花面，另绘花瓣飘落，尽量避开标题。保持上半部简洁。在第 4125 帧切到“永仁 · 软籽石榴”。
+
+116　02:17:15 — 02:18:15　1 秒　永仁县　/　楚雄彝族自治州
+【屏幕文字】永仁 · 软籽石榴　｜　YONGREN · POMEGRANATES
+【底图】V30.png　中格　｜　原图弧顶参数 31.0%　｜　浅色标题
+【画面描述】Yongren. Juicy pomegranate broken open, macro closeup of a curved mound of jewel-like ruby red translucent seeds catching the light, ruby black backdrop.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 4155 帧切到“元谋 · 土林”。
+
+117　02:18:15 — 02:19:15　1 秒　元谋县　/　楚雄彝族自治州
+【屏幕文字】元谋 · 土林　｜　YUANMOU · EARTH FOREST
+【底图】V30.png　下格　｜　原图弧顶参数 25.0%　｜　浅色标题
+【画面描述】Yuanmou Earth Forest: spectacular golden earthen spires and narrow pillars with mushroom caps, sandstone cliffs clustered on a hill, clear azure sky, golden light.
+【运动和衔接】往主体轻推。让摄影机从容掠过画面，保持大轮廓稳定，以横向轻移和构图接续传递动感。保持上半部简洁。在第 4185 帧切到“禄丰 · 恐龙化石”。
+
+118　02:19:15 — 02:21:00　1.5 秒　禄丰市　/　楚雄彝族自治州
+【屏幕文字】禄丰 · 恐龙化石　｜　LUFENG · DINOSAUR FOSSILS
+【底图】V31.png　中格　｜　原图弧顶参数 25.0%　｜　浅色标题
+【画面描述】Lufeng dinosaur museum. Complete skeleton profile of one fossil Lufengosaurus with long raised neck and long sweeping curved tail, anatomically convincing, mounted on a gently curved black platform, spotlight on amber bones and dark teal backdrop. Wide. Entire animal small enough to see whole skeleton with head below middle.
+【运动和衔接】轻轻拉远。先以深蓝线稿显形，8 帧内回到彩色。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 4230 帧切到“大理州 · 崇圣寺三塔”。
+
+
+━━━━━━━━━━━━　大理白族自治州　━━━━━━━━━━━━
+
+119　02:21:00 — 02:22:15　1.5 秒　大理白族自治州　/　州市开篇
+【屏幕文字】大理州 · 崇圣寺三塔　｜　DALI · THREE PAGODAS
+【底图】E.png　下格　｜　原图弧顶参数 27.5%　｜　浅色标题
+【画面描述】Symmetrical front-on distant landscape of the THREE PAGODAS of Chongsheng Temple in Dali at blue hour, tall creamy tan 16-level tapered square pagoda centered between two shorter identical flanking white pagodas. Three lit pagodas rise on a hill of temple roofs and trees, distant shadowy Cangshan foothills and deep cobalt blue empty twilight sky. Tops of towers well below mid sky.
+【运动和衔接】用本镜单独设定的运镜参数。先以深蓝线稿显形，8 帧内回到彩色。压住暗部，只让原有暖光随着运镜微微亮起。保持建筑线条稳定。保持上半部简洁。在第 4275 帧切到“大理市 · 白族扎染”。
+
+120　02:22:15 — 02:23:15　1 秒　大理市　/　大理白族自治州
+【屏幕文字】大理市 · 白族扎染　｜　DALI CITY · BAI TIE-DYE
+【底图】L.png　下格　｜　原图弧顶参数 28.4%　｜　深色标题
+【画面描述】Extreme close-up of the curved shoulder of a single dome of indigo blue tie-dyed cotton cloth, showing delicate white resist-dyed Bai floral patterns and leaves, individual fibers sharply lit, against warm ochre tan background.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 4305 帧切到“鹤庆 · 银器”。
+
+121　02:23:15 — 02:24:15　1 秒　鹤庆县　/　大理白族自治州
+【屏幕文字】鹤庆 · 银器　｜　HEQING · SILVERWARE
+【底图】V41.png　中格　｜　原图弧顶参数 33.0%　｜　浅色标题
+【画面描述】Heqing, exquisite Bai traditional silver jewelry craft. A silver filigree bracelet in extreme close-up stands up like an arched bridge, hundreds of fine sparkling silver threads and beads woven and soldered into a winding lotus flower design. The top half is empty black background. Single bracelet fills entire bottom third, no people or tools.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。留出银丝纹理，避免亮部失去细节。保持上半部简洁。在第 4335 帧切到“剑川 · 木雕”。
+
+122　02:24:15 — 02:25:15　1 秒　剑川县　/　大理白族自治州
+【屏幕文字】剑川 · 木雕　｜　JIANCHUAN · WOODCARVING
+【底图】H.png　下格　｜　原图弧顶参数 23.7%　｜　浅色标题
+【画面描述】Extreme close up of a semicircular carved dark golden walnut wood architectural relief from Jianchuan, beautiful ornate Chinese carved botanical peonies in high relief with curled wood petals, raked amber light emphasizing depth against solid black background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 4365 帧切到“祥云 · 云南驿”。
+
+123　02:25:15 — 02:26:15　1 秒　祥云县　/　大理白族自治州
+【屏幕文字】祥云 · 云南驿　｜　XIANGYUN · YUNNANYI
+【底图】V32.png　上格　｜　原图弧顶参数 32.0%　｜　深色标题
+【画面描述】Xiangyun, historic Yunnan Yi village, the old Tea Horse Road. Symmetrical stone cobbled road curving over a low hill in the middle, rustic traditional old white washed courtyard buildings with tiled roofs either side and a horse being led down the middle, amber mist.
+【运动和衔接】轻轻拉远。让摄影机从容掠过画面，保持大轮廓稳定，以横向轻移和构图接续传递动感。保持上半部简洁。在第 4395 帧切到“宾川 · 葡萄”。
+
+124　02:26:15 — 02:27:15　1 秒　宾川县　/　大理白族自治州
+【屏幕文字】宾川 · 葡萄　｜　BINCHUAN · GRAPES
+【底图】V32.png　中格　｜　原图弧顶参数 25.0%　｜　浅色标题
+【画面描述】Binchuan: luminous clusters of exquisitely translucent fresh purple grapes covered in dew drops with one vine leaf. Extreme macro, dark plum bokeh background.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 4425 帧切到“漾濞 · 核桃”。
+
+125　02:27:15 — 02:28:15　1 秒　漾濞彝族自治县　/　大理白族自治州
+【屏幕文字】漾濞 · 核桃　｜　YANGBI · WALNUTS
+【底图】V31.png　下格　｜　原图弧顶参数 30.0%　｜　浅色标题
+【画面描述】Yangbi. Macro closeup of pile of walnuts, shells of richly grained brown walnut with one cracked walnut open revealing a golden kernel. Warm dramatically lit chestnut brown backdrop.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 4455 帧切到“弥渡 · 酸腌菜”。
+
+126　02:28:15 — 02:29:15　1 秒　弥渡县　/　大理白族自治州
+【屏幕文字】弥渡 · 酸腌菜　｜　MIDU · PICKLED GREENS
+【底图】V32.png　下格　｜　原图弧顶参数 25.0%　｜　浅色标题
+【画面描述】Midu. Hand made sweet pickled rolled Chinese cabbages cut into tiny thin yellow green ribbons, chopped chilies and sesame seeds. Heaped in a rich reddish brown ceramic pickle jar, brown-black background.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 4485 帧切到“永平 · 黄焖鸡”。
+
+127　02:29:15 — 02:30:15　1 秒　永平县　/　大理白族自治州
+【屏幕文字】永平 · 黄焖鸡　｜　YONGPING · BRAISED CHICKEN
+【底图】V33.png　下格　｜　原图弧顶参数 39.0%　｜　浅色标题
+【画面描述】Yongping braised yellow chicken, a wide curve of a black wok filled with bronzed caramelised chicken pieces with dried dark red chilies, garlic cloves and a few Sichuan peppercorns, rising steam and droplets of oil catching golden light, burgundy-black background.
+【运动和衔接】轻轻拉远。沿主体上缘生成稀疏的暖白色热气。用两层噪声叠出卷曲上升的轨迹，控制透明度。保持上半部简洁。在第 4515 帧切到“巍山 · 拱辰楼”。
+
+128　02:30:15 — 02:31:15　1 秒　巍山彝族回族自治县　/　大理白族自治州
+【屏幕文字】巍山 · 拱辰楼　｜　WEISHAN · GONGCHEN TOWER
+【底图】V33.png　中格　｜　原图弧顶参数 23.0%　｜　浅色标题
+【画面描述】Weishan, Chinese architecture of ancient Weishan town Gongchen Tower, a large broad RED rectangular gate tower with one single story tiled roof and upturned corners over a central arched stone gate seen in profile from front surrounded by gray tile roofs, blue hour, vermilion lanterns. Long shot. No writing.
+【运动和衔接】往主体轻推。压住暗部，只让原有暖光随着运镜微微亮起。保持建筑线条稳定。保持上半部简洁。在第 4545 帧切到“云龙 · 诺邓古村”。
+
+129　02:31:15 — 02:32:15　1 秒　云龙县　/　大理白族自治州
+【屏幕文字】云龙 · 诺邓古村　｜　YUNLONG · NUODENG VILLAGE
+【底图】V34.png　上格　｜　原图弧顶参数 35.0%　｜　深色标题
+【画面描述】Yunlong. The ancient old salt village of Nuodeng, tightly nestled warm ochre rammed earth houses with grey tiled roofs covering a steep forested hill with a few large trees. Distant hills with blue violet sunrise mist behind.
+【运动和衔接】往主体轻推。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 4575 帧切到“洱源 · 海菜花”。
+
+130　02:32:15 — 02:33:15　1 秒　洱源县　/　大理白族自治州
+【屏幕文字】洱源 · 海菜花　｜　ERYUAN · OTTELIA BLOSSOMS
+【底图】V34.png　中格　｜　原图弧顶参数 35.0%　｜　浅色标题
+【画面描述】Eryuan. White delicate aquatic Ottelia acuminata flowers with tiny golden yellow centers in bloom, water-level macro across a cluster on the curved emerald lake surface shining with sun reflections, dark teal bokeh above.
+【运动和衔接】轻轻拉远。在画面下半部移动一层细密的横向高光，让明亮部分随时间闪烁。保持上半部简洁。在第 4605 帧切到“南涧 · 无量山冬樱”。
+
+131　02:33:15 — 02:35:00　1.5 秒　南涧彝族自治县　/　大理白族自治州
+【屏幕文字】南涧 · 无量山冬樱　｜　NANJIAN · WINTER CHERRIES
+【底图】V33.png　上格　｜　原图弧顶参数 40.0%　｜　深色标题
+【画面描述】Nanjian. Wuliang Mountain cherry valley, a ridge of glowing pink winter cherry blossom trees over long rows of green tea terrace, layers of lavender hills and a dreamy glowing light cream sky. Wide.
+【运动和衔接】轻轻拉远。保留花冠外形，用轻风带动花面，另绘花瓣飘落，尽量避开标题。保持上半部简洁。在第 4650 帧切到“丽江 · 灯火”。
+
+
+━━━━━━━━━━━━　丽江市　━━━━━━━━━━━━
+
+132　02:35:00 — 02:36:15　1.5 秒　丽江市　/　州市开篇
+【屏幕文字】丽江 · 灯火　｜　LIJIANG · LANTERNS
+【底图】V39.png　下格　｜　原图弧顶参数 40.0%　｜　浅色标题
+【画面描述】Lijiang Naxi culture, close up of beautiful rows of warm glowing red hanging silk lanterns in Lijiang Old Town, paper ribs in detail, golden tassels, following the broad single convex curve of a traditional tiled eave, distant bokeh lights behind and empty deep burgundy dark upper half.
+【运动和衔接】往主体轻推。先以深蓝线稿显形，8 帧内回到彩色。压住暗部，只让原有暖光随着运镜微微亮起。保持建筑线条稳定。保持上半部简洁。在第 4695 帧切到“古城区 · 大研古城”。
+
+133　02:36:15 — 02:38:00　1.5 秒　古城区　/　丽江市
+【屏幕文字】古城区 · 大研古城　｜　GUCHENG · DAYAN OLD TOWN
+【底图】I.png　上格　｜　原图弧顶参数 34.5%　｜　浅色标题
+【画面描述】Blue hour telephoto cityscape of Dayan old town Lijiang. A glowing many tiered red wooden Wangu pavilion with upturned eaves rising from the center of a sweeping broad arch of traditional Chinese tiled rooftops traced by golden lights and red lanterns. Above dark petrol blue evening with misty mountains.
+【运动和衔接】往主体轻推。压住暗部，只让原有暖光随着运镜微微亮起。保持建筑线条稳定。保持上半部简洁。在第 4740 帧切到“华坪 · 芒果”。
+
+134　02:38:00 — 02:39:00　1 秒　华坪县　/　丽江市
+【屏幕文字】华坪 · 芒果　｜　HUAPING · MANGOES
+【底图】V35.png　下格　｜　原图弧顶参数 30.0%　｜　浅色标题
+【画面描述】Huaping, rich mango harvest. Extreme macro over top edge of plump yellow and red mangoes with a few glistening green leaves, rich dark green background. No cut, whole fruit only.
+【运动和衔接】轻轻拉远。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 4770 帧切到“永胜 · 程海”。
+
+135　02:39:00 — 02:40:00　1 秒　永胜县　/　丽江市
+【屏幕文字】永胜 · 程海　｜　YONGSHENG · CHENGHAI LAKE
+【底图】V35.png　中格　｜　原图弧顶参数 34.0%　｜　浅色标题
+【画面描述】Yongsheng, Chenghai lake. A large deep blue lake over a dramatic arc of shoreline lined with straw yellow reeds and one tiny red boat from above, sun sparkles to the far right. No horizon.
+【运动和衔接】轻轻拉远。把细碎波纹限制在水面一侧。高光集中在画幅右缘，近岸的波纹逐渐减弱。保持上半部简洁。在第 4800 帧切到“宁蒗 · 泸沽湖”。
+
+136　02:40:00 — 02:41:15　1.5 秒　宁蒗彝族自治县　/　丽江市
+【屏幕文字】宁蒗 · 泸沽湖　｜　NINGLANG · LUGU LAKE
+【底图】C.png　单幅　｜　原图弧顶参数 37.8%　｜　浅色标题
+【画面描述】16:9 wide cinematic fine art photograph of sunrise at Lugu Lake in Yunnan, China. A surreal telephoto double exposure photographic illusion. One impossibly HUGE perfectly circular golden apricot rising SUN disk occupies the entire LOWER HALF of the frame. The apex of the sun's round arc at center is 45 percent down from the top of frame, and the arc meets the left and right edges at y=76 percent down. Sun diameter is GREATER THAN THE WIDTH of the picture. Above and outside its arc is pure saturated dark crimson RED SKY with minute atmospheric texture. The inside of the sun is a richly detailed luminous ORANGE sky with fine horizontal amber cloud wisps, and hazy layered silhouettes of mountain ranges descending to the quiet mirrored lake. A TINY dark silhouette of a single narrow traditional wooden canoe with one standing paddler, extremely small and positioned bottom right on tranquil water. Vast red space above, no bright areas above center, no second sun, no trees, no birds, no text, no borders. Minimalist bold graphic composition but with true photographic realism, luxurious natural gradients in vermilion, flame and gold.
+【运动和衔接】用本镜单独设定的运镜参数。保留日轮、山脊和小船的相对位置。在低空绘制掠过水面的飞鸟，给下缘的细波加反光。保持上半部简洁。在第 4845 帧切到“玉龙 · 玉龙雪山”。
+
+137　02:41:15 — 02:43:00　1.5 秒　玉龙纳西族自治县　/　丽江市
+【屏幕文字】玉龙 · 玉龙雪山　｜　YULONG · JADE DRAGON SNOW MOUNTAIN
+【底图】O.png　上格　｜　原图弧顶参数 31.6%　｜　浅色标题
+【画面描述】Rounded summit of a dense forest of evergreen trees covered in thick white snow on a Lijiang mountain, a higher sharp snowy ridge in distance, night powder drifting in rich dark blue twilight sky.
+【运动和衔接】往主体轻推。叠加 182 颗大小不同的雪粒，风向偏左，给予近处雪粒更大的下落速度。保持上半部简洁。在第 4890 帧切到“怒江 · 大峡谷”。
+
+
+━━━━━━━━━━━━　怒江傈僳族自治州　━━━━━━━━━━━━
+
+138　02:43:00 — 02:44:15　1.5 秒　怒江傈僳族自治州　/　州市开篇
+【屏幕文字】怒江 · 大峡谷　｜　NUJIANG · GRAND CANYON
+【底图】V36.png　上格　｜　原图弧顶参数 32.0%　｜　深色标题
+【画面描述】Nujiang, huge spectacular deep mountain gorge, jade green river flowing around an enormous curved ridge of dark steep craggy verdant mountains in morning fog, blue misty distant peaks with rim light in gold, empty pale warm sky.
+【运动和衔接】轻轻拉远。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。上方增加一组横向掠过的飞鸟。保持上半部简洁。在第 4935 帧切到“泸水 · 峡谷吊桥”。
+
+139　02:44:15 — 02:45:15　1 秒　泸水市　/　怒江傈僳族自治州
+【屏幕文字】泸水 · 峡谷吊桥　｜　LUSHUI · SUSPENSION BRIDGE
+【底图】V36.png　中格　｜　原图弧顶参数 44.0%　｜　浅色标题
+【画面描述】Lushui. Landscape of a Chinese mountain suspension footbridge over a deep emerald river gorge. Mostly horizontal, very long thin footbridge, one tiny person crossing, softly lit blue green mountains behind it, rays of sun, plain mist at top.
+【运动和衔接】轻轻拉远。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。保持上半部简洁。在第 4965 帧切到“福贡 · 草果”。
+
+140　02:45:15 — 02:46:15　1 秒　福贡县　/　怒江傈僳族自治州
+【屏幕文字】福贡 · 草果　｜　FUGONG · TSAOKO
+【底图】V40.png　下格　｜　原图弧顶参数 41.0%　｜　浅色标题
+【画面描述】Fugong. Extreme close-up on a pile on a table of red and burgundy plump fresh tsao-ko Chinese black cardamom spice pods (草果) with longitudinal ribs and small ends, dramatic soft light, no stems, no leaves, entire upper half rich near-black backdrop.
+【运动和衔接】往主体轻推。扫光从左向右移动，按原图亮度给高光材质加暖色反射，暗背景保持安静。保持上半部简洁。在第 4995 帧切到“兰坪 · 高山花甸”。
+
+141　02:46:15 — 02:47:15　1 秒　兰坪白族普米族自治县　/　怒江傈僳族自治州
+【屏幕文字】兰坪 · 高山花甸　｜　LANPING · ALPINE MEADOWS
+【底图】V37.png　中格　｜　原图弧顶参数 32.0%　｜　深色标题
+【画面描述】Lanping. Laojun Mountain wild alpine meadow of tiny yellow and violet wildflowers, seen from low down in the meadow, with a crown of craggy forested mountain pinnacles in the distance, rich pale blue mountain sky.
+【运动和衔接】往主体轻推。保留花冠外形，用轻风带动花面，另绘花瓣飘落，尽量避开标题。保持上半部简洁。在第 5025 帧切到“贡山 · 丙中洛”。
+
+142　02:47:15 — 02:49:00　1.5 秒　贡山独龙族怒族自治县　/　怒江傈僳族自治州
+【屏幕文字】贡山 · 丙中洛　｜　GONGSHAN · BINGZHONGLUO
+【底图】V37.png　上格　｜　原图弧顶参数 32.0%　｜　深色标题
+【画面描述】Gongshan. Aerial shot of a dramatic perfect horseshoe bend of the jade turquoise Nu River forming a complete semicircle around the dome of a pine-clad mountain peninsula in Bingzhongluo, small traditional farms, misty blue green distant mountains.
+【运动和衔接】轻轻拉远。用两层不同空间频率的噪声让雾带缓慢漂移，雾层从山体中段开始显现，保持轮廓清晰。上方增加一组横向掠过的飞鸟。保持上半部简洁。在第 5070 帧切到“迪庆 · 青稞”。
+
+
+━━━━━━━━━━━━　迪庆藏族自治州　━━━━━━━━━━━━
+
+143　02:49:00 — 02:50:15　1.5 秒　迪庆藏族自治州　/　州市开篇
+【屏幕文字】迪庆 · 青稞　｜　DIQING · HIGHLAND BARLEY
+【底图】L.png　中格　｜　原图弧顶参数 31.5%　｜　浅色标题
+【画面描述】A gently domed hill of ripe golden highland barley with a backlit fringe of long silky grain with fine golden bristles against shadowy forest green. Incredible texture, extreme closeup.
+【运动和衔接】轻轻拉远。给画面下部施加小幅、渐入的风动，人物和牲畜并未单独绑定动作。保持上半部简洁。在第 5115 帧切到“维西 · 滇金丝猴”。
+
+144　02:50:15 — 02:52:00　1.5 秒　维西傈僳族自治县　/　迪庆藏族自治州
+【屏幕文字】维西 · 滇金丝猴　｜　WEIXI · YUNNAN SNUB-NOSED MONKEY
+【底图】V40.png　中格　｜　原图弧顶参数 39.0%　｜　浅色标题
+【画面描述】Weixi. Wildlife of Yunnan. Small adult Yunnan snub-nosed monkey with baby clinging to belly resting on a curved mossy tree bough. Black peaked tufted hair, long silver white cheeks, tiny upturned nose and pink lips. Long lens WIDE SHOT from a great distance, the monkeys ENTIRELY BELOW MIDHEIGHT, small, against out of focus dark jade green forest, side lit. No detail in top half.
+【运动和衔接】往主体轻推。用克制的摄影机运动把视线带向动物。保留自然姿态，避免将身体局部做弹性变形。保持上半部简洁。在第 5160 帧切到“香格里拉 · 纳帕海”。
+
+145　02:52:00 — 02:53:15　1.5 秒　香格里拉市　/　迪庆藏族自治州
+【屏幕文字】香格里拉 · 纳帕海　｜　SHANGRI-LA · NAPA LAKE
+【底图】O.png　中格　｜　原图弧顶参数 52.9%　｜　深色标题
+【画面描述】A chestnut horse and little foal in profile on a softly curved green highland meadow at Napa Lake, Shangri-La, side lit in morning mist. Two figures are separate silhouettes, medium wide, small and LOW so most of frame above them is golden morning sky and foggy trees.
+【运动和衔接】用本镜单独设定的运镜参数。在草场下缘加很轻的风动和浮尘。马匹保留底图姿态。保持上半部简洁。在第 5205 帧切到“德钦 · 梅里雪山”。
+
+146　02:53:15 — 02:55:00　1.5 秒　德钦县　/　迪庆藏族自治州
+【屏幕文字】德钦 · 梅里雪山　｜　DEQIN · MEILI SNOW MOUNTAIN
+【底图】D.png　单幅　｜　原图弧顶参数 44.8%　｜　浅色标题
+【画面描述】Single widescreen 16:9 panoramic landscape fine art photograph. Dawn alpenglow over Meili Snow Mountain, the iconic sharp pyramidal peak of Kawagebo, Yunnan China. Golden orange light on the eroded snow striations and rocky ridges and cold blue and lavender shadows. The tip of the main steep peak is positioned at the EXACT horizontal center and ONLY 46 percent from top. Leave a generous 45 percent completely empty unbroken sky above the mountain. Brilliant sky gradient from deep indigo navy at top edge through dusky violet, mauve, soft apricot rose near horizon. Peaks rise out from the vast, deep, dramatic pillowy lavender and amber ocean of clouds floating at foot of the mountain with rich wisps of morning cloud obscuring parts of the foothills at the bottom of photograph. Emotional, grand, unusual, moving and saturated, glowing golden tip. Extremely crisp realistic high-altitude telephoto landscape photography. No visible sun, NO BIRDS. No lettering, no borders, no people or buildings. True edge to edge 16:9.
+【运动和衔接】用本镜单独设定的运镜参数。拉远雪峰，低处晕开粉紫晨雾。鸟群从左侧进入，在山体前向右飞。保持上半部简洁。在第 5250 帧切到“这里是”。
+
+147　02:55:00 — 02:57:00　2 秒　云南省　/　落版
+【屏幕文字】这里是　｜　THIS IS
+【底图】M.png　下格　｜　原图弧顶参数 21.3%　｜　浅色标题
+【画面描述】An ENORMOUS highly detailed full yellow moon rising behind the dark silhouette of snow capped mountain ridges of Cangshan. Moon is so huge that its warmly glowing textured disk spans almost entire width, symmetrical arc. Tiny silhouette of a Chinese traditional pagoda on a mountain on lower left. Very dark ultramarine blue night above..
+【运动和衔接】轻轻拉远。保留月面纹理，远处加入一小群飞鸟。让山脊托住月面，给“这里是”留足两秒。保持上半部简洁。在第 5310 帧切到“云南”。
+
+148　02:57:00 — 03:00:00　3 秒　云南省　/　片尾
+【屏幕文字】云南　｜　YUNNAN
+【底图】P.png　单幅　｜　原图弧顶参数 39.1%　｜　浅色标题
+【画面描述】Generate a SINGLE spectacular photorealistic full bleed widescreen 16:9 landscape aerial film still of the curved tree-lined shoreline of Lake Erhai at Dali in Yunnan. 4K. This will be animated later. NO letters, NO captions, NO frames. Very high overhead aerial shot gazing down on the lake. Bold, clean, precisely symmetrical graphic composition, warm cinematic late afternoon sun from the right, long shadows. 
+The top half of frame is nothing but beautiful, very dark deep peacock teal blue rippling water with a slender vertical band of sparkling golden sunshine reflected at the extreme RIGHT edge. Absolutely no sky, mountains, horizon, islands or boats. A rounded promontory comes up INTO the frame from BELOW exactly like a huge arch or rainbow or the top of planet Earth: its perfectly arched rim peaks at horizontal center x=50% y=46% of frame height and slopes down smoothly to y=78% at the far left and far right edges. The outer curved rim is lined with a narrow very dense necklace of flaming orange and scarlet autumn dawn redwood trees, casting long shadows diagonally inland. A slender pale cycling path directly inside this red necklace follows this exact arc. A few MINUSCULE cyclists on the path to show scale. Deep emerald lawn and dramatic shadows inside the arc, scattered pines at far bottom corners. The red orange arc against dark turquoise must be the focal point. Top half open dark water. Crisp tiny details, rich saturated deep colors, photoreal Leica aerial photography, glowing rim light, contemplative luxury tourism campaign. Absolutely NO BIRDS, no text, no borders, no logos. Wide 16:9.
+【在 A 的基础上编辑】Precisely the same photograph. Remove all cyclists and bicycles from the path, both the white and the red cyclist near center and left and the ghostly bicycles on the right, including their small cast shadows. Leave the curved cycle path fully deserted, uninterrupted empty concrete. Make NO other changes. Preserve exactly the framing, every tree, crown height, tree shadows, water texture and color, sun reflection and sharpness. No text. 16:9 full bleed.
+【运动和衔接】用本镜单独设定的运镜参数。沿洱海弧岸走一段。按底图小路拟合骑行轨迹，令曲柄驱动膝盖，另算落在草地上的影子。13 只海鸥分开振翅，右侧金光跟着水面闪动。首镜从 0 秒起，尾镜动画时间从负 3 秒起。保持上半部简洁。在第 5400 帧接回“片头的云南”。
+
+
+八　实际提交给图像生成器的完整提示词
+先列原短片 A 至 P，再列本版新增的 V01 至 V41。需要重做某一组时，按文件名选取从首句到该组最后一行的全部英文。P 需同时提供 A 作为待编辑图。其余新图可按文字生成。
+
+Built-in ImageGen | assets in plates/
+
+A.png
+Generate a SINGLE spectacular photorealistic full bleed widescreen 16:9 landscape aerial film still of the curved tree-lined shoreline of Lake Erhai at Dali in Yunnan. 4K. This will be animated later. NO letters, NO captions, NO frames. Very high overhead aerial shot gazing down on the lake. Bold, clean, precisely symmetrical graphic composition, warm cinematic late afternoon sun from the right, long shadows. 
+The top half of frame is nothing but beautiful, very dark deep peacock teal blue rippling water with a slender vertical band of sparkling golden sunshine reflected at the extreme RIGHT edge. Absolutely no sky, mountains, horizon, islands or boats. A rounded promontory comes up INTO the frame from BELOW exactly like a huge arch or rainbow or the top of planet Earth: its perfectly arched rim peaks at horizontal center x=50% y=46% of frame height and slopes down smoothly to y=78% at the far left and far right edges. The outer curved rim is lined with a narrow very dense necklace of flaming orange and scarlet autumn dawn redwood trees, casting long shadows diagonally inland. A slender pale cycling path directly inside this red necklace follows this exact arc. A few MINUSCULE cyclists on the path to show scale. Deep emerald lawn and dramatic shadows inside the arc, scattered pines at far bottom corners. The red orange arc against dark turquoise must be the focal point. Top half open dark water. Crisp tiny details, rich saturated deep colors, photoreal Leica aerial photography, glowing rim light, contemplative luxury tourism campaign. Absolutely NO BIRDS, no text, no borders, no logos. Wide 16:9.
+
+B.png
+Single 16:9 widescreen photorealistic very close wildlife portrait, a beautiful winter plumage black-headed gull (红嘴鸥) at Dianchi Lake, Yunnan preening its back. Perfect softly detailed white head in profile facing lower left with round black glossy eye, dark charcoal small ear patch just behind eye, bright vermilion RED delicate beak with dark tip directed diagonally down left into its glistening white feathers. The eye is at x=27%, y=41%. Gently curved swanlike neck flows down to the right. The round arc of its white wing and pale silvery grey feathers fills the entire bottom half edge to edge. Frame crops torso. Behind is even very dark pine teal green bokeh in shadow, no horizon. Isolate one gull, left aligned; rightmost 40% must be completely open empty dark distant background at the top. Luminous golden edge lighting from left catches each fine down feather on top of its head against shadowy green. Ultra realistic, National Geographic, immaculate fine feather detail and highlight rolloff. No text anywhere, no graphics, no border, no other birds.
+
+C.png
+16:9 wide cinematic fine art photograph of sunrise at Lugu Lake in Yunnan, China. A surreal telephoto double exposure photographic illusion. One impossibly HUGE perfectly circular golden apricot rising SUN disk occupies the entire LOWER HALF of the frame. The apex of the sun's round arc at center is 45 percent down from the top of frame, and the arc meets the left and right edges at y=76 percent down. Sun diameter is GREATER THAN THE WIDTH of the picture. Above and outside its arc is pure saturated dark crimson RED SKY with minute atmospheric texture. The inside of the sun is a richly detailed luminous ORANGE sky with fine horizontal amber cloud wisps, and hazy layered silhouettes of mountain ranges descending to the quiet mirrored lake. A TINY dark silhouette of a single narrow traditional wooden canoe with one standing paddler, extremely small and positioned bottom right on tranquil water. Vast red space above, no bright areas above center, no second sun, no trees, no birds, no text, no borders. Minimalist bold graphic composition but with true photographic realism, luxurious natural gradients in vermilion, flame and gold.
+
+D.png
+Single widescreen 16:9 panoramic landscape fine art photograph. Dawn alpenglow over Meili Snow Mountain, the iconic sharp pyramidal peak of Kawagebo, Yunnan China. Golden orange light on the eroded snow striations and rocky ridges and cold blue and lavender shadows. The tip of the main steep peak is positioned at the EXACT horizontal center and ONLY 46 percent from top. Leave a generous 45 percent completely empty unbroken sky above the mountain. Brilliant sky gradient from deep indigo navy at top edge through dusky violet, mauve, soft apricot rose near horizon. Peaks rise out from the vast, deep, dramatic pillowy lavender and amber ocean of clouds floating at foot of the mountain with rich wisps of morning cloud obscuring parts of the foothills at the bottom of photograph. Emotional, grand, unusual, moving and saturated, glowing golden tip. Extremely crisp realistic high-altitude telephoto landscape photography. No visible sun, NO BIRDS. No lettering, no borders, no people or buildings. True edge to edge 16:9.
+
+E.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light. 
+TOP third: Profile of a single smooth domed lush green tea plantation hill of Pu’er in a sea of mist, tea hedges in beautiful curving horizontal rows following contours of the dome. Tiny tea picker on far right. Pale warm ivory foggy background of receding grey mountains.
+MIDDLE third: Food macro very close-up looking over the arching far lip of a white bowl of Yunnan crossing-the-bridge rice noodles, steaming clear golden chicken soup, smooth round white long rice noodles, sliced pink pork, spring onion and red chili, against dark deep brown background. No chopsticks.
+BOTTOM third: Symmetrical front-on distant landscape of the THREE PAGODAS of Chongsheng Temple in Dali at blue hour, tall creamy tan 16-level tapered square pagoda centered between two shorter identical flanking white pagodas. Three lit pagodas rise on a hill of temple roofs and trees, distant shadowy Cangshan foothills and deep cobalt blue empty twilight sky. Tops of towers well below mid sky.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+F.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light. 
+TOP third: A single perfectly round hill completely covered in a dense ocean of yellow rapeseed flowers at Luoping with distant karst peaks at far edges sinking in mist. Azure light blue empty sky. Very detailed flowers close to camera in foreground.
+MIDDLE third: Extreme close-up looking into a copper pot of Yunnan wild mushroom hotpot. Curved far copper rim, a feast of various little golden chanterelles, porcini and mushrooms in simmering delicious amber broth, gentle steam against dark brown background.
+BOTTOM third: Extreme macro backlit cross-section of a juicy freshly sliced orange. The outer arc of rind is covered in sparkling droplets of water. Glowing translucent orange segments. Rich dark burgundy red empty background.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+G.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light. 
+TOP third: Large rounded hill formed entirely by luxurious pink and dark red and pale peach roses in bloom with jeweled water droplets on the petals, against dark deep green garden bokeh.
+MIDDLE third: A convex heap of glistening ripe, shiny, bright ruby RED Arabica coffee cherries. A few coffee leaves, a single cherry clearly articulated on top. Blurred dark red brown background.
+BOTTOM third: Extreme macro of the arched top edge of a single fresh luminous lime GREEN tea leaf, with its backlit branching veins and tiny dewdrops on the sharply detailed serrated edge, against darker green forest bokeh. Prominent central vertical vein.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+H.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light. 
+TOP third: Overhead close view of a dome of natural beige mineral deposits in the clear blue turquoise hot spring at Tengchong. Water washes over the arched edge, caustic golden sun ripples on pale rock at bottom, pool is deep teal above with faint steam drifting.
+MIDDLE third: The rounded shoulder of a Jianshui Yunnan unglazed terracotta pot on a potter’s wheel, deep copper brown wet clay, beautiful horizontal concentric fine lines, the very tips of a potter’s fingers touching its right edge. Dark warm brown empty background.
+BOTTOM third: Extreme close up of a semicircular carved dark golden walnut wood architectural relief from Jianchuan, beautiful ornate Chinese carved botanical peonies in high relief with curled wood petals, raked amber light emphasizing depth against solid black background.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+I.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light. 
+TOP third: Blue hour telephoto cityscape of Dayan old town Lijiang. A glowing many tiered red wooden Wangu pavilion with upturned eaves rising from the center of a sweeping broad arch of traditional Chinese tiled rooftops traced by golden lights and red lanterns. Above dark petrol blue evening with misty mountains.
+MIDDLE third: Extremely detailed macro of the rounded arc of a black fabric panel of hand crafted Yi minority embroidery from Chuxiong, intricate symmetrical floral ram horn swirl motifs red, turquoise and yellow, golden trim around curved edge. Distinct silk stitches and filaments. Dark wine red background.
+BOTTOM third: Macro looking across arched far rim of porcelain tea cup, rich translucent luminous amber red pu-erh tea inside with swirling golden ripples, a few dark tea leaves and a wisp of steam. Dark green bokeh beyond.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+J.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light. 
+TOP third: Many blazing orange and yellow torches held high above a large crowd of tiny dark backlit silhouettes at a Yunnan fire festival on a domed hillside at night, cinders drift up into empty deep black sky.
+MIDDLE third: High angle on the Jinsha River looking down at curved edge of a domed beach of wet smooth multicolored round pebbles, dark teal river water in upper half, a thin line of white foam breaking on stones.
+BOTTOM third: Beautiful underwater landscape of Fuxian Lake Yunnan. Pale rounded mound of tiny white stones in the foreground under crystal clear water covered in sparkling golden and cyan sunlight caustics, deep cobalt blue open water above with vague rippled surface at very top.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+K.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light. 
+TOP third: Close up of a single broad, emerald green lotus leaf, peaks in rounded arc in middle, radial veins, a large spherical dew pearl and smaller droplets. Dark peacock teal bokeh above.
+MIDDLE third: Extreme sumptuous macro of the rounded back of a delicious golden char grilled whole tilapia fish rubbed with spices and lemongrass in Yunnan Dai style. Crispy scored skin and caramelized grill marks, subtle smoke against dark brown backdrop.
+BOTTOM third: One huge dome of blooming lavender blue jacaranda tree with thousands of purple flowers filling lower frame, against pale pastel blue clear sky, Kunming spring. Seen a little from above; no tree trunks. Sharp sunlit clustered blossoms, fine detail.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+L.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light. 
+TOP third: Macro tightly cropped edge of a magnificent green peacock tail fan, a continuous curved dome of iridescent blue turquoise and gold eyespots and luminous fine strands arcing like a sunrise, against a plain dark jade green defocused backdrop. Show only feathers, no bird body.
+MIDDLE third: A gently domed hill of ripe golden highland barley with a backlit fringe of long silky grain with fine golden bristles against shadowy forest green. Incredible texture, extreme closeup.
+BOTTOM third: Extreme close-up of the curved shoulder of a single dome of indigo blue tie-dyed cotton cloth, showing delicate white resist-dyed Bai floral patterns and leaves, individual fibers sharply lit, against warm ochre tan background.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+M.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light. 
+TOP third: Macro of a large curved glistening scarlet dried wrinkled Qiubei red chili pepper with stem on right, a few sparks and glowing warm highlights, against deep almost black maroon.
+MIDDLE third: Very close macro of a golden round flaky layered Chinese flower pastry broken in half revealing a deep pink sweet rose petal filling inside; delicate golden flakes, beautifully polished egg washed domed arch of the pastry against dark plum background.
+BOTTOM third: An ENORMOUS highly detailed full yellow moon rising behind the dark silhouette of snow capped mountain ridges of Cangshan. Moon is so huge that its warmly glowing textured disk spans almost entire width, symmetrical arc. Tiny silhouette of a Chinese traditional pagoda on a mountain on lower left. Very dark ultramarine blue night above..
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+N.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light. 
+TOP third: A curved hill entirely made of golden mirror flooded Yunnan Hani rice terraces at Yuanyang, curving layers of paddies follow contour of the hill, reflection of a luminous peach golden dawn sky; atmospheric mountains in fog in background.
+MIDDLE third: Bright golden yellow fan shaped ginkgo leaf with finely ribbed backlit translucent veins like a fan, extreme close up on upper edge in a broad round arc, soft sage green bokeh backdrop.
+BOTTOM third: One round undulating Dongchuan red earth hill, striated curved bands of tilled rust-red crimson soil and little bright green farm fields. A tiny tree on one side and distant foggy mountains, pearly light peach sky.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+O.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light. 
+TOP third: Rounded summit of a dense forest of evergreen trees covered in thick white snow on a Lijiang mountain, a higher sharp snowy ridge in distance, night powder drifting in rich dark blue twilight sky.
+MIDDLE third: A chestnut horse and little foal in profile on a softly curved green highland meadow at Napa Lake, Shangri-La, side lit in morning mist. Two figures are separate silhouettes, medium wide, small and LOW so most of frame above them is golden morning sky and foggy trees.
+BOTTOM third: An extreme supermacro of a single large domed transparent drop of water sitting on a horizontal fresh green tea leaf, the drop filled with an upside-down reflection of the forest landscape. One sharp starburst glint on the rim. Dark deep emerald green bokeh beyond.
+These are photo-real cinematic film stills, beautiful and simple. Preserve the centered arch composition of all three. No borders, no text or numbers. Tall portrait triptych.
+
+P.png (reference plate A.png)
+Precisely the same photograph. Remove all cyclists and bicycles from the path, both the white and the red cyclist near center and left and the ghostly bicycles on the right, including their small cast shadows. Leave the curved cycle path fully deserted, uninterrupted empty concrete. Make NO other changes. Preserve exactly the framing, every tree, crown height, tree shadows, water texture and color, sun reflection and sharpness. No text. 16:9 full bleed.
+
+V01.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Kunming's brilliant scarlet red Chinese camellia, tight close shot of a mound of soft petals glistening with dew, a few golden stamens, deep moss green blurred background.
+MIDDLE third: Golden Vajra Throne Pagoda of Guandu, Yunnan, iconic Buddhist carved stone stupa ensemble: one large round white bell-shaped stone stupa on a square sandstone platform with four identical miniature satellite stupas, blue twilight sky, gilt finials. Very wide architectural photograph.
+BOTTOM third: A prefectural treasure of ancient Dian in Jinning, macro profile detail of a row of tiny ox figurines cast in oxidized dark green patinated bronze standing along the circular convex rim of a 2000 year old bronze cowrie container, dark russet black museum background.
+
+V02.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Extreme macro of clean transparent Anning hot spring water bubbling over a huge smooth black round stone, fine steam, sunlight, petrol turquoise background.
+MIDDLE third: Ripe Chinese red bayberries from Fumin, a mound of richly textured knobbly dark red berries, small green leaf, tiny water drops, burgundy background.
+BOTTOM third: One golden crisp roast duck, very tight food macro across the arched glossy coppery skin of the duck, a few slices revealing tender flesh to the right, warm black lacquer background.
+
+V03.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: A low domed horizon of endless rice paddies in Songming. Delicate panicles laden with golden rice kernels in sharp focus on the rounded hilltop. Turquoise sky and wispy high clouds.
+MIDDLE third: Stone Forest limestone karst landscape in Shilin, sharp grey fluted limestone pinnacles like a whole forest of swords atop the arched hill, deep emerald bushes at the base, wide view, clear azure sky with very distant clouds low down.
+BOTTOM third: Wild pink alpine rhododendrons blooming profusely across the rounded mountain ridge of Jiaozi Mountain, backlit by a luminous pale golden sky with distant misty mountain layers.
+
+V04.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: The broad undulating green highland grass pastures of Beidaying in Xundian. A small herd of tiny grazing black and white cows silhouetted on the hill, blue sky.
+MIDDLE third: Closeup Qujing's traditional Yunnan steamed shredded white rice vermicelli noodles in a bamboo steamer with minced pork, finely chopped scallions, yellow pickles and red chili oil, steam on a deep brown background.
+BOTTOM third: Cinematic Yunnan ancient city. A traditional Chinese wooden city gate with double tiled flying eaves lit amber at blue hour among trees on the crest of the curved ridge, navy blue clean sky.
+
+V05.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Zhanyi chili chicken, close over round bowl of wok-fried chicken morsels generously coated in bright scarlet sliced chillies, chili oil and toasted garlic, black backdrop.
+MIDDLE third: Broad rolling grassland of Malong, distant line of riders galloping small brown horses along the grassy horizon, against a golden sunrise sky. Long-lens.
+BOTTOM third: Xuanwei ham, extreme close up over the broad curved edge of a whole dry-aged leg of ham sliced clean through. Marbled crimson ham meat under the arch of white fat and bronze rind, a single curled shaving at the right. Dark chestnut background.
+
+V06.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Fuyuan, fresh Yunnan konjac jelly cut into glossy smoky-grey translucent crinkle-cut ribbons in a shallow ceramic bowl with garlic, chili oil and fresh chives, dark jade background.
+MIDDLE third: Shizong's alpine grassland Junzi Mountain. Fiery red wild azaleas along a high meadow ridge, luminous blue misty mountain layers far behind.
+BOTTOM third: Luliang colored sand forest, dramatic eroded pinnacles of earthy red, ochre and gold sandy rock in curved bands against dark blue sky.
+
+V07.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Huize's black-necked cranes, two elegant black-necked cranes with tiny red crowns, white bodies with black tail feathers, dancing with raised wings on the curved edge of a tawny wetland. Peach-colored misty sky.
+MIDDLE third: Aerial black and white sea of clouds breaking like waves over the ridge of the Wumeng mountains in Zhaotong, charcoal forest silhouette, dreamy pre-dawn pink sky.
+BOTTOM third: Huge Zhaotong red apple extreme macro. The skin has tiny golden dots and dew, stalk and single leaf tilted right, warm red-black background.
+
+V08.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Close on Ludian's green Sichuan pepper, rich clusters of tiny round bright green peppercorns on red stems with glossy leaves, dark emerald background.
+MIDDLE third: Qiaojia Chinese handmade brown sugar, pile of rough round discs of dark caramel cane sugar with sparkly broken edges, sunlit hints of sugar cane off to one side, warm brown-black backdrop.
+BOTTOM third: Yanjin's historic mountain town of Doushaguan. A row of old gray roof tiles of traditional Chinese houses curving around the mountainside, little lanterns alight against a misty dark teal valley.
+
+V09.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Daguans Huanglian River: frothy white waterfalls spilling over a broad rounded mossy cliff in thick wet forest, deep green lush bokeh background.
+MIDDLE third: Yongshan's fresh pale golden loquats with dark five-pointed tips and a few long leathery leaves, extreme macro, dark green bokeh.
+BOTTOM third: Suijiang's ripe half-red half-lime green Chinese plums with smooth powder bloom, one yellow juicy cut plum and stone on the right, dusky red backdrop.
+
+V10.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Zhenxiong tender white square stinky tofu grilled golden with chopped scallions, red flakes of chilli and smoke, on a domed iron griddle, dark backdrop.
+MIDDLE third: Yiliang xiaocaoba forest autumn, intensely orange and bright scarlet maple trees on curve of a mossy hill, distant mountains of misty cream fog.
+BOTTOM third: Weixin Miao festival drum. Rich golden light on a traditional large red wooden drum curved tightly stretched oxhide, round brass studs, one drumstick at right caught just at impact, black studio backdrop.
+
+V11.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Epic drone image of Fuxian Lake in Yuxi, China. The turquoise-blue limpid water of the enormous lake in top two thirds with one solitary tiny white sailboat at right. Wavelets breaking along the arcing narrow pale sand shoreline of a forested peninsula in bottom third.
+MIDDLE third: Yuxi Red Pagoda Hill, a single slim eight-sided vermilion RED nine level traditional classical Chinese brick pagoda on a hilltop covered in pine trees, lit by sun, deep cloudless blue sky, wide view.
+BOTTOM third: Xingyun lake traditional fishing. A single small wooden fishing boat on a still silver lake in the lower half, fisherman casting an elegant large translucent circular fishing net that unfurls in a convex arc across the lower half in golden backlight. Orange misty empty air.
+
+V12.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Tonghai silverwork: extreme close-up of a shining large domed silver lid chased with exquisite peony ornament, a fine chisel working at right. Dramatic reflecting highlights in black background.
+MIDDLE third: Yimen wild mushrooms: tight shot of wild porcini mushrooms brown smooth fat round caps growing in moss with grass, shallow forest bokeh deep green, morning light.
+BOTTOM third: Eshan bamboo forest. Aerial looking over intensely emerald bamboo forest hill, individual leaves and yellow green bamboo tops lit sharply by a shaft of sunlight, distant teal forest hills with rolling mist.
+
+V13.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Xinping Huayao Dai textiles, macro of rich exquisitely embroidered curved women's belt on black cotton, repeated graphic fuchsia orange and vermilion diamond stitch geometries, rows of silver bead tassels catch glints. Dark wine red background.
+MIDDLE third: Yuanjiang mango, two sun-ripened mango halves peeled into golden juicy checkerboard cubes, one red skinned yellow mango between, tightly cropped, forest-green background.
+BOTTOM third: Wenshan Panax notoginseng plants: macro close on a single rounded spherical cluster of tiny densely packed red glossy berries on a stem cradled by lush palmate green leaves emerging from below, jade bokeh.
+
+V14.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Yanshan peppers. Huge mound of many brilliant shiny scarlet narrow red chilli peppers with long green stems pointing right against a midnight red background.
+MIDDLE third: Xichou, lush spectacular undulating green karst hills rising above golden farm fields studded with grey limestone rocks, distant fading layers of cone hills in pale cream sunrise mist.
+BOTTOM third: Laoshan mountain in Malipo. Sea of soft white clouds pouring over a dark jade rainforest ridge, long rays of golden sunlight from right. Luminous sky, forest detail.
+
+V15.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Maguan Miao batik and needlework. Extreme macro bright orange and turquoise ornamental butterfly worked in fine silk stitches on indigo textile stretched over an arched shoulder. Black-blue night background.
+MIDDLE third: Guangnan Bamei waterway visible from INSIDE a natural limestone cavern, cool emerald water and one tiny Chinese bamboo punt gliding towards daylight and the greenery beyond, rounded opening to the world outside occupies lower half only, upper half solid near black.
+BOTTOM third: A pile of beautiful brown dried Chinese star anise spices from Funing, extreme macro of a heap of perfect mahogany eight-pointed stars, honey glow against warm coffee background.
+
+V16.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Gejiu, elegant traditional Chinese pewter ware, extreme close up of shiny silver tinned teapot engraved with delicate plum branches, rounded shoulder with one circular knob at its apex, black background.
+MIDDLE third: Kaiyuan Yunnan Vietnam narrow gauge railway. Antique black steam locomotive with a few carriage cars moving left to right across an arched stone railway viaduct over lush green valley, beautiful white puff of steam, clear pale blue sky. Wide view tiny train.
+BOTTOM third: Mile Dongfengyun art village, group of fantastical enormous red-brick bottle-shaped buildings with curving conical roofs and round openings like Yunnan wine jars gathered into a mound among lush green landscaping, bright late light, dark cobalt sky.
+
+V17.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Shiping tofu. Close-up over a rounded charcoal grill heaped with little puffed golden squares of bronzed tofu with hot white wisps curling off, black background with red coals below.
+MIDDLE third: Luxi Alu cave, a great cluster of crystalline limestone stalagmites in a subterranean cavern illuminated by cyan and gold spot lighting, pitch black above.
+BOTTOM third: Pingbian Daweishan, close across the crown of a giant tropical tree fern, a graceful radial arch of vivid green fronds unfurling, misty deep green rainforest bokeh.
+
+V18.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Honghe County: the great terraced rice paddies of Samaba at sunset. Broad curved flights of hundreds of small water filled terraces picking up cool blue sky reflections on a golden hill with a tiny cluster of palm trees at the edge. Dark indigo mountain background.
+MIDDLE third: Jinping Butterfly Valley. A cloud of numerous delicate pale ivory white butterflies gathering on the broad arched ridge of a mossy stream bank, shafts of light filtering through deep green rainforest bokeh behind them.
+BOTTOM third: Lvchun Hani long street banquet. Seen low and straight down one very long table curving over a hilltop laden with small ceramic bowls of many colorful dishes, all receding towards a small distant group of villagers wearing dark indigo, under a blank warm sunset sky.
+
+V19.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Hekou tropical bananas, extreme close across the arch of a huge bunch of curved bright yellow bananas ripening, green leaves along edges, rich dark moss background.
+MIDDLE third: Red river of Honghe Prefecture, dramatic aerial high overhead of sweeping graceful horseshoe bend of a striking red brown sediment river around a lush arched mountainous green peninsula, burnt orange river surface occupies entire upper half.
+BOTTOM third: Jinghong, Xishuangbanna. On a hill in a rich blue tropical dusk, the distant ornate illuminated golden spired temple at the center of Gaozhuang night market, surrounded by hundreds of colorful lit market stalls and palm trees. Broad symmetry.
+
+V20.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Ancient tea of Menghai. A brown compressed Chinese Pu'er tea cake turned on edge, front view, texture of tightly pressed long dark and amber dried leaves following the circular edge, blank rich burgundy background. No label.
+MIDDLE third: Emergent dipterocarp trees in Mengla tropical rainforest. A vast rainforest canopy of towering green tree crowns rising out of atmospheric mist, early morning golden shafts of light from right, deep jade mist above. Aerial nature film.
+BOTTOM third: Nakeli, Ning'er. Wide historic landscape of 3 tiny mules with tea bales and a caravan leader crossing over the rounded crest of an ancient cobbled mountain path under trees, misty warm light behind.
+
+V21.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Mojiang purple sticky rice. Cinematic macro of a mound of many tiny dark amethyst elongated heirloom rice grains in an open woven bamboo basket, rich wine-black background.
+MIDDLE third: Jingdong's Wuliang Mountain, a black crested gibbon, shining black fur, tuft on skull, perched naturally on the curved trunk of an old tree, looking to the right. Rainforest mist blurred green behind. Full body small in frame, no tail, keep the top half empty.
+BOTTOM third: Jinggu moonlight white tea. One mound of long curled dried leaves with silvery fuzzy white tea buds and ebony undersides, on a dark emerald tea table, black background. Ultra close, delicate rim light.
+
+V22.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Zhenyuan, dense ancient forest of Qianjiazhai. A monumental old spreading wild tea tree photographed in profile as its bright canopy makes a dome over the hill, distant warm honey mist mountain sunset and luminous sky.
+MIDDLE third: Jiangcheng. Border village of the Dai people. Rustic timber stilt houses with sweeping tiled gables climbing a jungle hill, banana trees, amber light from windows. Misty teal forest behind.
+BOTTOM third: Menglian, pour-over coffee. An extremely close macroscopic landscape of amber brown coffee bloom in a circular ceramic filter, fine bubbles and a single stream of hot water pours in at the extreme right, steam, black background.
+
+V23.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Ximeng's Mengsuo Longtan. Aerial view of a circular forested peninsula with flaming red flame trees reaching into the dark emerald water, a few rings reflecting clouds in the lake overhead. No horizon.
+MIDDLE third: Linxiang, Lincang. Wanyao village pottery, close over smooth wide rounded belly of dark grey unglazed black pottery engraved with a simple horizontal band of rustic geometrical patterns, clay dust glowing in warm light on dark sienna background.
+BOTTOM third: Fengqing, Dianhong Chinese black tea, liquid amber glowing inside a thin white porcelain teacup close to the curved rim, a single ribbon of red tea entering from far right, black background.
+
+V24.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Yun County's papaya chicken, Chinese food, individual golden chicken pieces, slices of sour green papaya, scallion and ginger afloat in golden steaming broth, dark background.
+MIDDLE third: Yongde, forest of green broad leaved trees on the shoulder of Daxue Mountain, wisps of mist in its ravines. Layers of blue mountains receding to a glowing coral sunset, golden side light.
+BOTTOM third: Zhenkang's A Shu Se folk performance, a macro view of a traditional small round moon lute, curved top of its golden wooden sound board with strings running diagonally and a musician's right hand plucking it at the edge, black stage, side spotlight.
+
+V25.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Shuangjiang ancient tea hill. Wide view of a Chinese village, roofs on green terraced tea slopes with a few tall trees above, in pale morning mist, light rays.
+MIDDLE third: Gengma. A tight landscape of fresh sugarcane stalks piled into a great arch with cut pale gold round juicy ends pointing toward the camera, rich purple red stalks with bamboo segments. Blurred green background.
+BOTTOM third: Cangyuan, Wa people’s Wengding village, a hill covered in beautiful round topped straw thatched huts with steep roofs, in dense rainforest, rising smoke, hazy warm mountain light.
+
+V26.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Mangshi. Iconic Menghuan golden pagoda, distant wide view of the enormous gold stupa with a pointed spire and many tiny pinnacles rising from forested hill, deep rich blue dusk light. Lots of open sky above.
+MIDDLE third: Ruili emerald jade. Macro over one translucent deep emerald green jade cabochon, polished domed surface with natural wisps inside, dramatic reflected light. Almost black velvet background.
+BOTTOM third: Lianghe's hulusi, macro craftsmanship shot: curved shoulder of glossy honey yellow gourd wind instrument with three straight dark bamboo drone pipes coming out and running diagonally off right edge, red tassel and silk knot, dark red background.
+
+V27.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Yingjiang bird life. A great hornbill, immense yellow beak and yellow casque, black body, striking black and cream band on neck, sitting in profile on an arched tree branch in the rainforest, smooth green bokeh. Head stays below mid-height.
+MIDDLE third: Longchuan Jingpo Munao Zongge, people in vivid traditional Jingpo black and red silver decorated clothes following a line in a wide curve dancing around a row of tall beautifully painted colorful geometric ceremonial flat wooden poles on the hill, distant, blue sky.
+BOTTOM third: Baoshan Gaoligong mountains. Dramatic high green forest ridgeline above a flowing sea of white clouds at peach pink sunrise, sun rays, distant birds.
+
+V28.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Shidian rice fields before harvest. Aerial sweeping arc of gold rice paddies, arched field paths and tiny farmers in conical hats. Soft pale yellow sky with mountain silhouettes, glowing light.
+MIDDLE third: Longling Huanglong Jade. One large honey golden translucent polished yellow chalcedony boulder with natural dark red branching landscape inclusions. Tight close up, light glows from INSIDE the stone, deep wine-black background.
+BOTTOM third: Changning, the green mountain tea fields of an ancient Yunnan tea garden, bright green curved terraced rows following the rolling hill with two tea pickers in straw hats carrying bamboo baskets, slate blue sky.
+
+V29.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Shuangbai Yi Tiger festival, traditional handmade folk tiger mask painted in dark ochre, red and black with curling graphic stripes, ceremonial cloth and hair whiskers. Single mask close up face arched up from below, richly lit against smoky black backdrop.
+MIDDLE third: Mouding fermented tofu. Macro of Chinese traditional diced cubes of creamy orange fermented tofu generously coated in coarse red chili and spices, in a bite-size black ceramic bowl. Almost black wine red backdrop.
+BOTTOM third: Yao'an. Field of delicate pink lotus flowers and glowing green pads in sunshine, one pink lotus blossom sharp at the center of the arch of leaves, soft dark jade bokeh.
+
+V30.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Dayao. Ancient Chinese town of Shiyang. A sea of old traditional grey tiled roofs rising in a curve, earthy ochre houses, old courtyard gates and a small red wooden eaved shrine, amber evening lights in the blue hour, distant cobalt hills.
+MIDDLE third: Yongren. Juicy pomegranate broken open, macro closeup of a curved mound of jewel-like ruby red translucent seeds catching the light, ruby black backdrop.
+BOTTOM third: Yuanmou Earth Forest: spectacular golden earthen spires and narrow pillars with mushroom caps, sandstone cliffs clustered on a hill, clear azure sky, golden light.
+
+V31.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Wuding. Extremely close across a traditional platter of poached free range chicken with glossy yellow skin chopped into even slices and garnished with green spring onions on a white porcelain platter. Steam against dark black background.
+MIDDLE third: Lufeng dinosaur museum. Complete skeleton profile of one fossil Lufengosaurus with long raised neck and long sweeping curved tail, anatomically convincing, mounted on a gently curved black platform, spotlight on amber bones and dark teal backdrop. Wide. Entire animal small enough to see whole skeleton with head below middle.
+BOTTOM third: Yangbi. Macro closeup of pile of walnuts, shells of richly grained brown walnut with one cracked walnut open revealing a golden kernel. Warm dramatically lit chestnut brown backdrop.
+
+V32.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Xiangyun, historic Yunnan Yi village, the old Tea Horse Road. Symmetrical stone cobbled road curving over a low hill in the middle, rustic traditional old white washed courtyard buildings with tiled roofs either side and a horse being led down the middle, amber mist.
+MIDDLE third: Binchuan: luminous clusters of exquisitely translucent fresh purple grapes covered in dew drops with one vine leaf. Extreme macro, dark plum bokeh background.
+BOTTOM third: Midu. Hand made sweet pickled rolled Chinese cabbages cut into tiny thin yellow green ribbons, chopped chilies and sesame seeds. Heaped in a rich reddish brown ceramic pickle jar, brown-black background.
+
+V33.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Nanjian. Wuliang Mountain cherry valley, a ridge of glowing pink winter cherry blossom trees over long rows of green tea terrace, layers of lavender hills and a dreamy glowing light cream sky. Wide.
+MIDDLE third: Weishan, Chinese architecture of ancient Weishan town Gongchen Tower, a large broad RED rectangular gate tower with one single story tiled roof and upturned corners over a central arched stone gate seen in profile from front surrounded by gray tile roofs, blue hour, vermilion lanterns. Long shot. No writing.
+BOTTOM third: Yongping braised yellow chicken, a wide curve of a black wok filled with bronzed caramelised chicken pieces with dried dark red chilies, garlic cloves and a few Sichuan peppercorns, rising steam and droplets of oil catching golden light, burgundy-black background.
+
+V34.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Yunlong. The ancient old salt village of Nuodeng, tightly nestled warm ochre rammed earth houses with grey tiled roofs covering a steep forested hill with a few large trees. Distant hills with blue violet sunrise mist behind.
+MIDDLE third: Eryuan. White delicate aquatic Ottelia acuminata flowers with tiny golden yellow centers in bloom, water-level macro across a cluster on the curved emerald lake surface shining with sun reflections, dark teal bokeh above.
+BOTTOM third: Heqing. An artisan's iron hammer resting on the curved top of a domed silver bowl covered with countless bright tiny hammer marks, macro, warm fire reflecting on silver, midnight black studio.
+
+V35.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Lijiang, historic Naxi performance, macro close up of a Chinese plucked string instrument, the curved edge of a beautiful old dark lacquered pipa with ivory raised frets and traditional silk strings, musician plucking the strings from the right, dark burgundy background.
+MIDDLE third: Yongsheng, Chenghai lake. A large deep blue lake over a dramatic arc of shoreline lined with straw yellow reeds and one tiny red boat from above, sun sparkles to the far right. No horizon.
+BOTTOM third: Huaping, rich mango harvest. Extreme macro over top edge of plump yellow and red mangoes with a few glistening green leaves, rich dark green background. No cut, whole fruit only.
+
+V36.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Nujiang, huge spectacular deep mountain gorge, jade green river flowing around an enormous curved ridge of dark steep craggy verdant mountains in morning fog, blue misty distant peaks with rim light in gold, empty pale warm sky.
+MIDDLE third: Lushui. Landscape of a Chinese mountain suspension footbridge over a deep emerald river gorge. Mostly horizontal, very long thin footbridge, one tiny person crossing, softly lit blue green mountains behind it, rays of sun, plain mist at top.
+BOTTOM third: Fugong. Close-up of vivid scarlet red fresh Chinese black cardamom pods with longitudinal ridges (Amomum tsaoko), large clusters on green stems against very dark green blurred forest.
+
+V37.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Gongshan. Aerial shot of a dramatic perfect horseshoe bend of the jade turquoise Nu River forming a complete semicircle around the dome of a pine-clad mountain peninsula in Bingzhongluo, small traditional farms, misty blue green distant mountains.
+MIDDLE third: Lanping. Laojun Mountain wild alpine meadow of tiny yellow and violet wildflowers, seen from low down in the meadow, with a crown of craggy forested mountain pinnacles in the distance, rich pale blue mountain sky.
+BOTTOM third: Weixi, very natural tender mother Yunnan black snub-nosed monkey with a baby clinging to her, black high crested fur and silvery cheeks, upturned nose, pink lips, sitting on arched mossy tree bough. Misty dark jade forest bokeh. Keep subjects in lower half.
+
+V38.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Guandu Baba: an extreme close across edge of traditional Kunming domed round golden wheat flatbread dusted with flour and scattered toasted sesame, fluffy and split along one edge revealing a thin layer of dark toasted ground sesame and walnut filling, wisps of steam, deep coffee colored black backdrop.
+MIDDLE third: Zhenkang folk instrument. Cinematic extreme close-up of a traditional Chinese THREE-string small sanxian banjo (三弦), taut dark snakeskin soundboard rounded rectangle with a curved polished rosewood lip, EXACTLY THREE parallel fine brass strings in sharp focus running diagonally across a short pale wood bridge, cropped picking hand at far right. Upper half deep velvet black.
+BOTTOM third: Huize, two elegant adult black-necked cranes in profile, grey-white bodies, black necks and black wing feathers, small red cap. Birds are SMALL. One has its wings open. Wide shot with long lens on a rounded island of tawny reeds, distant mist in golden apricot soft light. Both cranes entirely in LOWER HALF of frame, empty sky above.
+
+V39.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Xishuangbanna, wild Asian elephant family, two mothers and a little calf between them, walking in single file, silhouetted against luminous lime yellow mist on a distant rounded jungle hill covered in grass at sunrise. All small and perfectly profiled, ample open fog above. Cinematic wildlife, wideshot.
+MIDDLE third: Jingdong Wuliang Mountains. Wild adult male black crested gibbon of China (Nomascus concolor), entirely jet black fur with a small sharp peaked crown, sitting on an arched lichen covered branch gazing towards right, two very long black arms rest down on branch. Ape with NO tail, no muzzle, black face. Dark green bokeh forest behind, warm backlight. Wide, subject small and low.
+BOTTOM third: Lijiang Naxi culture, close up of beautiful rows of warm glowing red hanging silk lanterns in Lijiang Old Town, paper ribs in detail, golden tassels, following the broad single convex curve of a traditional tiled eave, distant bokeh lights behind and empty deep burgundy dark upper half.
+
+V40.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Wenshan prefecture's Puzhehei landscape. Majestic wide aerial above an arch of luminous rice fields, with dozens of distinctive round karst cone hills and their reflections in the silver waterways of a calm lake, at sunrise with exquisite warm peach and pale lavender mist, tiny wooden canoe. Lower half only, wide sky filling top half.
+MIDDLE third: Weixi. Wildlife of Yunnan. Small adult Yunnan snub-nosed monkey with baby clinging to belly resting on a curved mossy tree bough. Black peaked tufted hair, long silver white cheeks, tiny upturned nose and pink lips. Long lens WIDE SHOT from a great distance, the monkeys ENTIRELY BELOW MIDHEIGHT, small, against out of focus dark jade green forest, side lit. No detail in top half.
+BOTTOM third: Fugong. Extreme close-up on a pile on a table of red and burgundy plump fresh tsao-ko Chinese black cardamom spice pods (草果) with longitudinal ribs and small ends, dramatic soft light, no stems, no leaves, entire upper half rich near-black backdrop.
+
+V41.png
+One vertical photographic TRIPTYCH, aspect ratio 16:27. Three wide 16:9 full bleed cinematic photographs STACKED vertically. Exact 3 equal horizontal bands, clean hard cuts exactly at 1/3 and 2/3. NO white lines, NO frames, NO captions, NO writing, zero typography. Three SEPARATE photographs, linked by precise graphic MATCH CUT photography for a high-budget Yunnan tourism campaign. In EACH of the 3 landscape frames individually: subject enters from BELOW forming the smooth broad CONVEX arc of a hill, peaks at x=50%, y=47% of that individual frame, ends at y=70% on sides. Like a planet horizon. Subject completely fills the bottom half, cropped left/right and bottom. Upper 45% clear, simple atmospheric negative space, no sun, no distracting details. Saturated luminous color, finely resolved rich tactile details, impeccable realism and dramatic raking rim light.
+TOP third: Ning'er, the Tea Horse Road. Three tiny pack horses loaded with tea bales, led by one distant Chinese caravan leader wearing bamboo hat, seen in profile on the very rounded crest of a forest ridge. Rich golden sunset fog backlight, a few distant mountain layers, blank light peach sky. The TOP HALF is cloudless completely empty sky. No foreground branches anywhere. Landscape view from far away.
+MIDDLE third: Heqing, exquisite Bai traditional silver jewelry craft. A silver filigree bracelet in extreme close-up stands up like an arched bridge, hundreds of fine sparkling silver threads and beads woven and soldered into a winding lotus flower design. The top half is empty black background. Single bracelet fills entire bottom third, no people or tools.
+BOTTOM third: Gejiu's tin craft. Beautiful pure pewter miniature Chinese tea pot with slender curved spout and loop handle, hand carved body with subtle plum branches, tiny finial on gently arched lid. Softly glinting, dramatically side lit. Straight on product shot. Entire teapot visible at the bottom middle against a plain dark teal background, very substantial empty upper half above the object.
