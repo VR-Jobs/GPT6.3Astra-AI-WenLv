@@ -1,0 +1,36 @@
+{
+  "place": ["示例港", "Example Port"],
+  "level": "city",
+  "seconds": 10,
+  "scope": "selection",
+  "basis": "虚构小样。实际项目填区划口径、统计日期、清单出处及核对日期",
+  "units": [
+    {"id":"port-east","name":["东港区","East Harbour"],"source":"虚构示例，换成区划来源"}
+  ],
+  "hero": {
+    "asset":"loop.mp4",
+    "opening_exit":["沿码头边缘切到船舷","Match cut from the quay to the gunwale"],
+    "visual":["清晨垂直俯拍，赤色码头向深青海面拱起，一艘白船从弧线左侧进入","Dawn overhead view of a russet quay curving into deep teal water, a single white boat entering from the left"],
+    "action":["锁定机位，小船匀速沿外沿向右航行，尾迹缓慢展开","Hold the camera still as the boat moves right along the outer edge and its wake spreads"],
+    "source":"演示素材，换成实际来源"
+  },
+  "body":[{
+    "unit":"port-east",
+    "title":["东港 · 船坞","EAST HARBOUR · DRY DOCK"],
+    "asset":"dock.png",
+    "chapter":true,
+    "crest":0.46,
+    "dark":false,
+    "fx":"glint",
+    "visual":["85 毫米侧逆光近摄，覆着细盐晶的弯曲船舷，低处露出两排铆钉，背景是深蓝阴影","85 mm backlit close-up of a curved gunwale dusted with salt, two low rows of rivets against navy shade"],
+    "action":["沿船舷轻推，缝隙高光从左向右掠过，铆钉不移动","Ease in along the gunwale, catching a glint from left to right while the rivets stay fixed"],
+    "source":"换成当地意象证据和画面来源或生成记录编号"
+  }],
+  "reveal":{
+    "asset":"evening.png",
+    "fx":"light",
+    "visual":["暮色长焦，向上弯曲的堤岸边缘亮起暖灯，上半画面暗蓝而安静","Telephoto dusk view of amber lamps tracing a bowed sea wall under a quiet blue sky"],
+    "action":["微微拉远，暖光从堤岸边缘透出","Pull back gently as warm light spills over the wall"],
+    "source":"换成真实来源与许可记录"
+  }
+}

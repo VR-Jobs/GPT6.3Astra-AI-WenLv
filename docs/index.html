@@ -9,18 +9,18 @@
 <meta property="og:image" content="https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/media/D.webp">
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="font" type="font/woff" href="brush.woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script defer src="film.js"></script>
 <script defer src="languages.js"></script>
-<script defer src="locale.js"></script>
-<script defer src="app.js?v=4"></script>
+<script defer src="locale.js?v=5"></script>
+<script defer src="app.js?v=5"></script>
 </head>
 <body>
 <header id="home">
   <div id="scenes"><img src="media/D.webp" fetchpriority="high" alt="晨光照亮梅里雪山" class="active"></div>
   <div class="wrap top">
     <a class="brand" href="#home"><img src="mark.svg" alt="">Astra <span>文旅</span></a>
-    <nav><a href="#home" aria-current="page">影片</a><a href="#shots">分镜与提示词</a><a href="#making">制作流程</a><a href="#downloads">资源下载</a></nav>
+    <nav><a href="#home" aria-current="page">影片</a><a href="#shots">分镜与提示词</a><a href="#making">制作流程</a><a href="#skill">文旅技能</a><a href="#downloads">资源下载</a></nav>
     <div class="utilities"><div class="langs"></div><a class="github" href="https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv" target="_blank" rel="noopener" aria-label="在 GitHub 查看项目"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.76-1.34-1.76-1.1-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.94 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17a4.63 4.63 0 0 1 1.24 3.22c0 4.62-2.81 5.63-5.48 5.93.43.37.82 1.1.82 2.22v3.31c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z"/></svg><span>GitHub</span><i data-icon="external"></i></a></div>
   </div>
   <div class="wrap intro">
@@ -59,10 +59,57 @@
       <div><div class="switch"><button data-guide="180" aria-pressed="true">三分钟版 · 6 步</button><button data-guide="20" aria-pressed="false">20 秒版 · 11 步</button></div><div id="steps"></div></div>
     </div>
   </section>
+  <section id="skill" aria-labelledby="skillTitle">
+    <div class="sectionhead"><h2 id="skillTitle">用这套手法拍你的家乡</h2><div class="langs"></div></div>
+    <div class="skill-layout">
+      <div class="skill-cover">
+        <h3>manifest-wenlvbaokuan</h3>
+        <p>给 Codex 一个地名，让它从当地风物中找出一条弧线，编排分镜，制作双语文旅短片。</p>
+        <a class="primary" href="manifest-wenlvbaokuan.zip" download><i data-icon="download"></i>下载技能包<small>ZIP · 24 KB</small></a>
+        <div class="links"><a href="https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/tree/main/skills/manifest-wenlvbaokuan">查看源码</a><a id="skillDocs" href="https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv#skill">安装与使用指南</a></div>
+      </div>
+      <div class="skill-lab">
+        <h3>1. 安装技能</h3>
+        <p>打开桌面端，核对预填的指令后发送。也可以复制指令，粘贴到 Codex 对话里。</p>
+        <div class="skill-actions">
+          <a class="glass" id="installCodex"><i data-icon="external"></i>在 Codex 中安装</a>
+          <button data-clip="installPrompt"><i data-icon="copy"></i>复制安装指令</button>
+        </div>
+        <details><summary>查看指令与手动安装方法</summary>
+          <code id="installPrompt"></code>
+          <p>也可以解压 ZIP，把整个 manifest-wenlvbaokuan 文件夹放入 ~/.agents/skills/。已有同名技能时先核对版本，避免重复安装。</p>
+          <p>使用内置安装器和 Git 的 macOS 或 Linux 用户，也可在终端运行以下命令。</p>
+          <code id="terminalInstall">python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" --repo VR-Jobs/GPT6.3Astra-AI-WenLv --path skills/manifest-wenlvbaokuan --method git</code>
+          <button data-clip="terminalInstall"><i data-icon="copy"></i>复制终端命令</button>
+        </details>
+        <h3>2. 写下目的地</h3>
+        <div class="skill-inputs">
+          <div class="switch" role="group" aria-label="目的地类型">
+            <button data-level="0" aria-pressed="true">城市</button><button data-level="1" aria-pressed="false">省份</button><button data-level="2" aria-pressed="false">国家</button>
+          </div>
+          <input id="destination" maxlength="60" aria-label="目的地" autocomplete="off">
+          <select id="skillMode" aria-label="制作内容">
+            <option value="full">3 分钟成片</option><option value="short">20 秒精选</option><option value="plan">仅分镜与提示词</option>
+          </select>
+        </div>
+        <code id="invoke"></code>
+        <div class="skill-actions">
+          <button data-clip="invoke" class="primary"><i data-icon="copy"></i>复制调用指令</button>
+          <span role="status" id="copyNotice"></span>
+        </div>
+        <p>安装后，在新对话里发送这条指令。首次试用可选“仅分镜与提示词”，无需准备视频素材。</p>
+      </div>
+    </div>
+    <details class="requirements"><summary>能生成什么？需要哪些工具？</summary>
+      <p>默认制作 1080p、30 帧/秒的三分钟横屏片，含中英文分镜、逐镜提示词、字幕、地区覆盖表与可重建工程。城市按区县、省份按州市和县区、国家按一级行政区选题。20 秒版为精选。</p>
+      <p>排片脚本需要 Python 3.10 或更高版本。渲染还需合规素材、FFmpeg、FFprobe、C++17、pkg-config、Cairo、FreeType 和中英文字体。内置配乐用到 NumPy。技能包不含影片素材或付费生成服务。</p>
+    </details>
+  </section>
   <section id="downloads">
     <div class="sectionhead"><h2>资源下载</h2><div class="langs"></div></div>
     <p>两套工程各自包含无字底图、配乐、时间线和渲染源码。使用 macOS 命令行重建，MP4 成片可单独下载。</p>
     <div id="packages"></div>
+    <div class="skill-download"><a href="manifest-wenlvbaokuan.zip" download><i data-icon="download"></i>下载 Codex 技能包 · 24 KB</a><a href="#skill">学习安装与调用</a></div>
     <a class="more" href="https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/releases/tag/yunnan-v1.0.0">全部 15 份文件与校验值 <i data-icon="external"></i></a>
   </section>
 </main>

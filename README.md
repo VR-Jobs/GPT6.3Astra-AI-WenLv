@@ -1,5 +1,9 @@
 # GPT6.3Astra-AI文旅
 
+**简体中文 · [English README](README.en.md)**
+
+[下载 Codex 技能 ZIP](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/manifest-wenlvbaokuan.zip) · [三种安装方法与调用示例](#skill) · [在展厅试写指令](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#skill)
+
 ## 这里是云南 · YUNNAN
 
 **[中文展厅](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/) · [English](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/?lang=en)**　·　[187 镜与提示词](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#shots)　·　[制作流程](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#making)　·　[下载完整工程](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#downloads)
@@ -17,6 +21,63 @@
 | [元阳 · 哈尼梯田](yunnan/180s/chapters/05.md) | [大理 · 白族扎染](yunnan/180s/chapters/13.md) | [德钦 · 梅里雪山](yunnan/180s/chapters/16.md) |
 |:---:|:---:|:---:|
 | ![元阳梯田](yunnan/180s/stills/061.jpg) | ![大理扎染](yunnan/180s/stills/120.jpg) | ![梅里雪山](yunnan/180s/stills/146.jpg) |
+
+<a id="skill"></a>
+## 用 Codex 制作你的家乡宣传片
+
+**[下载技能 ZIP · 24 KB](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/manifest-wenlvbaokuan.zip) · [在展厅安装并试写指令](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#skill) · [查看 7 个源文件](skills/manifest-wenlvbaokuan)**
+
+`manifest-wenlvbaokuan` 把云南片的弧线匹配、远近景交替和首尾循环用到新的目的地。比如拍杭州时，可以让西湖的桥拱接上茶园的轮廓，再切到采茶人的指尖。技能包只含制作说明与程序。要重新剪辑云南原片，请下载下方的影片工程。
+
+### 安装，三种方式选一种
+
+1. **用 Codex 安装**。在[展厅技能区](https://vr-jobs.github.io/GPT6.3Astra-AI-WenLv/#skill)点「在 Codex 中安装」，检查桌面端预填的内容后发送。若浏览器没有打开应用，把下面这一行贴到 Codex 对话里。
+
+   ~~~text
+   $skill-installer 请用 Git 稀疏检出安装 https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/tree/main/skills/manifest-wenlvbaokuan ，如果已有同名技能就停止。
+   ~~~
+
+2. **用 ZIP 安装**。解压后将整个 `manifest-wenlvbaokuan` 文件夹放到 `~/.agents/skills/`。在 Windows 上可用 `%USERPROFILE%\.agents\skills\`。请确认 `SKILL.md` 在技能目录的第一层，旁边有 `agents`、`references`、`scripts`。不要只复制一个 Markdown 文件。
+3. **用终端安装**。如果本机有 Git、Python 3 和 Codex 的内置安装脚本，可在 macOS 或 Linux 执行一条命令，只检出技能需要的目录。
+
+   ~~~bash
+   python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" --repo VR-Jobs/GPT6.3Astra-AI-WenLv --path skills/manifest-wenlvbaokuan --method git
+   ~~~
+
+已有同名技能时先核对版本，别把两份装到不同目录。安装后新建对话，输入 `$manifest-wenlvbaokuan`。若找不到，检查解压时是否多套了一层目录，再重启 Codex。也可查看 [Codex 技能文档](https://developers.openai.com/codex/skills/)。
+
+### 第一次调用
+
+只想看效果时，先复制这一行。它会生成文字方案，无需渲染环境。
+
+~~~text
+$manifest-wenlvbaokuan 杭州，先做 10 秒精选版，只要中英文分镜和逐镜提示词，不生成图片或视频。
+~~~
+
+| 目标 | 发给 Codex 的指令 |
+|---|---|
+| 城市，按区县选题 | `$manifest-wenlvbaokuan 杭州` |
+| 省份，逐地核对 | `$manifest-wenlvbaokuan 四川省，覆盖每个市州与区县，时间不够就分卷。` |
+| 国家，按一级行政区分章 | `$manifest-wenlvbaokuan 意大利，每章加入代表城市和一种当地生活场景。` |
+| 精确时长 | `$manifest-wenlvbaokuan 重庆，严格 20 秒、39 镜、600 帧。` |
+
+默认制作 180 秒、1920 × 1080、30 fps 的横屏片。参考短版为 607 帧，约 20.23 秒。Codex 负责查证地点、准备分镜和合规素材、运行脚本。实际成片取决于素材、授权、可用媒体工具与本机环境。安装技能不会自动开通外部服务。
+
+### 不用视频素材，跑一次排片
+
+从仓库根目录用 Python 3.10+ 运行下列命令。[示例港](examples/brief.json)为虚构练习，使用独立的练习目录，重复运行会重写其中的同名文件。
+
+~~~bash
+mkdir -p practice
+cp examples/brief.json practice/
+(cd practice && python3 -B ../skills/manifest-wenlvbaokuan/scripts/film.py plan)
+~~~
+
+预期得到 4 镜、300 帧。先读 `practice/timeline.json`，再对照 `coverage.csv`、`prompts-zh.md`、`prompts-en.md` 和两份 SRT。练习只验证镜头与输入清单的对应关系，地区清单和选题仍需单独查证。
+
+准备好授权素材后，按[导演手册](skills/manifest-wenlvbaokuan/references/director.md)和[工程规范](skills/manifest-wenlvbaokuan/references/pipeline.md)填写真实来源，在工程目录放入 `assets/`，把命令末尾的 `plan` 改为 `render`。渲染需要支持 libx264 的 FFmpeg、FFprobe、C++17、pkg-config、Cairo、FreeType 和中英文字体。使用内置配乐还需要 NumPy。非 macOS 环境可设置 `ZH_FONT`、`EN_FONT` 和 `FONT_INDEX`。输出含 `film.mp4`、`board.jpg`、`probe.json` 和独立的 `project.zip`。
+
+技能 ZIP 的 SHA-256 为 `9230550902e2f92f7ee774e1bb7004a3fcdf4ca822b90bdd8323dc02803d589e`。
 
 ## 观看与下载
 

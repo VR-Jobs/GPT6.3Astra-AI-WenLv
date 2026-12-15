@@ -237,3 +237,50 @@ updateRegions();
 updateLandscape();
 packages();
 switchVersion('180');
+
+// Retain edits separately for each location type when the UI language changes.
+let level=0, feedbackTimer;
+const places=['','',''];
+const field=$('#destination'), mode=$('#skillMode');
+function updateSkill(){
+  const prompt=tr("$skill-installer 请用 Git 稀疏检出安装 https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/tree/main/skills/manifest-wenlvbaokuan ，如果已有同名技能就停止。","$skill-installer Install https://github.com/VR-Jobs/GPT6.3Astra-AI-WenLv/tree/main/skills/manifest-wenlvbaokuan using Git sparse checkout. Stop if already installed.");
+  $('#installPrompt').textContent=prompt;
+  $('#installCodex').href='codex://new?prompt='+encodeURIComponent(prompt);
+  $('#skillDocs').href=repo+'/blob/main/'+tr('README.md','README.en.md')+'#skill';
+  field.placeholder=tr(['杭州','四川省','意大利'],['Hangzhou','Sichuan','Italy'])[level];
+  const place=field.value.trim()||field.placeholder;
+  const kind=tr(['城市','省份','国家'],['City','Province','Country'])[level];
+  const task={
+    full:tr('制作 3 分钟文旅宣传片，交付成片、双语逐镜提示词和工程。','Create a 3-minute travel film with bilingual shot prompts and a rebuildable project.'),
+    short:tr('制作严格 20 秒的精选短片，使用 39 镜、600 帧。','Create a highlights film lasting exactly 20 seconds, with 39 shots and 600 frames.'),
+    plan:tr('只做双语分镜与逐镜提示词，不生成图片或视频。','Write only a bilingual storyboard and per-shot prompts. Do not generate images or video.')
+  };
+  $('#invoke').textContent='$manifest-wenlvbaokuan '+place+' ('+kind+') '+task[mode.value];
+  $('#copyNotice').textContent='';
+}
+$$('[data-level]').forEach(b=>b.onclick=()=>{
+  level=Number(b.dataset.level);
+  $$('[data-level]').forEach(btn=>btn.setAttribute('aria-pressed',btn===b));
+  field.value=places[level];
+  updateSkill();
+});
+field.oninput=()=>{places[level]=field.value;updateSkill()};
+mode.onchange=updateSkill;
+$$('[data-clip]').forEach(btn=>btn.onclick=async()=>{
+  const target=$('#'+btn.dataset.clip);
+  const status=$('#copyNotice');
+  btn.after(status);
+  clearTimeout(feedbackTimer);
+  try{
+    await navigator.clipboard.writeText(target.textContent);
+    status.textContent=tr('已复制','Copied');
+  }catch{
+    const fold=target.closest('details');
+    if(fold)fold.open=true;
+    const selection=window.getSelection();
+    selection.selectAllChildren(target);
+    status.textContent=tr('已选中，请手动复制','Selected. Copy manually.');
+  }
+  feedbackTimer=setTimeout(()=>status.textContent='',3500);
+});
+updateSkill();
